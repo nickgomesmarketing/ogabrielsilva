@@ -2,6 +2,8 @@
 <html lang="pt-BR" class="js">
 <head>
 <meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#FFF9EF">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Gabriel Silva · Planejador financeiro</title>
 <meta name="claude:search" content="Site institucional de um planejador financeiro, com páginas de quem sou, como ajudo, calculadoras de custo de vida e de liberdade financeira, blog, podcast e depoimentos. O visitante faz contas, lê artigos e marca um papo inicial gratuito pelo WhatsApp. Visual em creme, verde-escuro, sálvia e areia, com linhas orgânicas e um cupom fiscal como peça das calculadoras.">
@@ -17,7 +19,7 @@
    COLOUR  creme #FFF9EF de fundo, verde-escuro #242E26 dominante, sálvia #859376 de apoio, areia #D6BD97 de acento.
    TYPE    Playfair Display nos títulos, Public Sans no texto, Montserrat nas palavras pequenas em caixa-alta, Caveat só em detalhes.
    LAYOUT  páginas por hash; faixas de cor de ponta a ponta separadas por bordas orgânicas. */
-:root{color-scheme:light dark;
+:root{color-scheme:light;
   --forest:#242E26;--sage:#859376;--sand:#D6BD97;--cream:#FFF9EF;
   --bg:light-dark(#FFF9EF,#181e19);
   --card:light-dark(#fffdf9,#202821);
@@ -36,7 +38,7 @@
   --f-label:"Montserrat","Public Sans",system-ui,sans-serif;
   --f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
   --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:96px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -78,18 +80,38 @@ svg.i{display:block;fill:currentColor}
 .navlinks a{text-decoration:none;font-size:.95rem;color:var(--muted);padding:8px 14px;border-radius:999px;transition:background .15s,color .15s}
 .navlinks a:hover{background:var(--tint);color:var(--ink)}
 .navlinks a[aria-current]{background:var(--forest);color:var(--cream);font-weight:700}
-:root[data-theme=dark] .navlinks a[aria-current]{background:var(--sand);color:#242E26}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .navlinks a[aria-current]{background:var(--sand);color:#242E26}}
 .nav .btn{min-height:44px;padding:8px 18px;font-size:.74rem}
 @media (max-width:1020px){.navlinks a{padding:7px 10px;font-size:.9rem}.brand .w{display:none}}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;place-items:center;flex:none}
+.burger span{display:block;width:18px;height:1.8px;background:currentColor;border-radius:2px;box-shadow:0 -6px 0 currentColor,0 6px 0 currentColor}
+.drawer-bg{position:fixed;inset:0;z-index:40;background:rgba(36,46,38,.42);backdrop-filter:blur(2px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:41;width:min(340px,86vw);background:var(--bg);box-shadow:-24px 0 60px -30px rgba(20,30,24,.6);transform:translateX(104%);transition:transform .42s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top,0px)) 24px calc(24px + env(safe-area-inset-bottom,0px));overflow:hidden;visibility:hidden}
+.drawer .topo{position:absolute;width:300px;right:-90px;bottom:-60px;color:var(--sage);opacity:.25;pointer-events:none}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+.drawer-head .m{width:40px;height:38px;color:var(--ink)}
+.drawer-close{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font-size:1.5rem;line-height:1;cursor:pointer}
+.drawer nav{display:grid;gap:4px}
+.drawer nav a{display:flex;justify-content:space-between;align-items:center;text-decoration:none;font:500 1.6rem/1.2 var(--f-title);padding:12px 4px;border-bottom:1px solid var(--line);opacity:0;transform:translateX(24px);transition:opacity .4s ease,transform .4s cubic-bezier(.2,.8,.2,1)}
+.drawer nav a::after{content:"→";font-size:1.1rem;color:var(--sage-ink)}
+.drawer nav a[aria-current]{color:var(--sage-ink)}
+.drawer nav a[aria-current]::before{content:"";width:9px;height:9px;border-radius:46% 54% 42% 58%;background:var(--sand);margin-right:10px}
+.drawer nav a[aria-current]{justify-content:flex-start}.drawer nav a[aria-current]::after{margin-left:auto}
+.drawer .btn{margin-top:auto;width:100%}
+.drawer .drawer-foot{margin-top:14px;font-size:.88rem;color:var(--muted);text-align:center}
+body.menu-open{overflow:hidden}
+body.menu-open .drawer-bg{opacity:1;pointer-events:auto}
+body.menu-open .drawer{transform:none;visibility:visible}
+body.menu-open .drawer nav a{opacity:1;transform:none}
+body.menu-open .drawer nav a:nth-child(2){transition-delay:.04s}body.menu-open .drawer nav a:nth-child(3){transition-delay:.08s}body.menu-open .drawer nav a:nth-child(4){transition-delay:.12s}body.menu-open .drawer nav a:nth-child(5){transition-delay:.16s}body.menu-open .drawer nav a:nth-child(6){transition-delay:.2s}
 @media (max-width:780px){
-  .nav{flex-wrap:wrap;gap:10px 14px;padding-block:12px;min-height:0}
+  .nav{min-height:70px;gap:10px}
+  .navlinks{display:none}
+  .burger{display:grid}
+  .nav .btn{margin-left:auto}
   .brand .w{display:block;width:128px;height:28px}
-  .navlinks{order:3;width:calc(100% + 40px);margin-inline:-20px;padding-inline:16px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:2px;scroll-padding-inline:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent)}
-  .navlinks::-webkit-scrollbar{display:none}
-  .navlinks a{font-size:.86rem;white-space:nowrap;padding:7px 12px;flex:none}
 }
-@media (max-width:440px){.nav .btn{padding:8px 14px;font-size:.68rem}.brand .w{display:none}.brand .m{width:36px;height:34px}}
+@media (max-width:440px){.nav .btn{padding:8px 14px;font-size:.66rem;min-height:42px;white-space:nowrap}.nav .brand .w{display:none}.brand .m{width:36px;height:34px}}
+@media (max-width:340px){.nav .btn{display:none}}
 
 /* trilha de navegação */
 .crumb{background:var(--tint);border-bottom:1px solid var(--line)}
@@ -375,7 +397,7 @@ section.block{padding-block:88px}
 /* transições */
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .js .rv.in{opacity:1;transform:none}
-.js .rv.rv-r{transform:translateX(28px)}.js .rv.rv-s{transform:scale(.94)}
+.js .rv.rv-r{transform:translateY(28px)}.js .rv.rv-s{transform:scale(.94)}
 .js .rv.rv-r.in,.js .rv.rv-s.in{transform:none}
 .hero-in>div:first-child>*{animation:up .9s cubic-bezier(.2,.7,.2,1) both}
 .hero-in>div:first-child>*:nth-child(2){animation-delay:.08s}
@@ -475,8 +497,24 @@ section.block{padding-block:88px}
       <a href="#podcast">Podcast</a>
     </nav>
     <a class="btn" data-wa href="#">Papo inicial gratuito</a>
+    <button class="burger" id="burger" type="button" aria-label="Abrir o menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
   </div>
 </header>
+<div class="drawer-bg" id="drawer-bg" aria-hidden="true"></div>
+<aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true">
+  <svg class="i topo" viewBox="0 0 244.6 235" aria-hidden="true"><use href="#topo-a"/></svg>
+  <div class="drawer-head"><svg class="i m" viewBox="0 0 289.1 274.3" aria-hidden="true"><use href="#gs"/></svg><button class="drawer-close" id="drawer-close" type="button" aria-label="Fechar o menu">×</button></div>
+  <nav aria-label="Menu principal no celular">
+    <a href="#inicio">Início</a>
+    <a href="#quem-sou">Quem sou</a>
+    <a href="#como-ajudo">Como ajudo</a>
+    <a href="#calculadora">Calculadoras</a>
+    <a href="#blog">Blog</a>
+    <a href="#podcast">Podcast</a>
+  </nav>
+  <a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a>
+  <p class="drawer-foot">@ogabrielmds</p>
+</aside>
 
 <main id="conteudo" tabindex="-1">
 
@@ -980,11 +1018,21 @@ function renderPost(p){
   <div class="box"><p class="eyebrow">Leia também</p>${others.map(o=>`<p style="margin:10px 0 0"><a class="link" href="#${o.slug}">${o.title}</a></p>`).join("")}</div></aside></div>`;
 }
 
+/* ---------- menu lateral (celular) ---------- */
+const burger=$("#burger"),drawer=$("#drawer");
+function menu(open){document.body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",String(open));drawer.setAttribute("aria-hidden",String(!open));if(open)setTimeout(()=>$("#drawer-close").focus(),60);else if(document.activeElement&&drawer.contains(document.activeElement))burger.focus()}
+burger.addEventListener("click",()=>menu(true));
+$("#drawer-close").addEventListener("click",()=>menu(false));
+$("#drawer-bg").addEventListener("click",()=>menu(false));
+drawer.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open"))menu(false)});
+addEventListener("resize",()=>{if(innerWidth>780&&document.body.classList.contains("menu-open"))menu(false)});
+
 /* ---------- roteador ---------- */
 const ALIAS={sobre:"quem-sou",consultoria:"como-ajudo","calculadora-liberdade":"liberdade"};
 const CRUMB={"quem-sou":"Quem sou","como-ajudo":"Como ajudo","calculadora":"Calculadoras","liberdade":"Calculadoras","blog":"Blog","podcast":"Podcast","links":"Link na bio"};
 const NAVSECT={liberdade:"calculadora"};
-const views=$$("[data-page]"),navLinks=$$(".navlinks a"),progress=$("#progress");
+const views=$$("[data-page]"),navLinks=$$(".navlinks a,.drawer nav a"),progress=$("#progress");
 function show(){
   let h=decodeURIComponent(location.hash.slice(1));h=ALIAS[h]||h;
   const post=POSTS.find(p=>p.slug===h);
