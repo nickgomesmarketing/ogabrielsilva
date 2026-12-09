@@ -118,7 +118,11 @@ svg.i{display:block;fill:currentColor}
 .stage .ring{position:absolute;inset:-6% -10% -8% -8%;width:118%;height:114%;color:var(--sage);opacity:.75;z-index:0}
 .photo{position:relative;z-index:1;margin:0;width:78%;background:#fffdf9;padding:12px 12px 8px;box-shadow:0 26px 46px -26px var(--shadow);transform:rotate(2.4deg);transition:transform .4s ease}
 .photo:hover{transform:rotate(0)}
-.photo::before{content:"";position:absolute;top:-14px;left:34%;width:32%;height:28px;background:color-mix(in srgb,var(--sand) 82%,transparent);transform:rotate(-6deg)}
+.photo::before{content:"";position:absolute;z-index:2;top:-16px;left:33%;width:34%;height:32px;transform:rotate(-6deg);
+  background:repeating-linear-gradient(90deg,rgba(255,255,255,.14) 0 2px,transparent 2px 6px),linear-gradient(180deg,rgba(255,255,255,.22),rgba(0,0,0,.06)),color-mix(in srgb,#859376 88%,transparent);
+  box-shadow:0 3px 8px -3px rgba(36,46,38,.35);
+  -webkit-mask:linear-gradient(90deg,transparent 0,#000 3px calc(100% - 3px),transparent 100%),repeating-linear-gradient(0deg,#000 0 3px,transparent 3px 5px) left/4px 100% no-repeat,repeating-linear-gradient(0deg,#000 0 3px,transparent 3px 5px) right/4px 100% no-repeat;
+  mask:linear-gradient(90deg,transparent 0,#000 3px calc(100% - 3px),transparent 100%),repeating-linear-gradient(0deg,#000 0 3px,transparent 3px 5px) left/4px 100% no-repeat,repeating-linear-gradient(0deg,#000 0 3px,transparent 3px 5px) right/4px 100% no-repeat}
 .photo img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:center 30%}
 .photo figcaption{font:700 1.55rem/1 var(--f-hand);text-align:center;padding:12px 0 4px;color:#242E26}
 @media (max-width:860px){.hero-in{grid-template-columns:1fr;gap:40px;padding-block:44px 64px}.stage{width:min(88%,380px)}}
