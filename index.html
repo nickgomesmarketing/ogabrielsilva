@@ -362,6 +362,31 @@ section.block{padding-block:88px}
 .ticks.on .ck{background:var(--sand)}
 .ticks.on .ck path{stroke-dashoffset:0}
 
+
+/* páginas legais */
+.legal{padding-bottom:88px}
+.legal>*{max-width:760px}
+.legal h2{font-size:1.45rem;margin:36px 0 10px}
+.legal p,.legal li{color:var(--muted);font-size:1.04rem}
+.legal p{margin:0 0 12px}
+.legal ul{margin:0 0 12px;padding-left:20px;display:grid;gap:8px}
+.legal li b{color:var(--ink);font-weight:600}
+.legal .todo{margin-bottom:8px}
+.legal-alt{margin-top:32px!important}
+.legal button.link{background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit}
+.foot-legal{display:flex;gap:6px 18px;flex-wrap:wrap;justify-content:center;font-size:.85rem}
+.foot-legal a{color:color-mix(in srgb,var(--on-band) 75%,transparent);text-decoration:none}
+.foot-legal a:hover{color:var(--sand);text-decoration:underline}
+/* aviso de aceite */
+.consent{position:fixed;z-index:35;left:calc(18px + env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));max-width:min(560px,calc(100vw - 36px));display:flex;align-items:center;gap:18px;padding:16px 18px 16px 22px;background:var(--card);color:var(--ink);border:1.5px solid var(--line);border-radius:20px;box-shadow:0 24px 44px -26px var(--shadow);animation:consentIn .5s cubic-bezier(.2,.7,.2,1) both}
+.consent[hidden]{display:none}
+.consent p{margin:0;font-size:.88rem;line-height:1.5;color:var(--muted)}
+.consent a{color:var(--ink);text-decoration:underline;text-decoration-color:var(--sand);text-underline-offset:3px}
+.consent .btn{flex:none;min-height:42px;padding:8px 22px}
+@keyframes consentIn{from{opacity:0;transform:translateY(14px)}}
+@media (max-width:780px){body.has-consent .ask-fab{bottom:calc(12px + env(safe-area-inset-bottom,0px) + var(--consent-h,0px) + 12px)}.consent{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));max-width:none;flex-direction:column;align-items:stretch;gap:12px;padding:16px}.consent .btn{width:100%}}
+@media (prefers-reduced-motion:reduce){.consent{animation:none}}
+
 /* calculadoras */
 .calc-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
 .calc-tabs a{text-decoration:none;padding:9px 18px;border-radius:999px;font-size:.94rem;color:var(--muted);min-height:40px;display:inline-flex;align-items:center}
@@ -940,6 +965,67 @@ section.block{padding-block:88px}
   </section>
 </div>
 
+<div data-page="termos" data-title="Termos de uso · Gabriel Silva" hidden>
+  <div class="wrap pagehead"><p class="eyebrow">Termos de uso</p><h1>as regras do jogo, sem letra miúda.</h1><p class="lead">Última atualização: dezembro de 2026.</p></div>
+  <section class="wrap legal">
+    <div class="todo"><p><span class="ph">rascunho</span>Texto-base escrito a partir do que o site faz hoje. Precisa da revisão do Gabriel (e, se ele quiser, de um advogado) antes de valer como versão final.</p></div>
+    <h2>1. Sobre este site</h2>
+    <p>Este site apresenta o trabalho de Gabriel Silva (@ogabrielmds), planejador financeiro. Aqui você encontra informações sobre o serviço de planejamento financeiro e consultoria de investimentos, calculadoras, artigos, episódios do podcast Fica com o Troco e formas de entrar em contato.</p>
+    <h2>2. Conteúdo educativo, não recomendação</h2>
+    <p>Os textos, episódios, calculadoras e respostas do assistente têm caráter educativo e informativo. Eles não são orientação financeira personalizada nem recomendação de compra ou venda de produtos, ativos ou investimentos. Decisões financeiras dependem da sua situação e devem ser tomadas com acompanhamento adequado.</p>
+    <h2>3. Calculadoras</h2>
+    <p>As calculadoras fazem as contas no seu próprio navegador, com premissas simplificadas que aparecem na página. Os resultados são estimativas e podem ser diferentes da realidade. Nenhum número digitado é salvo ou enviado.</p>
+    <h2>4. Assistente do Gabriel</h2>
+    <p>O assistente ajuda a navegar pelo site e a entender o resultado das calculadoras. Ele dá respostas gerais, não dá orientação personalizada e pode errar. Para falar da sua situação, o caminho é o papo inicial com o Gabriel.</p>
+    <h2>5. Contato e contratação</h2>
+    <p>Os botões de contato abrem uma conversa no WhatsApp com uma mensagem pronta, que você pode editar ou não enviar. O papo inicial é gratuito e sem compromisso. A contratação do acompanhamento acontece depois, com uma proposta própria.</p>
+    <h2>6. Propriedade intelectual</h2>
+    <p>Marca, logotipo, textos, imagens e demais conteúdos do site pertencem a Gabriel Silva ou são usados com autorização. Você pode compartilhar links à vontade. Para reproduzir o conteúdo, peça autorização antes.</p>
+    <h2>7. Links de terceiros</h2>
+    <p>O site tem links para serviços de terceiros, como WhatsApp, Instagram, YouTube, LinkedIn e Spotify. Cada um tem os próprios termos e políticas, que valem quando você usa esses serviços.</p>
+    <h2>8. Mudanças nestes termos</h2>
+    <p>Estes termos podem ser atualizados. A data da última atualização fica no topo da página.</p>
+    <h2>9. Fale comigo</h2>
+    <p>Dúvidas sobre estes termos? <a class="link" data-wa href="#">Chama no WhatsApp</a>.</p>
+    <p class="legal-alt">Veja também a <a class="link" href="#privacidade">Política de privacidade e cookies</a>.</p>
+  </section>
+</div>
+
+<div data-page="privacidade" data-title="Política de privacidade e cookies · Gabriel Silva" hidden>
+  <div class="wrap pagehead"><p class="eyebrow">Privacidade e cookies</p><h1>seus dados, tratados com cuidado.</h1><p class="lead">Última atualização: dezembro de 2026. Esta política segue a Lei Geral de Proteção de Dados (LGPD, Lei 13.709/2018).</p></div>
+  <section class="wrap legal">
+    <div class="todo"><p><span class="ph">rascunho</span>Texto-base escrito a partir do que o site faz hoje. Precisa da revisão do Gabriel (e, se ele quiser, de um advogado) antes de valer como versão final.</p></div>
+    <h2>1. Quem cuida dos seus dados</h2>
+    <p>O controlador dos dados é Gabriel Silva, planejador financeiro (@ogabrielmds). Para qualquer assunto sobre privacidade, fale pelo WhatsApp +55 11 95396-7079.</p>
+    <h2>2. O que este site coleta</h2>
+    <p>Pouca coisa, de propósito:</p>
+    <ul>
+      <li><b>Calculadoras:</b> os números que você digita ficam só na página aberta. Nada é salvo nem enviado, e tudo some quando você fecha ou recarrega.</li>
+      <li><b>Assistente do Gabriel:</b> as perguntas ficam só na conversa aberta. Ninguém lê nem guarda o histórico depois que você sai.</li>
+      <li><b>Sua escolha neste aviso:</b> guardamos no seu navegador (armazenamento local) que você já aceitou, pra não mostrar o aviso de novo.</li>
+      <li><b>Dados técnicos de acesso:</b> como em qualquer site, o servidor e a rede de entrega (CDN) da hospedagem, a Hostinger, registram dados como endereço IP, data e hora e o navegador usado, por segurança e funcionamento.</li>
+    </ul>
+    <h2>3. Cookies</h2>
+    <p>Hoje o site não usa cookies de publicidade, de rastreamento nem ferramentas de análise de visitas. Os únicos itens guardados no seu navegador são os técnicos, necessários pro site funcionar e pra lembrar o seu aceite. Se um dia entrar alguma ferramenta de análise, esta política e o aviso de aceite serão atualizados antes.</p>
+    <h2>4. Serviços de terceiros</h2>
+    <ul>
+      <li><b>Google Fonts:</b> as fontes do site são carregadas dos servidores do Google, que recebem dados técnicos da conexão, como o IP.</li>
+      <li><b>Hostinger:</b> hospedagem e entrega do site.</li>
+      <li><b>WhatsApp:</b> quando você clica pra conversar, a conversa acontece no WhatsApp, sob a política de privacidade da Meta.</li>
+      <li><b>Redes sociais e podcast:</b> links para Instagram, YouTube, LinkedIn e Spotify levam aos sites desses serviços, com as políticas deles.</li>
+    </ul>
+    <h2>5. Para que os dados são usados</h2>
+    <p>Para o site funcionar com segurança e, quando você chama no WhatsApp, para responder o seu contato e conversar sobre o papo inicial. Os dados não são vendidos nem usados para publicidade.</p>
+    <h2>6. Seus direitos</h2>
+    <p>Pela LGPD, você pode pedir a confirmação de que tratamos seus dados, acesso, correção, exclusão, informação sobre compartilhamento e revogação do consentimento. É só pedir pelo WhatsApp.</p>
+    <h2>7. Como desfazer o aceite</h2>
+    <p>Você pode apagar o aceite limpando os dados do site no seu navegador, ou <button type="button" class="link legal-reset">clicando aqui</button>. O aviso volta a aparecer.</p>
+    <h2>8. Mudanças nesta política</h2>
+    <p>Esta política pode ser atualizada. A data da última atualização fica no topo da página.</p>
+    <p class="legal-alt">Veja também os <a class="link" href="#termos">Termos de uso</a>.</p>
+  </section>
+</div>
+
 </main>
 
 <svg class="edge foot-edge" aria-hidden="true"><use href="#edge"/></svg>
@@ -969,8 +1055,13 @@ section.block{padding-block:88px}
     </div>
     <div class="foot-talk"><p class="fh">Palestras</p><p>Quer levar uma conversa leve sobre dinheiro pra sua empresa ou evento?</p><a data-wa="palestra" href="#">Bora conversar <span aria-hidden="true">→</span></a></div>
   </div>
-  <div class="wrap foot-bar"><span>© 2026 Gabriel Silva · planejador financeiro · @ogabrielmds</span><span class="credit"><b>Site feito por <a href="https://nickgomes.com" target="_blank" rel="noopener">Nick Gomes</a></b></span></div>
+  <div class="wrap foot-bar"><span>© 2026 Gabriel Silva · planejador financeiro · @ogabrielmds</span><span class="foot-legal"><a href="#termos">Termos de uso</a><a href="#privacidade">Privacidade e cookies</a></span><span class="credit"><b>Site feito por <a href="https://nickgomes.com" target="_blank" rel="noopener">Nick Gomes</a></b></span></div>
 </footer>
+
+<div class="consent" id="consent" role="region" aria-label="Aviso de privacidade" hidden>
+  <p>Este site não usa cookies de rastreamento. Guardamos só o essencial pra ele funcionar. Ao continuar, você concorda com os <a href="#termos">Termos de uso</a> e a <a href="#privacidade">Política de privacidade e cookies</a>.</p>
+  <button type="button" class="btn" id="consent-ok">Aceitar</button>
+</div>
 
 <button class="ask-fab" id="ask-fab" type="button" aria-expanded="false" aria-controls="ask-panel" hidden><span class="av-gs" aria-hidden="true"><svg class="i" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg></span><span class="lbl">Tirar uma dúvida</span></button>
 <section class="ask-panel" id="ask-panel" role="dialog" aria-label="Assistente do Gabriel" hidden>
@@ -1118,9 +1209,24 @@ drawer.addEventListener("click",e=>{if(e.target.closest("a"))menu(false)});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-open"))menu(false)});
 addEventListener("resize",()=>{if(innerWidth>780&&document.body.classList.contains("menu-open"))menu(false)});
 
+
+/* ---------- aviso de aceite (termos, privacidade e cookies) ---------- */
+{
+  const KEY="gs-aceite-v1",box=$("#consent"),fab=$("#ask-fab");
+  const get=()=>{try{return localStorage.getItem(KEY)}catch(e){return null}};
+  const set=v=>{try{v?localStorage.setItem(KEY,v):localStorage.removeItem(KEY)}catch(e){}};
+  const fit=()=>{document.body.style.setProperty("--consent-h",box.offsetHeight+"px")};
+  const open=()=>{box.hidden=false;document.body.classList.add("has-consent");fit()};
+  const close=()=>{box.hidden=true;document.body.classList.remove("has-consent")};
+  if(!get())open();
+  addEventListener("resize",()=>{if(!box.hidden)fit()});
+  $("#consent-ok").addEventListener("click",()=>{set(new Date().toISOString());close();fab&&!fab.hidden&&fab.focus({preventScroll:true})});
+  $$(".legal-reset").forEach(b=>b.addEventListener("click",()=>{set(null);open();$("#consent-ok").focus()}));
+}
+
 /* ---------- roteador ---------- */
-const ALIAS={sobre:"quem-sou",consultoria:"como-ajudo","calculadora-liberdade":"liberdade"};
-const CRUMB={"quem-sou":"Quem sou","como-ajudo":"Como ajudo","calculadora":"Calculadoras","liberdade":"Calculadoras","blog":"Blog","podcast":"Podcast","links":"Link na bio"};
+const ALIAS={"politica-de-privacidade":"privacidade",cookies:"privacidade","termos-de-uso":"termos",sobre:"quem-sou",consultoria:"como-ajudo","calculadora-liberdade":"liberdade"};
+const CRUMB={"quem-sou":"Quem sou","como-ajudo":"Como ajudo","calculadora":"Calculadoras","liberdade":"Calculadoras","blog":"Blog","podcast":"Podcast","links":"Link na bio","termos":"Termos de uso","privacidade":"Privacidade e cookies"};
 const NAVSECT={liberdade:"calculadora"};
 const views=$$("[data-page]"),navLinks=$$(".navlinks a,.drawer nav a"),progress=$("#progress");
 function show(){
