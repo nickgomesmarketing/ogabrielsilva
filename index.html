@@ -162,11 +162,13 @@ section.block{padding-block:88px}
 .quotes{position:relative}
 .q-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 10px;outline:none}
 .q-track::-webkit-scrollbar{display:none}
-.q{flex:0 0 min(560px,86%);scroll-snap-align:start;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:30px 46px 34px 40px;padding:40px 40px 32px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.q{flex:0 0 min(520px,88%);scroll-snap-align:start;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:30px 46px 34px 40px;padding:40px 40px 32px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
 .q::before{content:"“";position:absolute;right:26px;top:-28px;font:400 9rem/1 var(--f-title);color:var(--sand);opacity:.6}
-.q blockquote{margin:0;font:400 clamp(1.2rem,2vw,1.42rem)/1.45 var(--f-title);text-wrap:pretty;position:relative}
+.q blockquote{margin:0;font:400 clamp(1.08rem,1.6vw,1.22rem)/1.5 var(--f-title);text-wrap:pretty;position:relative;display:grid;gap:12px}
+.q blockquote mark{background:linear-gradient(transparent 60%,color-mix(in srgb,var(--sand) 70%,transparent) 60% 92%,transparent 92%);color:inherit;font-weight:500}
+.q img.av{object-fit:cover;border:3px solid var(--sand)}
 .q footer{display:flex;align-items:center;gap:14px;border:0;padding:0;margin-top:auto}
-.q .av{width:46px;height:46px;border-radius:50%;background:var(--sand-soft);display:grid;place-items:center;font:700 1rem var(--f-title);color:var(--ink);flex:none}
+.q .av{width:56px;height:56px;border-radius:50%;background:var(--sand-soft);display:grid;place-items:center;font:700 1rem var(--f-title);color:var(--ink);flex:none}
 .q b{display:block;font-weight:700}
 .q small{color:var(--muted);font-size:.88rem}
 .q .ex{position:absolute;left:40px;top:16px;font:600 .62rem var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:2px 7px}
@@ -856,22 +858,22 @@ section.block{padding-block:88px}
 /* ================= CONFIGURAÇÃO (fácil de editar) ================= */
 /* WhatsApp: coloque o número com DDI e DDD, só dígitos (ex.: "5511999999999").
    Com o número preenchido, cada botão abre o WhatsApp com uma mensagem pronta conforme a página.
-   Vazio, os botões usam os links wa.link atuais (sem mensagem personalizada). */
-const WHATSAPP_NUMERO="";
+   Vazio, os botões usam os links wa.link (sem mensagem personalizada).
+   O botão de palestras continua no link wa.link próprio dele (WA_PALESTRA_FALLBACK). */
+const WHATSAPP_NUMERO="5511953967079";
 const WA_FALLBACK="https://dm.wa.link/9rskc8";
 const WA_PALESTRA_FALLBACK="https://wa.link/tyljc7";
 const MSG={
-  inicio:"Oi, Gabriel! Vim pelo seu site e quero marcar o papo inicial gratuito.",
-  "quem-sou":"Oi, Gabriel! Li sobre você no site e quero marcar o papo inicial gratuito.",
-  "como-ajudo":"Oi, Gabriel! Vi como funciona o planejamento com acompanhamento e quero marcar o papo inicial gratuito.",
-  calculadora:"Oi, Gabriel! Fiz a conta na calculadora do custo de vida real e quero marcar o papo inicial gratuito.",
-  liberdade:"Oi, Gabriel! Simulei minha liberdade financeira no site e quero marcar o papo inicial gratuito.",
-  blog:"Oi, Gabriel! Estava lendo o seu blog e quero marcar o papo inicial gratuito.",
-  artigo:t=>`Oi, Gabriel! Li o artigo "${t}" no seu site e quero marcar o papo inicial gratuito.`,
-  podcast:"Oi, Gabriel! Ouço o Fica com o Troco e quero marcar o papo inicial gratuito.",
-  links:"Oi, Gabriel! Vim pelo link da bio e quero marcar o papo inicial gratuito.",
-  assistente:"Oi, Gabriel! Tirei umas dúvidas com o assistente do site e quero marcar o papo inicial gratuito.",
-  palestra:"Oi, Gabriel! Quero conversar sobre uma palestra pra minha empresa ou evento."
+  inicio:"Olá, vim pelo site e gostaria de marcar um papo inicial gratuito com você.",
+  "quem-sou":"Olá, vim pelo site, li sobre você e gostaria de marcar um papo inicial gratuito.",
+  "como-ajudo":"Olá, vim pelo site, vi como funciona o acompanhamento e gostaria de marcar um papo inicial gratuito.",
+  calculadora:"Olá, vim pelo site, fiz a conta na calculadora do custo de vida e gostaria de marcar um papo inicial gratuito.",
+  liberdade:"Olá, vim pelo site, simulei minha liberdade financeira e gostaria de marcar um papo inicial gratuito.",
+  blog:"Olá, vim pelo site, estava lendo o blog e gostaria de marcar um papo inicial gratuito.",
+  artigo:t=>`Olá, vim pelo site, li o artigo "${t}" e gostaria de marcar um papo inicial gratuito.`,
+  podcast:"Olá, vim pelo site, ouço o Fica com o Troco e gostaria de marcar um papo inicial gratuito.",
+  links:"Olá, vim pelo site e gostaria de marcar um papo inicial gratuito com você.",
+  assistente:"Olá, vim pelo site, tirei umas dúvidas com o assistente e gostaria de marcar um papo inicial gratuito."
 };
 /* Assistente: mude para false para desligar e esconder o assistente do site. */
 const ASSISTENTE_LIGADO=true;
@@ -879,10 +881,16 @@ const ASSISTENTE_LIGADO=true;
 const LIBERDADE={rendimentoRealAno:0.04,retiradaAno:0.04,idadeLimite:100};
 /* Depoimentos: troque pelos textos reais. Com exemplo:true, aparece a etiqueta "exemplo". */
 const DEPOIMENTOS=[
-  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Planejamento"],texto:"Espaço para o depoimento de um cliente do Gabriel. O texto real entra aqui assim que ele enviar.",exemplo:true},
-  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Acompanhamento"],texto:"Segundo depoimento. Um trecho curto, de duas ou três frases, contando como foi o acompanhamento.",exemplo:true},
-  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Investimentos"],texto:"Terceiro depoimento. Vale escolher histórias diferentes entre si: organização, dívidas, primeiros investimentos.",exemplo:true},
-  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Organização"],texto:"Quarto depoimento. O carrossel aceita quantos você quiser, é só adicionar mais itens nesta lista.",exemplo:true}
+  {nome:"Nathália Costa",sobre:"Social Media",foto:"img/depoimentos/nathalia-costa.webp",temas:["Dívidas","Cartão de crédito"],
+   texto:"Gabriel, obrigada por ter aparecido na minha vida bem no momento em que eu mais precisava.\n\nEu via o cartão de crédito como extensão do salário e isso virou uma bola de neve tão grande que precisei vender meu carro pra ter um respiro.\n\n*Hoje, um ano e meio depois, limpei meu nome e finalmente tô guardando dinheiro.* Não imaginava que isso seria possível antes da consultoria."},
+  {nome:"César Ganimi",sobre:"Product Designer",foto:"img/depoimentos/cesar-ganimi.webp",temas:["Investimentos","Organização"],
+   texto:"O que mais me surpreendeu foi perceber como a organização financeira abre os olhos pra oportunidades que a gente simplesmente *não enxerga quando está no caos.*\n\nComecei a ter investimentos alinhados com o meu perfil e, de quebra, passei a gastar com muito mais propósito e a guardar mais também."},
+  {nome:"Rafael Silva",sobre:"Data engineer",foto:"img/depoimentos/rafael-silva.webp",temas:["Organização","Primeiros passos"],
+   texto:"Sempre fiz meu controle financeiro com contas de cabeça, torcendo para que no fim do mês sobrasse algo ou que o dinheiro fosse suficiente.\n\nTambém sabia que era necessário ajuda para melhorar isso, mas não sabia por onde começar.\n\nFoi aí que o Gabriel chegou e me trouxe *muita clareza*. Me permitindo saber, não apenas onde reduzir os gastos mas a conseguir guardar dinheiro."},
+  {nome:"Sônia Gama",sobre:"servidora aposentada",foto:"img/depoimentos/sonia-gama.webp",temas:["Planejamento","Aposentadoria"],
+   texto:"*Aos 64 anos, coloquei em prática meu planejamento financeiro* com o trabalho excepcional do Gabriel.\n\nA princípio, fiquei impactada com o tamanho da desordem financeira e achei que meu caso não tinha solução. O Gabriel com toda sutileza foi me mostrando o caminho a seguir durante o processo do planejamento."},
+  {nome:"Renata Surminski",sobre:"Advogada nômade",foto:"img/depoimentos/renata-surminski.webp",temas:["Organização"],
+   texto:"Conheci o Gabriel através de uma indicação em um livro, o que já me deixou mais segura para marcar nossa primeira conversa.\n\n*Nunca fui organizada com as minhas finanças, mas uma hora temos que virar essa chave*, que só foi possível graças ao Gabriel e sua expertise, que instrui sobre um assunto tão delicado de uma forma leve."}
 ];
 const SPOTIFY="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY";
 const EPISODIOS=["por que a IA não vai resolver sua vida financeira","você sabe quanto gasta, mas sabe quanto sua vida custa?","por que você sempre abandona a planilha de gastos","o algoritmo tá gastando por você?"];
@@ -917,7 +925,7 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 /* ---------- WhatsApp ---------- */
 let currentPage="inicio",currentPost=null;
 function waLink(origin){
-  if(origin==="palestra"&&!WHATSAPP_NUMERO)return WA_PALESTRA_FALLBACK;
+  if(origin==="palestra")return WA_PALESTRA_FALLBACK;
   if(!WHATSAPP_NUMERO)return WA_FALLBACK;
   let m=MSG[origin]||MSG.inicio;if(typeof m==="function")m=m(currentPost?currentPost.title:"");
   return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(m)}`;
@@ -939,8 +947,9 @@ filter.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)ret
   $$('[data-posts="all"] .post').forEach(a=>a.hidden=b.textContent!=="Todos"&&a.dataset.topic!==b.textContent)});
 
 /* depoimentos em carrossel */
+const quoteHtml=t=>esc(t).split(/\n\n+/).map(p=>`<p>${p.replace(/\*([^*]+)\*/g,'<mark>$1</mark>')}</p>`).join("");
 $$("[data-quotes]").forEach((box,bi)=>{
-  box.innerHTML=`<div class="q-track" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Depoimentos">${DEPOIMENTOS.map((d,i)=>`<figure class="q" role="group" aria-roledescription="depoimento" aria-label="${i+1} de ${DEPOIMENTOS.length}">${d.exemplo?'<span class="ex">exemplo</span>':""}<blockquote>${esc(d.texto)}</blockquote>${d.temas&&d.temas.length?`<div class="tags">${d.temas.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<footer><span class="av" aria-hidden="true">${esc(d.nome.trim()[0]||"·")}</span><span><b>${esc(d.nome)}</b><small>${esc(d.sobre)}</small></span></footer></figure>`).join("")}</div>
+  box.innerHTML=`<div class="q-track" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Depoimentos">${DEPOIMENTOS.map((d,i)=>`<figure class="q" role="group" aria-roledescription="depoimento" aria-label="${i+1} de ${DEPOIMENTOS.length}">${d.exemplo?'<span class="ex">exemplo</span>':""}<blockquote>${quoteHtml(d.texto)}</blockquote>${d.temas&&d.temas.length?`<div class="tags">${d.temas.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<footer>${d.foto?`<img class="av" src="${esc(d.foto)}" alt="" width="120" height="120" loading="lazy">`:`<span class="av" aria-hidden="true">${esc(d.nome.trim()[0]||"·")}</span>`}<span><b>${esc(d.nome)}</b><small>${esc(d.sobre)}</small></span></footer></figure>`).join("")}</div>
   <div class="q-ctrl"><button class="arw" type="button" aria-label="Depoimento anterior">←</button><button class="arw" type="button" aria-label="Próximo depoimento">→</button><div class="dots">${DEPOIMENTOS.map((_,i)=>`<button type="button" aria-label="Ir para o depoimento ${i+1}"></button>`).join("")}</div></div>`;
   const tr=box.querySelector(".q-track"),items=[...tr.children],[prev,next]=box.querySelectorAll(".arw"),dots=[...box.querySelectorAll(".dots button")];
   const idx=()=>{let b=0,d=1e9;items.forEach((it,i)=>{const x=Math.abs(it.offsetLeft-tr.offsetLeft-tr.scrollLeft);if(x<d){d=x;b=i}});return b};
