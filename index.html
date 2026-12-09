@@ -478,7 +478,6 @@ section.block{padding-block:88px}
   </div>
 </header>
 
-<nav class="crumb" id="crumb" aria-label="Você está em" hidden><div class="wrap"><a href="#inicio">Início</a><span class="sep">/</span><span id="crumb-path"></span></div></nav>
 <main id="conteudo" tabindex="-1">
 
 <!-- ============ INÍCIO ============ -->
@@ -999,10 +998,6 @@ function show(){
   navLinks.forEach(a=>a.getAttribute("href")==="#"+sect?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   {const nl=document.querySelector(".navlinks"),cur=nl.querySelector("[aria-current]");if(cur&&nl.scrollWidth>nl.clientWidth)nl.scrollTo({left:cur.offsetLeft-nl.clientWidth/2+cur.offsetWidth/2,behavior:"smooth"})}
   progress.hidden=!post;
-  const crumb=$("#crumb"),cp=$("#crumb-path");
-  if(post){cp.innerHTML='<a href="#blog">Blog</a><span class="sep"> / </span><b></b>';cp.querySelector("b").textContent=post.title;crumb.hidden=false}
-  else if(CRUMB[currentPage]){cp.innerHTML="<b></b>";cp.querySelector("b").textContent=CRUMB[currentPage];crumb.hidden=false}
-  else crumb.hidden=true;
   refreshWa();
   if(window.__rvReady){reveal(view);printReceipts()}
   if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView());else window.scrollTo(0,0);
