@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gabriel Silva · Finanças com os pés no chão</title>
+<meta name="description" content="Planejamento financeiro com Gabriel Silva. Consultoria, blog e o podcast Fica com o Troco.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Young+Serif&display=swap">
+<style>
+/* Layout: a mesa do Gabriel. Papel claro, a serifa encorpada da capa do podcast nos títulos,
+   letra de mão só nas anotações de margem, e um cupom fiscal como peça-assinatura do "troco". */
+:root{
+  --paper:#fbf9f2;
+  --card:#fffdf8;
+  --ink:#22291f;
+  --muted:#565e4f;
+  --line:#deddd0;
+  --green:#2a4636;
+  --green-2:#3a5a47;
+  --on-green:#f6f4ea;
+  --sage:#e8ecdf;
+  --tan:#dcc29b;
+  --yellow:#f4dc9b;
+  --receipt:#fffefa;
+  --shadow:rgba(52,48,30,.16);
+  --f-display:"Young Serif","Rockwell","Georgia",serif;
+  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#151a16;--card:#1c231e;--ink:#ecebe1;--muted:#a9ae9f;--line:#2e3830;--green:#a9cdb2;--green-2:#c3dfc9;--on-green:#132019;
+  --sage:#1f2a23;--tan:#8a7350;--yellow:#5c4c1f;--receipt:#e9e5d8;--shadow:rgba(0,0,0,.45);color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#151a16;--card:#1c231e;--ink:#ecebe1;--muted:#a9ae9f;--line:#2e3830;--green:#a9cdb2;--green-2:#c3dfc9;--on-green:#132019;
+  --sage:#1f2a23;--tan:#8a7350;--yellow:#5c4c1f;--receipt:#e9e5d8;--shadow:rgba(0,0,0,.45);color-scheme:dark}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1.5px}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--tan);outline-offset:4px;border-radius:6px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{margin:0}
+.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-2)}
+.hand{font-family:var(--f-hand);font-weight:700;letter-spacing:0}
+.mark{background:linear-gradient(transparent 60%,var(--yellow) 60% 90%,transparent 90%);padding-inline:.06em;white-space:nowrap}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:12px;top:12px;background:var(--card);padding:10px 14px;z-index:20}
+
+/* botões */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid var(--green);background:var(--green);color:var(--on-green);transition:transform .18s ease,background .18s}
+.btn:hover{transform:translateY(-2px);background:var(--green-2)}
+.btn.alt{background:transparent;color:var(--green)}
+.btn.alt:hover{background:var(--sage)}
+.btn.sun{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:12px}
+.link{font-weight:700;text-decoration:underline;text-decoration-color:var(--tan);text-decoration-thickness:2px}
+.link:hover{text-decoration-color:var(--green)}
+
+/* header */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
+.brand{display:grid;text-decoration:none;line-height:1}
+.brand strong{font:700 2.05rem/.9 var(--f-hand)}
+.brand small{font-size:.72rem;color:var(--muted);margin:5px 0 0 2px;letter-spacing:.02em}
+.navlinks{display:flex;gap:28px}
+.navlinks a{text-decoration:none;font-size:.95rem;color:var(--muted);padding-block:4px;border-bottom:2px solid transparent}
+.navlinks a:hover{color:var(--ink)}
+.navlinks a[aria-current]{color:var(--ink);border-color:var(--tan)}
+.nav .btn{min-height:42px;padding:6px 18px}
+@media (max-width:980px){.navlinks{gap:18px}}
+@media (max-width:760px){
+  .nav{flex-wrap:wrap;gap:10px 14px;padding-block:12px;min-height:0}
+  .navlinks{order:3;width:100%;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .navlinks::-webkit-scrollbar{display:none}
+  .navlinks a{font-size:.8rem;white-space:nowrap}
+}
+[id]{scroll-margin-top:96px}
+
+/* chamada da calculadora na home */
+.calc-cta{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;background:var(--sage);border:1px solid var(--line);border-radius:24px;padding:48px;overflow:hidden}
+.calc-cta h2{font-size:clamp(2rem,4vw,3.1rem);margin:10px 0 14px}
+.calc-cta p{color:var(--muted);max-width:44ch;margin-bottom:24px}
+.calc-cta .hand{display:inline-block;font-size:1.45rem;color:var(--green-2);margin-left:14px;transform:rotate(-2deg)}
+.mini-receipt{transform:rotate(2deg);max-width:320px;padding:24px 22px 28px;font-size:.84rem}
+.mini-receipt .r-total b{font-size:1.3rem}
+@media (max-width:860px){.calc-cta{grid-template-columns:1fr;padding:30px 22px;gap:32px}}
+
+/* trilhas da home */
+.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.path{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease;min-width:0}
+.path:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px var(--shadow)}
+.path h3{font-size:1.5rem}
+.path p{color:var(--muted);flex:1}
+.path .go{font-weight:700;font-size:.93rem}
+.path .go::after{content:" →"}
+@media (max-width:860px){.paths{grid-template-columns:1fr}}
+
+/* quem sou */
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;padding-block:24px 88px}
+.story h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:16px}
+.story p{color:var(--muted);font-size:1.1rem;margin-bottom:16px;max-width:52ch}
+.beliefs{display:grid;gap:14px;margin-top:8px}
+.belief{padding:24px 26px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.belief h3{font-size:1.35rem;margin-bottom:8px}
+.belief p{margin:0;font-size:1rem}
+.quote{font-family:var(--f-display);font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.2;max-width:24ch;margin:0 auto;text-align:center;text-wrap:balance}
+.quote-wrap{background:var(--sage);padding-block:72px;text-align:center}
+.quote-wrap .hand{display:block;font-size:1.5rem;color:var(--green-2);margin-top:14px}
+.where{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.where a{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .15s}
+.where a:hover{border-color:var(--green)}
+.where small{color:var(--muted)}
+.where b{font-family:var(--f-display);font-weight:400;font-size:1.25rem}
+.todo{border:1.5px dashed var(--tan);border-radius:16px;padding:22px 26px;margin-top:22px}
+.todo p{margin:0;font-size:.98rem}
+.ph{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:middle}
+@media (max-width:860px){.story{grid-template-columns:1fr;gap:40px}.where{grid-template-columns:1fr 1fr}}
+
+/* progresso de leitura */
+.progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--tan);z-index:11}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.2fr .9fr;gap:64px;align-items:center;padding-block:72px 76px}
+.hero h1{font-size:clamp(2.9rem,6.4vw,5.6rem);margin:16px 0 26px}
+.hero .lead{font-size:1.2rem;color:var(--muted);max-width:30ch;margin-bottom:30px}
+.hero-note{position:relative;display:inline-block;margin-top:34px;font:700 1.55rem/1.15 var(--f-hand);color:var(--green-2);padding-left:46px}
+.hero-note svg{position:absolute;left:0;top:-8px;width:38px;height:38px;stroke:var(--green-2)}
+.photo{position:relative;margin:0;justify-self:center;width:min(100%,430px);background:var(--card);padding:14px 14px 10px;border:1px solid var(--line);box-shadow:0 22px 44px -26px var(--shadow);transform:rotate(2.2deg);transition:transform .4s ease}
+.photo:hover{transform:rotate(0deg)}
+.photo::before{content:"";position:absolute;top:-14px;left:36%;width:30%;height:28px;background:color-mix(in srgb,var(--tan) 75%,transparent);transform:rotate(-6deg)}
+.photo img{width:100%;aspect-ratio:1/1.06;object-fit:cover;object-position:center 30%}
+.photo figcaption{font:700 1.6rem/1 var(--f-hand);text-align:center;padding:12px 0 4px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;gap:44px;padding-block:44px 56px}.photo{width:min(92%,380px)}}
+
+/* faixa do podcast */
+.ticker{background:var(--green);color:var(--on-green);overflow:hidden;border-block:1px solid var(--green)}
+.ticker-track{display:flex;width:max-content;gap:0;animation:slide 48s linear infinite}
+.ticker:hover .ticker-track{animation-play-state:paused}
+.ticker span{white-space:nowrap;padding:15px 0;font-size:.95rem}
+.ticker span::after{content:"✳";margin-inline:26px;color:var(--tan)}
+.ticker b{font-family:var(--f-display);font-weight:400;font-size:1.05rem;margin-right:10px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+section.block{padding-block:88px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.head h2{font-size:clamp(2.2rem,4.4vw,3.4rem);margin-top:10px}
+.head p{color:var(--muted);max-width:52ch;margin-top:12px}
+.tint{background:var(--sage)}
+
+/* calculadora */
+.calc{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+.calc-intro p{color:var(--muted);margin-top:14px;max-width:44ch}
+.calc-intro .hand{display:block;font-size:1.6rem;color:var(--green-2);margin-top:24px;transform:rotate(-2deg);transform-origin:left}
+.fields{display:grid;gap:10px;margin-top:28px}
+.field{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.field label{font-size:.98rem}
+.field label small{display:block;color:var(--muted);font-size:.82rem}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;transition:border-color .15s}
+.money:focus-within{border-color:var(--green)}
+.money span{color:var(--muted);font-size:.88rem}
+.money input{width:100%;border:0;background:transparent;font:500 1rem var(--f-mono);color:var(--ink);padding:10px 6px;text-align:right;font-variant-numeric:tabular-nums;outline:none}
+.field.main{border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin-bottom:6px}
+@media (max-width:860px){.calc{grid-template-columns:1fr;gap:36px}}
+@media (max-width:420px){.field{grid-template-columns:1fr 128px}}
+
+/* cupom fiscal */
+.receipt{position:relative;background:var(--receipt);color:#262a22;font-family:var(--f-mono);font-size:.9rem;line-height:1.55;padding:30px 28px 34px;max-width:420px;justify-self:center;width:100%;
+  box-shadow:0 26px 40px -28px var(--shadow);transform:rotate(-1.2deg);
+  -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 100%/18px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat;
+  mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 100%/18px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat}
+.receipt .r-head{text-align:center;border-bottom:1px dashed #9a9a8a;padding-bottom:14px;margin-bottom:14px}
+.receipt .r-head strong{display:block;font-family:var(--f-display);font-weight:400;font-size:1.35rem;letter-spacing:.01em;color:#2a4636}
+.receipt .r-head span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#6b6c5f}
+.r-row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.r-row.dim{color:#6b6c5f}
+.r-sep{border-top:1px dashed #9a9a8a;margin:12px 0}
+.r-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:500}
+.r-total b{font-size:1.5rem;font-weight:500;color:#2a4636}
+.r-foot{margin-top:16px;text-align:center;font-size:.76rem;color:#6b6c5f;letter-spacing:.06em}
+.r-note{font:700 1.45rem/1.15 var(--f-hand);color:#2a4636;margin-top:16px;text-align:center}
+.bump{animation:bump .35s ease}
+@keyframes bump{40%{transform:scale(1.06)}}
+
+/* serviços */
+.services{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
+.svc{display:flex;flex-direction:column;gap:14px;padding:34px;border-radius:18px;border:1px solid var(--line);background:var(--card);min-width:0}
+.svc h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
+.svc p{color:var(--muted);flex:1}
+.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.svc li{padding-left:22px;position:relative}
+.svc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--tan)}
+.svc.dark{background:var(--green);color:var(--on-green);border-color:var(--green)}
+.svc.dark p{color:color-mix(in srgb,var(--on-green) 78%,transparent)}
+.svc.dark .eyebrow{color:var(--tan)}
+.svc .free{align-self:flex-start;font:700 1.35rem/1 var(--f-hand);background:var(--yellow);color:var(--ink);padding:4px 12px 6px;border-radius:6px;transform:rotate(-2deg)}
+@media (max-width:860px){.services{grid-template-columns:1fr}}
+
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.posts.two{grid-template-columns:repeat(2,1fr)}
+.post{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;min-width:0;transition:transform .2s ease,box-shadow .2s ease}
+.post:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px var(--shadow)}
+.post .meta{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.post .meta b{color:var(--green-2);font-weight:700}
+.post h3{font-size:1.55rem;line-height:1.12}
+.post p{color:var(--muted);flex:1}
+.post .go{font-weight:700;font-size:.93rem}
+.post .go::after{content:" →";transition:margin .2s}
+.post:hover .go::after{margin-left:4px}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter button{font:500 .92rem var(--f-body);color:var(--green);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
+.filter button:hover{border-color:var(--green)}
+.filter button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+@media (max-width:900px){.posts,.posts.two{grid-template-columns:1fr}}
+
+/* podcast */
+.pod{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
+.pod-cover{border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -30px var(--shadow);max-width:440px;width:100%;justify-self:center;transform:rotate(-1.5deg)}
+.eps{list-style:none;margin:26px 0 30px;padding:0;counter-reset:ep}
+.eps li{counter-increment:ep;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
+.eps li::before{content:"ep. " counter(ep,decimal-leading-zero);font:500 .8rem var(--f-mono);color:var(--muted)}
+@media (max-width:860px){.pod{grid-template-columns:1fr;gap:36px}}
+
+/* contato */
+.contact{background:var(--green);color:var(--on-green);padding-block:76px}
+.contact .wrap{display:grid;grid-template-columns:1.3fr auto;gap:32px;align-items:end}
+.contact h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
+.contact p{margin-top:14px;color:color-mix(in srgb,var(--on-green) 80%,transparent);max-width:46ch}
+.contact .hand{color:var(--tan);font-size:1.6rem;display:block;margin-bottom:6px}
+@media (max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+
+/* páginas internas */
+.pagehead{padding-block:64px 34px}
+.pagehead h1{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:14px 0 18px;max-width:18ch}
+.pagehead .lead{font-size:1.18rem;color:var(--muted);max-width:52ch}
+.article{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px;padding-bottom:90px}
+.prose h2{font-size:1.75rem;margin:40px 0 12px}
+.prose p{margin-bottom:18px;font-size:1.1rem}
+.prose .demo{font-size:.92rem;color:var(--muted);font-style:italic;margin-top:30px}
+.side{position:sticky;top:110px;align-self:start;display:grid;gap:22px}
+.margin-note{font:700 1.55rem/1.2 var(--f-hand);color:var(--green-2);transform:rotate(-1.5deg);border-left:3px solid var(--tan);padding-left:16px}
+.side .box{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
+.side .box p{color:var(--muted);font-size:.95rem;margin:6px 0 14px}
+@media (max-width:900px){.article{grid-template-columns:1fr;gap:20px}.side{position:static}}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-block:72px 88px}
+.about h1{font-size:clamp(2.6rem,5.4vw,4.4rem);margin:14px 0 22px}
+.about p{color:var(--muted);font-size:1.1rem;margin-bottom:16px;max-width:50ch}
+.about img{border-radius:22px;width:min(100%,460px);justify-self:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;background:var(--card)}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:36px;padding-block:44px 64px}}
+
+/* link na bio */
+.bio{max-width:520px;margin:0 auto;padding-block:56px 80px;text-align:center}
+.bio img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 30%;margin:0 auto 16px;border:4px solid var(--card);box-shadow:0 10px 24px -14px var(--shadow)}
+.bio h1{font-size:2.3rem}
+.bio .who{color:var(--muted);margin:8px 0 28px}
+.bio-list{display:grid;gap:12px;text-align:left}
+.bio-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:14px;border:1.5px solid var(--green);text-decoration:none;background:var(--card);font-weight:700;transition:transform .15s,background .15s}
+.bio-list a:hover{transform:translateY(-2px);background:var(--sage)}
+.bio-list a small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
+.bio-list a.first{background:var(--green);color:var(--on-green)}
+.bio-list a.first small{color:color-mix(in srgb,var(--on-green) 75%,transparent)}
+.bio-list a .arr{font:700 1.5rem var(--f-hand)}
+.bio .hand{display:block;font-size:1.5rem;color:var(--green-2);margin-top:26px}
+
+footer{border-top:1px solid var(--line);padding-block:30px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+.foot nav{display:flex;flex-wrap:wrap;gap:20px}
+.foot nav a{font-weight:500;font-size:.95rem}
+
+/* ===== V4: mais contraste e orientação ===== */
+:root{--line:#d2d3c2;--sage:#e2e9d6;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line:#38443b;--sage:#202c24;--card:#1f2721}}
+:root[data-theme="dark"]{--line:#38443b;--sage:#202c24;--card:#1f2721}
+.navlinks{gap:6px}
+.navlinks a{padding:7px 14px;border:0;border-radius:999px;transition:background .15s,color .15s}
+.navlinks a:hover{background:var(--sage)}
+.navlinks a[aria-current]{background:var(--green);color:var(--on-green);font-weight:700}
+@media (max-width:760px){.navlinks{gap:2px}.navlinks a{padding:6px 9px}}
+.crumb{background:var(--sage);border-bottom:1px solid var(--line)}
+.crumb .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px;font-size:.88rem;color:var(--muted)}
+.crumb a{color:var(--muted)}
+.crumb b{color:var(--ink);font-weight:700}
+.crumb .sep{color:var(--tan)}
+.crumb .here{margin-left:auto;font:700 1.25rem/1 var(--f-hand);color:var(--green-2)}
+@media (max-width:560px){.crumb .here{display:none}}
+.pagehead{border-bottom:1.5px solid var(--line);margin-bottom:40px}
+section.block+section.block{border-top:1.5px solid var(--line)}
+.tint{border-block:1.5px solid var(--line)}
+.head{padding-bottom:18px;border-bottom:1.5px solid var(--line)}
+.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tan);margin-right:9px;vertical-align:1px}
+.svc,.post,.path,.belief,.side .box,.where a,.bio-list a{border-width:1.5px;border-color:var(--line);box-shadow:0 1px 0 var(--line),0 14px 28px -22px var(--shadow)}
+.svc.dark{border-color:var(--green)}
+.post:hover,.path:hover,.where a:hover{border-color:var(--green);box-shadow:0 20px 34px -22px var(--shadow)}
+.post,.path{border-top:5px solid var(--tan)}
+.calc-cta{border:1.5px solid var(--line);box-shadow:0 18px 40px -30px var(--shadow)}
+.field.main{border-bottom-color:var(--green)}
+.contact{border-top:6px solid var(--tan)}
+
+@media (max-width:760px){.navlinks{gap:0}.navlinks a{padding:6px 6px;font-size:.76rem}}
+.svc .eyebrow{flex:0 0 auto}
+/* ===== transições ===== */
+.btn:active,.post:active,.path:active,.bio-list a:active{transform:scale(.98)}
+.page-in{animation:pageIn .55s cubic-bezier(.2,.7,.2,1) both}
+.page-in>*{animation:pageIn .6s cubic-bezier(.2,.7,.2,1) both}
+.page-in>*:nth-child(2){animation-delay:.08s}
+.page-in>*:nth-child(3){animation-delay:.16s}
+.page-in>*:nth-child(4){animation-delay:.24s}
+@keyframes pageIn{from{opacity:0;transform:translateY(14px)}}
+.crumb-in .wrap{animation:crumbIn .4s ease both}
+@keyframes crumbIn{from{opacity:0;transform:translateX(-10px)}}
+.navlinks a[aria-current]{animation:pill .35s ease}
+@keyframes pill{from{transform:scale(.9)}}
+.photo img,.about img,.pod-cover{transition:transform .5s ease}
+.about img:hover,.pod-cover:hover{transform:scale(1.02) rotate(-.5deg)}
+@supports (animation-timeline:view()){
+  .post,.path,.belief,.svc,.where a,.calc-cta,.eps li,.quote{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
+  @keyframes reveal{from{opacity:0;transform:translateY(28px)}}
+}
+::view-transition-old(root){animation:vtOut .22s ease both}
+::view-transition-new(root){animation:vtIn .38s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vtOut{to{opacity:0}}
+@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
+/* ===== Money, o assistente ===== */
+.money-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;border:0;background:var(--green);color:var(--on-green);font:700 .95rem var(--f-body);cursor:pointer;box-shadow:0 14px 30px -12px rgba(20,30,24,.55);transition:transform .2s ease,box-shadow .2s}
+.money-fab:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(20,30,24,.6)}
+.coin{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#22291f;font:400 1rem var(--f-display);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--tan) 80%,transparent);flex:0 0 auto}
+.money-fab .ping{position:absolute;top:4px;left:36px;width:10px;height:10px;border-radius:50%;background:var(--tan);border:2px solid var(--green);animation:ping 2s ease-in-out infinite}
+@keyframes ping{50%{transform:scale(1.35)}}
+.money-fab[aria-expanded="true"]{transform:scale(.92);opacity:0;pointer-events:none}
+.money-panel{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:31;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -28px rgba(20,30,24,.55);overflow:hidden;transform-origin:100% 100%;animation:panelIn .32s cubic-bezier(.2,.8,.2,1) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
+.mp-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--green);color:var(--on-green)}
+.mp-head .who{flex:1;min-width:0;line-height:1.25}
+.mp-head b{display:block;font:400 1.15rem var(--f-display)}
+.mp-head small{font-size:.8rem;opacity:.8}
+.mp-close{border:0;background:transparent;color:inherit;width:36px;height:36px;border-radius:50%;font-size:1.3rem;cursor:pointer}
+.mp-close:hover{background:color-mix(in srgb,var(--on-green) 15%,transparent)}
+.mp-log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:msgIn .28s ease both}
+@keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
+.msg.bot{align-self:flex-start;background:var(--card);border:1.5px solid var(--line);border-bottom-left-radius:4px}
+.msg.me{align-self:flex-end;background:var(--green);color:var(--on-green);border-bottom-right-radius:4px}
+.msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
+.msg .acts a{font-size:.82rem;font-weight:700;text-decoration:none;padding:5px 11px;border-radius:999px;background:var(--sage);border:1px solid var(--line);color:var(--ink)}
+.msg .acts a:hover{border-color:var(--green)}
+.typing{display:inline-flex;gap:4px;align-items:center;height:1.2em}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
+.mp-chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.mp-chips::-webkit-scrollbar{display:none}
+.mp-chips button{flex:0 0 auto;font:500 .82rem var(--f-body);color:var(--green);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.mp-chips button:hover{border-color:var(--green)}
+.mp-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1.5px solid var(--line);background:var(--card)}
+.mp-form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font:400 .95rem var(--f-body);background:var(--paper);color:var(--ink);outline:none}
+.mp-form input:focus{border-color:var(--green)}
+.mp-form button{border:0;border-radius:999px;background:var(--green);color:var(--on-green);font:700 .9rem var(--f-body);padding:0 16px;cursor:pointer}
+.mp-form button:disabled{opacity:.5;cursor:default}
+.mp-foot{font-size:.72rem;color:var(--muted);text-align:center;padding:0 12px 10px;background:var(--card)}
+@media (max-width:520px){
+  .money-fab .lbl{display:none}.money-fab{padding:7px}
+  .money-panel{right:0;left:0;bottom:0;width:100%;height:min(86vh,640px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+}
+[hidden]{display:none!important}
+</style>
+<link rel="icon" href="img/gabriel-retrato.webp">
+</head>
+<body>
+<a href="#conteudo" class="skip" id="skip">Ir para o conteúdo</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="bar">
+  <div class="wrap nav">
+    <a href="#inicio" class="brand" aria-label="Gabriel Silva, início"><strong>gabriel silva</strong><small>planejamento financeiro</small></a>
+    <nav class="navlinks" aria-label="Menu principal">
+      <a href="#quem-sou">Quem sou</a>
+      <a href="#consultoria">Como ajudo</a>
+      <a href="#calculadora">Calculadora</a>
+      <a href="#blog">Blog</a>
+      <a href="#podcast">Podcast</a>
+    </nav>
+    <a class="btn" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Bora conversar?</a>
+  </div>
+</header>
+
+<nav class="crumb" id="crumb" aria-label="Você está em" hidden><div class="wrap"><a href="#inicio">Início</a><span class="sep">/</span><span id="crumb-path"></span><span class="here" id="crumb-here"></span></div></nav>
+<main id="conteudo" tabindex="-1">
+
+<!-- ============ INÍCIO ============ -->
+<div data-page="inicio" data-title="Gabriel Silva · Finanças com os pés no chão">
+  <section class="wrap hero">
+    <div>
+      <p class="eyebrow">Gabriel Silva · planejamento financeiro</p>
+      <h1>finanças com os <span class="mark">pés no chão.</span></h1>
+      <p class="lead">Te ajudo a entender pra onde vai seu dinheiro e a fazer planos que cabem na sua vida.</p>
+      <div class="actions">
+        <a class="btn" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Marcar um papo gratuito</a>
+        <a class="btn alt" href="#calculadora">Quanto custa a minha vida?</a>
+      </div>
+      <p class="hero-note"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6c2 14 10 22 26 24"/><path d="M24 24l8 6-9 3"/></svg>sem planilha impossível, prometo</p>
+    </div>
+    <figure class="photo">
+      <img src="img/gabriel-hero.webp" alt="Gabriel Silva, de óculos e camisa azul, apoiando o rosto na mão" width="1000" height="1000">
+      <figcaption>oi, eu sou o gabriel :)</figcaption>
+    </figure>
+  </section>
+
+  <div class="ticker" aria-label="Episódios do podcast Fica com o Troco">
+    <div class="ticker-track">
+      <span><b>fica com o troco</b> por que a IA não vai resolver sua vida financeira</span>
+      <span>você sabe quanto gasta, mas sabe quanto sua vida custa?</span>
+      <span>por que você sempre abandona a planilha de gastos</span>
+      <span>o algoritmo tá gastando por você?</span>
+      <span aria-hidden="true"><b>fica com o troco</b> por que a IA não vai resolver sua vida financeira</span>
+      <span aria-hidden="true">você sabe quanto gasta, mas sabe quanto sua vida custa?</span>
+      <span aria-hidden="true">por que você sempre abandona a planilha de gastos</span>
+      <span aria-hidden="true">o algoritmo tá gastando por você?</span>
+    </div>
+  </div>
+
+  <section class="block">
+    <div class="wrap">
+      <div class="calc-cta">
+        <div>
+          <p class="eyebrow">Calculadora do custo de vida real</p>
+          <h2>sua vida custa mais do que o extrato mostra.</h2>
+          <p>IPVA, material escolar, presentes de fim de ano. Os gastos que aparecem uma vez por ano também são gastos do mês. Faça a conta em 1 minuto e descubra quanto separar.</p>
+          <a class="btn" href="#calculadora">Fazer o meu cálculo</a><span class="hand">leva 1 minutinho</span>
+        </div>
+        <a class="receipt mini-receipt" href="#calculadora" aria-label="Abrir a calculadora" style="text-decoration:none">
+          <div class="r-head"><strong>Fica com o Troco</strong><span>cupom do custo de vida real</span></div>
+          <div class="r-row"><span>MÊS COMUM</span><span>R$ 3.200</span></div>
+          <div class="r-row dim"><span>IPVA / IPTU</span><span>R$ 150</span></div>
+          <div class="r-row dim"><span>Presentes</span><span>R$ 100</span></div>
+          <div class="r-row dim"><span>Férias</span><span>R$ 300</span></div>
+          <div class="r-row dim"><span>...</span><span></span></div>
+          <div class="r-sep"></div>
+          <div class="r-total"><span>CUSTO REAL</span><b>R$ ?</b></div>
+          <p class="r-foot">e o seu, quanto dá?</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" style="padding-top:0">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Por onde começar</p><h2>escolhe o seu caminho.</h2></div></div>
+      <div class="paths">
+        <a class="path" href="#quem-sou"><p class="eyebrow">Quem sou</p><h3>prazer, gabriel.</h3><p>Quem está do outro lado da conversa e como eu enxergo dinheiro.</p><span class="go">Me conhecer</span></a>
+        <a class="path" href="#consultoria"><p class="eyebrow">Como ajudo</p><h3>consultoria e palestras</h3><p>Planejamento financeiro pra você e rodas de conversa pra equipes e eventos.</p><span class="go">Ver como funciona</span></a>
+        <a class="path" href="#podcast"><p class="eyebrow">Podcast</p><h3>fica com o troco</h3><p>Histórias, reflexões e um papo sobre dinheiro que cabe no meio do seu dia.</p><span class="go">Ouvir episódios</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="block tint">
+    <div class="wrap">
+      <div class="head">
+        <div><p class="eyebrow">Blog</p><h2>dinheiro dá assunto.</h2><p>Leituras pra pensar no jeito como a gente ganha, gasta e faz planos.</p></div>
+        <a class="link" href="#blog">Ver todos os artigos</a>
+      </div>
+      <div class="posts" data-posts="3"></div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <div><span class="hand">me conta o que te trouxe até aqui</span><h2>quer conversar sobre a sua vida financeira?</h2><p>O primeiro papo é gratuito e sem compromisso.</p></div>
+      <a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ QUEM SOU ============ -->
+<div data-page="quem-sou" data-title="Quem sou · Gabriel Silva" hidden>
+  <section class="wrap about">
+    <div>
+      <p class="eyebrow">Quem sou</p>
+      <h1>oi, eu sou o gabriel.</h1>
+      <p>Sou planejador e consultor financeiro. Também falo sobre dinheiro no Instagram, no YouTube e no podcast <em>Fica com o Troco</em>, onde cabem histórias, reflexões e até uma fofoca de vez em quando.</p>
+      <p>O que me interessa é o que acontece com o dinheiro no dia a dia. As escolhas no mercado, os planos que ficam pra depois e as conversas que a gente evita ter.</p>
+      <ul class="chips"><li>Planejamento financeiro</li><li>Consultoria</li><li>Palestras</li><li>Podcast</li></ul>
+    </div>
+    <img src="img/gabriel-retrato.webp" width="900" height="900" alt="Retrato de Gabriel Silva, de óculos e camisa azul">
+  </section>
+
+  <div class="quote-wrap">
+    <div class="wrap">
+      <p class="quote">dinheiro não é sobre planilha. é sobre a vida que você quer levar.</p>
+      <span class="hand">— o jeito que eu enxergo finanças</span>
+    </div>
+  </div>
+
+  <section class="wrap story" style="padding-top:88px">
+    <div>
+      <p class="eyebrow">Minha história</p>
+      <h2>por que eu falo de dinheiro</h2>
+      <p>Muita gente cresce sem conversar sobre dinheiro em casa. Aprende na marra, entre um boleto e outro, e carrega a sensação de que todo mundo sabe o que está fazendo, menos você.</p>
+      <p>Eu quis ser a pessoa que torna essa conversa leve. Sem jargão, sem fórmula mágica e sem julgar o extrato de ninguém. Só olhando com calma pra onde o dinheiro vai e montando planos que cabem na vida real.</p>
+      <p>Foi assim que nasceram a consultoria, as rodas de conversa e o <em>Fica com o Troco</em>.</p>
+      <div class="todo"><p><span class="ph">a completar</span>Formação, certificações e trajetória profissional do Gabriel. Esse trecho entra com as informações do LinkedIn dele.</p></div>
+    </div>
+    <div>
+      <p class="eyebrow">No que eu acredito</p>
+      <div class="beliefs">
+        <div class="belief"><h3>pés no chão</h3><p>Plano bom é o que você consegue seguir. Começa onde você está, não onde a internet diz que deveria estar.</p></div>
+        <div class="belief"><h3>sem julgamento</h3><p>Ninguém precisa ter vergonha do próprio extrato. A gente olha os números pra decidir, não pra se culpar.</p></div>
+        <div class="belief"><h3>dinheiro é comportamento</h3><p>A maior parte das decisões financeiras acontece no meio do dia, no scroll, no mercado. É ali que vale prestar atenção.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:88px">
+    <p class="eyebrow" style="margin-bottom:16px">Onde me encontrar</p>
+    <div class="where">
+      <a href="https://www.instagram.com/ogabrielmds/" target="_blank" rel="noopener"><small>Instagram</small><b>@ogabrielmds</b></a>
+      <a href="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY" target="_blank" rel="noopener"><small>Podcast</small><b>Fica com o Troco</b></a>
+      <a href="https://www.youtube.com/@ogabrielmds" target="_blank" rel="noopener"><small>YouTube</small><b>@ogabrielmds</b></a>
+      <a href="https://www.linkedin.com/in/ogabrielmds/" target="_blank" rel="noopener"><small>LinkedIn</small><b>Gabriel Silva</b></a>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <div><span class="hand">agora que você me conhece</span><h2>me conta da sua vida financeira?</h2><p>O primeiro papo é gratuito e sem compromisso.</p></div>
+      <a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CALCULADORA ============ -->
+<div data-page="calculadora" data-title="Calculadora do custo de vida real · Gabriel Silva" hidden>
+  <section class="block" style="padding-top:64px">
+    <div class="wrap calc">
+      <div class="calc-intro">
+        <p class="eyebrow">Faça a conta</p>
+        <h1 style="font-size:clamp(2.4rem,5vw,4rem);margin-top:12px">quanto custa a sua vida de verdade?</h1>
+        <p>O extrato do mês mostra o que aconteceu. Mas e o IPVA, o material escolar, o presente de fim de ano? Coloque seus números e veja quanto separar por mês pra esses gastos pararem de te pegar de surpresa.</p>
+        <div class="fields">
+          <div class="field main">
+            <label for="c-mes">Gastos de um mês comum<small>moradia, mercado, transporte, contas</small></label>
+            <div class="money"><span>R$</span><input id="c-mes" inputmode="numeric" value="3.200" data-k="mes"></div>
+          </div>
+          <div class="field"><label for="c-ipva">IPVA, IPTU e licenciamento<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-ipva" inputmode="numeric" value="1.800" data-k="ano" data-label="IPVA / IPTU"></div></div>
+          <div class="field"><label for="c-escola">Material e matrícula escolar<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-escola" inputmode="numeric" value="900" data-k="ano" data-label="Escola"></div></div>
+          <div class="field"><label for="c-presentes">Presentes e fim de ano<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-presentes" inputmode="numeric" value="1.200" data-k="ano" data-label="Presentes"></div></div>
+          <div class="field"><label for="c-manut">Manutenção da casa e do carro<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-manut" inputmode="numeric" value="1.500" data-k="ano" data-label="Manutenção"></div></div>
+          <div class="field"><label for="c-ferias">Férias e viagens<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-ferias" inputmode="numeric" value="3.600" data-k="ano" data-label="Férias"></div></div>
+        </div>
+        <span class="hand">valores de exemplo, troca pelos seus ↑</span>
+        <div class="actions" style="margin-top:22px"><button type="button" class="btn alt" data-money="Explica meu resultado da calculadora">Pedir pro Money explicar meu resultado</button></div>
+      </div>
+
+      <div class="receipt" aria-live="polite">
+        <div class="r-head"><strong>Fica com o Troco</strong><span>cupom do custo de vida real</span></div>
+        <div class="r-row"><span>MÊS COMUM</span><span id="r-mes">R$ 0</span></div>
+        <div class="r-sep"></div>
+        <div class="r-row dim"><span>GASTOS DO ANO ÷ 12</span><span></span></div>
+        <div id="r-items"></div>
+        <div class="r-sep"></div>
+        <div class="r-row"><span>INVISÍVEIS / MÊS</span><span id="r-inv">R$ 0</span></div>
+        <div class="r-sep"></div>
+        <div class="r-total"><span>CUSTO REAL / MÊS</span><b id="r-total">R$ 0</b></div>
+        <p class="r-note" id="r-note"></p>
+        <p class="r-foot">*** obrigado pela preferência ***<br>@ogabrielmds</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact">
+    <div class="wrap">
+      <div><span class="hand">deu um número que assustou?</span><h2>bora transformar essa conta num plano?</h2><p>No primeiro papo, que é gratuito, a gente olha esse número junto e vê por onde começar.</p></div>
+      <a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Marcar um papo gratuito</a>
+    </div>
+  </section>
+</div>
+
+<!-- ============ CONSULTORIA ============ -->
+<div data-page="consultoria" data-title="Como posso ajudar · Gabriel Silva" hidden>
+  <div class="wrap pagehead"><p class="eyebrow">Como posso ajudar</p><h1>vamos falar de dinheiro?</h1><p class="lead">Consultoria financeira para pessoas, e palestras e rodas de conversa para equipes, grupos e eventos.</p></div>
+  <section class="wrap" style="padding-bottom:72px">
+    <div class="services">
+      <article class="svc dark">
+        <span class="free">o 1º papo é grátis</span>
+        <p class="eyebrow">Para você</p>
+        <h3>Planejamento financeiro</h3>
+        <p>Um espaço pra olhar com calma para o dinheiro que entra, o que sai e os planos que você quer colocar de pé.</p>
+        <div class="actions"><a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Marcar um papo gratuito</a></div>
+      </article>
+      <article class="svc">
+        <p class="eyebrow">O que cabe no primeiro papo?</p>
+        <h3>Você conta, a gente organiza</h3>
+        <p>Você conta o que está acontecendo com o seu dinheiro e o que gostaria de organizar. É também o momento de tirar dúvidas e entender se a consultoria faz sentido pra você.</p>
+        <ul><li>Sem julgamento sobre o seu extrato</li><li>Sem compromisso de contratar</li><li>Pelo WhatsApp, no seu horário</li></ul>
+      </article>
+      <article class="svc" style="grid-column:1/-1">
+        <p class="eyebrow">Para equipes, grupos e eventos</p>
+        <h3>Palestras e rodas de conversa</h3>
+        <p>Conversas sobre dinheiro e comportamento. Um dos temas mais pedidos: <b>os diferentes caminhos para os primeiros R$100 mil (e o que vem depois disso!)</b>.</p>
+        <a class="link" href="https://wa.link/tyljc7" target="_blank" rel="noopener">Conversar sobre um evento</a>
+      </article>
+    </div>
+  </section>
+</div>
+
+<!-- ============ BLOG ============ -->
+<div data-page="blog" data-title="Blog · Gabriel Silva" hidden>
+  <div class="wrap pagehead"><p class="eyebrow">Blog</p><h1>dinheiro dá assunto.</h1><p class="lead">Textos sobre dinheiro e as decisões que fazem parte da nossa rotina.</p></div>
+  <section class="wrap" style="padding-bottom:88px">
+    <div class="filter" role="group" aria-label="Filtrar artigos">
+      <button type="button" aria-pressed="true" id="f-todos">Todos</button>
+      <button type="button" aria-pressed="false" id="f-plan">Planejamento</button>
+      <button type="button" aria-pressed="false" id="f-org">Organização</button>
+      <button type="button" aria-pressed="false" id="f-comp">Comportamento</button>
+      <button type="button" aria-pressed="false" id="f-metas">Metas</button>
+    </div>
+    <div class="posts two" data-posts="all"></div>
+  </section>
+</div>
+
+<!-- artigo (preenchido via script) -->
+<div data-page="artigo" data-title="" hidden id="artigo-view"></div>
+
+<!-- ============ PODCAST ============ -->
+<div data-page="podcast" data-title="Fica com o Troco · Gabriel Silva" hidden>
+  <section class="wrap pod block">
+    <img class="pod-cover" src="img/podcast-fica-com-o-troco.webp" alt="Capa do podcast Fica com o Troco, por Gabriel Silva" width="640" height="640">
+    <div>
+      <p class="eyebrow">Podcast</p>
+      <h1 style="font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 16px">fica com o troco</h1>
+      <p style="color:var(--muted);font-size:1.15rem;max-width:44ch">Histórias, reflexões e um papo sobre dinheiro que cabe no meio do seu dia.</p>
+      <ol class="eps">
+        <li>por que a IA não vai resolver sua vida financeira</li>
+        <li>você sabe quanto gasta, mas sabe quanto sua vida custa?</li>
+        <li>por que você sempre abandona a planilha de gastos</li>
+        <li>o algoritmo tá gastando por você?</li>
+      </ol>
+      <div class="actions"><a class="btn" href="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY" target="_blank" rel="noopener">Ouvir no Spotify</a></div>
+    </div>
+  </section>
+</div>
+
+<!-- ============ LINK NA BIO ============ -->
+<div data-page="links" data-title="@ogabrielmds · links" hidden>
+  <section class="wrap bio">
+    <img src="img/gabriel-retrato.webp" alt="Gabriel Silva">
+    <h1>gabriel silva</h1>
+    <p class="who">te ajudo a planejar suas finanças com os pés no chão :)</p>
+    <div class="bio-list">
+      <a class="first" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener"><span>Papo inicial (gratuito)<small>pelo WhatsApp</small></span><span class="arr">→</span></a>
+      <a href="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY" target="_blank" rel="noopener"><span>Podcast Fica com o Troco<small>no Spotify</small></span><span class="arr">→</span></a>
+      <a href="#blog"><span>Blog<small>textos sobre dinheiro e vida real</small></span><span class="arr">→</span></a>
+      <a href="https://www.youtube.com/@ogabrielmds?sub_confirmation=1" target="_blank" rel="noopener"><span>Canal no YouTube<small>vídeos novos toda semana</small></span><span class="arr">→</span></a>
+      <a href="https://wa.link/tyljc7" target="_blank" rel="noopener"><span>Contrate: palestras e rodas de conversa<small>para equipes, grupos e eventos</small></span><span class="arr">→</span></a>
+      <a href="#calculadora"><span>Quanto custa a sua vida de verdade?<small>faça a conta em 1 minuto</small></span><span class="arr">→</span></a>
+    </div>
+    <span class="hand">essa página substitui o linktree :)</span>
+  </section>
+</div>
+
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="brand" href="#inicio"><strong>gabriel silva</strong><small>finanças com os pés no chão · © 2026</small></a>
+    <nav aria-label="Redes">
+      <a href="https://www.instagram.com/ogabrielmds/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/in/ogabrielmds/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY" target="_blank" rel="noopener">Spotify</a>
+      <a href="https://www.youtube.com/@ogabrielmds" target="_blank" rel="noopener">YouTube</a>
+      <a href="#links">Link na bio</a>
+    </nav>
+  </div>
+</footer>
+
+<button class="money-fab" id="money-fab" type="button" aria-expanded="false" aria-controls="money-panel"><span class="coin" aria-hidden="true">R$</span><span class="ping" aria-hidden="true"></span><span class="lbl">Pergunte ao Money</span></button>
+<section class="money-panel" id="money-panel" role="dialog" aria-label="Money, assistente virtual do Gabriel" hidden>
+  <div class="mp-head"><span class="coin" aria-hidden="true">R$</span><div class="who"><b>Money</b><small id="mp-status">assistente virtual do Gabriel</small></div><button class="mp-close" id="mp-close" type="button" aria-label="Fechar o Money">×</button></div>
+  <div class="mp-log" id="mp-log" aria-live="polite"></div>
+  <div class="mp-chips" id="mp-chips">
+    <button type="button">Como começo a me organizar?</button>
+    <button type="button">Quanto guardar de reserva?</button>
+    <button type="button">Explica meu resultado da calculadora</button>
+    <button type="button">Como funciona a consultoria?</button>
+    <button type="button">Tem podcast?</button>
+  </div>
+  <form class="mp-form" id="mp-form"><label for="mp-input" class="skip">Sua pergunta</label><input id="mp-input" autocomplete="off" placeholder="Pergunte sobre dinheiro..." maxlength="500"><button type="submit" id="mp-send">Enviar</button></form>
+  <p class="mp-foot">O Money dá orientações gerais, não recomendações de investimento.</p>
+</section>
+
+<script>
+const SPOTIFY="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY";
+const POSTS=[
+ {slug:"quanto-custa-sua-vida",topic:"Planejamento",min:4,
+  title:"Quanto custa a sua vida de verdade?",
+  ex:"O extrato do mês mostra o que aconteceu. E as despesas que aparecem só de vez em quando?",
+  note:"o gasto que aparece uma vez por ano também é gasto do mês. só que parcelado em silêncio.",
+  body:`<h2>Comece pelo mês comum</h2><p>Pense em um mês em que nada de muito diferente aconteceu. Liste as despesas que costumam aparecer nele, como moradia, alimentação, transporte e saúde. Inclua também os pequenos gastos que fazem parte da sua rotina.</p><h2>Olhe para o ano inteiro</h2><p>Tem gasto que fica invisível quando você olha só o último mês. Material escolar, manutenção, presentes e seguros são bons exemplos. Abra o extrato dos últimos meses para lembrar do que ficou fora.</p><h2>Compare com a vida que você quer levar</h2><p>Veja o que você faz questão de manter e o que toparia ajustar. Essa conversa dá contexto aos números e ajuda a escolher por onde começar.</p>`,
+  tool:true},
+ {slug:"planilha-de-gastos",topic:"Organização",min:3,
+  title:"Por que a planilha de gastos fica pelo caminho?",
+  ex:"Se registrar cada compra virou mais uma obrigação, talvez seja hora de mexer no jeito de acompanhar.",
+  note:"uma planilha boa é a que responde uma pergunta. não a que tem mais abas.",
+  body:`<h2>Escolha a pergunta que você quer responder</h2><p>Você quer entender quanto compromete com despesas fixas? Quer descobrir o que está crescendo no cartão? Comece com uma pergunta que faça diferença no seu mês.</p><h2>Reduza o trabalho</h2><p>Use poucas categorias e escolha um horário realista para olhar os lançamentos. O extrato do banco pode ajudar a reconstituir a semana mesmo que você tenha esquecido de anotar alguma coisa.</p><h2>Use o registro para decidir</h2><p>Na próxima revisão, escolha um gasto ou hábito para observar. A planilha ganha uma função concreta quando você consegue tirar dela uma decisão para a semana seguinte.</p>`},
+ {slug:"compras-por-impulso",topic:"Comportamento",min:3,
+  title:"O algoritmo tá gastando por você?",
+  ex:"Uma conversa sobre notificações, promoções e compras que surgem no meio do scroll.",
+  note:"guarda o link e volta amanhã. se ainda fizer sentido, aí a gente conversa.",
+  body:`<h2>Repare onde começa a vontade</h2><p>Às vezes você abre o celular para responder uma mensagem e termina olhando uma promoção. Vale observar quais notificações ou perfis costumam iniciar esse caminho.</p><h2>Crie um intervalo</h2><p>Quando algo chamar atenção, experimente guardar o link e voltar depois. Com algum tempo, fica mais fácil lembrar onde você usaria aquilo e se já tem algo que cumpra a mesma função.</p><h2>Ajuste o que aparece no seu dia</h2><p>Se uma notificação sempre dispara a mesma vontade, desligá-la pode reduzir a frequência com que você tem de decidir sobre aquela compra.</p>`},
+ {slug:"primeiros-100-mil",topic:"Metas",min:4,
+  title:"Os primeiros R$100 mil não têm um caminho só",
+  ex:"Tem quem chegue lá guardando pouco por muito tempo e quem acelere com renda extra. Os dois estão certos.",
+  note:"o ritmo certo é o que você consegue manter. o resto é comparação.",
+  body:`<h2>Por que o começo parece tão lento</h2><p>Nos primeiros anos, quase todo o crescimento vem do que você guarda. Os rendimentos ainda são pequenos perto do esforço, e é aí que muita gente desanima.</p><h2>Caminhos diferentes, mesmo destino</h2><p>Guardando R$800 por mês com rendimento de 0,8% ao mês, você chega perto de R$100 mil em cerca de 7 anos. Com R$1.500 por mês, em pouco mais de 4 anos e meio. Não existe certo ou errado, existe o ritmo que cabe na sua vida.</p><h2>E o que vem depois</h2><p>Quando o patrimônio cresce, os rendimentos começam a trabalhar junto com você. Esse é o tema de uma das minhas rodas de conversa. Se quiser levar para a sua equipe ou grupo, me chama.</p>`}
+];
+const card=p=>`<a class="post" href="#${p.slug}" data-topic="${p.topic}"><span class="meta"><b>${p.topic}</b><span>${p.min} min</span></span><h3>${p.title}</h3><p>${p.ex}</p><span class="go">Ler artigo</span></a>`;
+document.querySelectorAll("[data-posts]").forEach(el=>{const n=el.dataset.posts;el.innerHTML=(n==="all"?POSTS:POSTS.slice(0,+n)).map(card).join("")});
+
+const filter=document.querySelector(".filter");
+filter.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+  filter.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
+  document.querySelectorAll('[data-posts="all"] .post').forEach(a=>a.hidden=b.textContent!=="Todos"&&a.dataset.topic!==b.textContent)});
+
+const artView=document.getElementById("artigo-view");
+function renderPost(p){
+  const others=POSTS.filter(x=>x!==p).slice(0,2);
+  artView.innerHTML=`<div class="wrap pagehead"><p class="eyebrow">${p.topic} · ${p.min} min de leitura</p><h1>${p.title}</h1><p class="lead">${p.ex}</p></div>
+  <div class="wrap article"><article class="prose">${p.body}<p class="demo">Texto de demonstração inspirado em temas do podcast Fica com o Troco.</p>
+  <div class="actions" style="margin-top:28px"><a class="btn" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Conversar com o Gabriel</a><a class="btn alt" href="#blog">Voltar para o blog</a></div></article>
+  <aside class="side"><p class="margin-note">${p.note}</p>
+  ${p.tool?`<div class="box"><p class="eyebrow">Faça a conta</p><p>Descubra quanto custa a sua vida, com os gastos invisíveis do ano.</p><a class="link" href="#calculadora">Abrir a calculadora</a></div>`:""}
+  <div class="box"><p class="eyebrow">No podcast</p><p>Esse tema também virou episódio do Fica com o Troco.</p><a class="link" href="${SPOTIFY}" target="_blank" rel="noopener">Ouvir no Spotify</a></div>
+  <div class="box"><p class="eyebrow">Leia também</p>${others.map(o=>`<p style="margin:10px 0 0"><a class="link" href="#${o.slug}">${o.title}</a></p>`).join("")}</div></aside></div>`;
+}
+
+/* roteador: #inicio, #sobre, #consultoria, #blog, #podcast, #links, #<post>, #<seção da home> */
+const CRUMB={"quem-sou":["Quem sou","prazer, gabriel"],"consultoria":["Como ajudo","vamos conversar?"],"calculadora":["Calculadora","faça a sua conta"],"blog":["Blog","dinheiro dá assunto"],"podcast":["Podcast","fica com o troco"],"links":["Link na bio","tudo num lugar só"]};
+const views=[...document.querySelectorAll("[data-page]")];
+const navLinks=[...document.querySelectorAll(".navlinks a")];
+const progress=document.getElementById("progress");
+function show(){
+  let h=decodeURIComponent(location.hash.slice(1));if(h==="sobre")h="quem-sou";
+  const post=POSTS.find(p=>p.slug===h);
+  let view=views.find(v=>v.dataset.page===h&&v.dataset.page!=="artigo");
+  let anchor=null;
+  if(post){renderPost(post);view=artView;view.dataset.title=post.title+" · Gabriel Silva"}
+  else if(!view){view=views[0];anchor=h?document.getElementById(h):null}
+  views.forEach(v=>v.hidden=v!==view);
+  document.title=view.dataset.title;
+  const sect=post?"blog":view.dataset.page;
+  navLinks.forEach(a=>a.getAttribute("href")==="#"+sect?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  progress.hidden=!post;
+  const crumb=document.getElementById("crumb"),cp=document.getElementById("crumb-path"),ch=document.getElementById("crumb-here");
+  if(post){cp.innerHTML='<a href="#blog">Blog</a><span class="sep"> / </span><b></b>';cp.querySelector("b").textContent=post.title;ch.textContent="boa leitura :)";crumb.hidden=false}
+  else if(CRUMB[view.dataset.page]){const c=CRUMB[view.dataset.page];cp.innerHTML="<b></b>";cp.querySelector("b").textContent=c[0];ch.textContent=c[1];crumb.hidden=false}
+  else crumb.hidden=true;
+  if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView());else window.scrollTo(0,0);
+}
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let first=true;
+function go(){
+  const run=()=>{show();if(!first&&!reduce){const v=views.find(x=>!x.hidden);v.classList.remove("page-in");void v.offsetWidth;v.classList.add("page-in");const c=document.getElementById("crumb");c.classList.remove("crumb-in");void c.offsetWidth;c.classList.add("crumb-in")}first=false};
+  if(!first&&!reduce&&document.startViewTransition){document.startViewTransition(run)}else run();
+}
+addEventListener("hashchange",go);
+addEventListener("scroll",()=>{if(progress.hidden)return;const d=document.documentElement;const max=d.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`},{passive:true});
+document.getElementById("skip").addEventListener("click",e=>{e.preventDefault();document.getElementById("conteudo").focus()});
+go();
+
+/* calculadora */
+const fmt=n=>"R$ "+Math.round(n).toLocaleString("pt-BR");
+const num=v=>+(String(v).replace(/\D/g,""))||0;
+const inputs=[...document.querySelectorAll(".calc input")];
+const rTotal=document.getElementById("r-total");
+let last=0;
+function calc(){
+  let mes=0,anoTot=0,rows="";
+  inputs.forEach(i=>{const v=num(i.value);if(i.dataset.k==="mes")mes=v;else{anoTot+=v;rows+=`<div class="r-row dim"><span>${i.dataset.label}</span><span>${fmt(v/12)}</span></div>`}});
+  const inv=anoTot/12,total=mes+inv;
+  document.getElementById("r-mes").textContent=fmt(mes);
+  document.getElementById("r-items").innerHTML=rows;
+  document.getElementById("r-inv").textContent=fmt(inv);
+  rTotal.textContent=fmt(total);
+  const pct=mes?Math.round(inv/mes*100):0;
+  document.getElementById("r-note").textContent=inv>0?`sua vida custa ${pct}% a mais do que o extrato do mês mostra`:"sem gastos invisíveis? me conta seu segredo :)";
+  if(Math.round(total)!==last){rTotal.classList.remove("bump");void rTotal.offsetWidth;rTotal.classList.add("bump");last=Math.round(total)}
+}
+inputs.forEach(i=>i.addEventListener("input",()=>{const n=num(i.value);i.value=n?n.toLocaleString("pt-BR"):"";calc()}));
+calc();
+
+/* ===== Money ===== */
+(function(){
+const fab=document.getElementById("money-fab"),panel=document.getElementById("money-panel"),log=document.getElementById("mp-log"),
+  form=document.getElementById("mp-form"),input=document.getElementById("mp-input"),send=document.getElementById("mp-send"),status=document.getElementById("mp-status");
+const WA="https://dm.wa.link/9rskc8";
+const LINKS={calculadora:["Abrir a calculadora","#calculadora"],consultoria:["Como o Gabriel ajuda","#consultoria"],quemsou:["Quem é o Gabriel","#quem-sou"],
+  blog:["Ler o blog","#blog"],podcast:["Ouvir o podcast","#podcast"],whatsapp:["Papo gratuito no WhatsApp",WA],palestras:["Palestras e rodas","https://wa.link/tyljc7"]};
+POSTS.forEach(p=>LINKS["post-"+p.slug]=["Ler: "+p.title,"#"+p.slug]);
+let sample=null,turns=[],busy=false,ctl=null,opened=false;
+window.claude?.use?.("sample")?.then(s=>{sample=s}).catch(()=>{});
+
+function calcState(){
+  const ins=[...document.querySelectorAll(".calc input")];let mes=0,ano=0;
+  ins.forEach(i=>{const v=+(i.value.replace(/\D/g,""))||0;i.dataset.k==="mes"?mes=v:ano+=v});
+  return {mes,inv:Math.round(ano/12),total:Math.round(mes+ano/12)};
+}
+const brl=n=>"R$ "+n.toLocaleString("pt-BR");
+function rules(){
+  const c=calcState();
+  return `Você é o Money, assistente virtual do site de Gabriel Silva (@ogabrielmds), planejador e consultor financeiro brasileiro. Lema: "finanças com os pés no chão".
+Tom: português do Brasil, leve, acolhedor, direto, sem jargão e sem julgamento, como um amigo que entende de dinheiro. Respostas curtas: no máximo 4 frases ou 4 itens curtos. Sem markdown, sem asteriscos, sem títulos.
+Limites: dê só educação financeira geral. Não recomende produtos, ativos, corretoras ou bancos específicos, não prometa rentabilidade, não peça dados pessoais. Para casos individuais (dívidas, decisões grandes), sugira o papo gratuito com o Gabriel. Fora de finanças pessoais, diga com gentileza que só fala de dinheiro.
+O site tem: calculadora do custo de vida real (soma os gastos do mês com os gastos anuais divididos por 12), consultoria de planejamento financeiro com primeiro papo gratuito pelo WhatsApp, palestras e rodas de conversa (tema: os diferentes caminhos para os primeiros R$100 mil), blog e o podcast Fica com o Troco no Spotify.
+Posts do blog: ${POSTS.map(p=>`[[post-${p.slug}]] "${p.title}"`).join("; ")}.
+Resultado atual da calculadora do visitante: mês comum ${brl(c.mes)}, gastos invisíveis ${brl(c.inv)}/mês, custo real ${brl(c.total)}/mês (podem ser os valores de exemplo, se ele não mexeu).
+Ao final da resposta, quando fizer sentido, coloque de 1 a 2 marcadores de link, exatamente neste formato, escolhendo entre: [[calculadora]] [[consultoria]] [[quemsou]] [[blog]] [[podcast]] [[whatsapp]] [[palestras]] ou um [[post-...]] da lista acima. Não escreva URLs.`;
+}
+
+const OFF=[
+ [/melhor investimento|onde investir|investir em|a[çc][õo]es|cripto|bitcoin|tesouro|cdb|fundo/i,"Eu não indico investimento específico, porque o melhor depende do seu objetivo, do prazo e da sua reserva. Antes de investir, vale ter a reserva de emergência montada e saber quanto custa sua vida. Pra montar um plano do seu jeito, o Gabriel conversa com você no papo gratuito.",["whatsapp","calculadora"]],
+ [/reserva|emerg/i,"Uma boa referência é guardar de 3 a 6 meses do seu custo de vida, e não do salário. Começa pequeno, nem que seja R$50 por mês, num lugar que você consiga resgatar no mesmo dia. Quer descobrir quanto custa sua vida de verdade?",["calculadora","post-quanto-custa-sua-vida"]],
+ [/calcul|resultado|custo|cupom/i,()=>{const c=calcState();return `Pelo que está na calculadora agora, seu mês comum custa ${brl(c.mes)}, mas com os gastos que aparecem só uma vez por ano, o custo real fica em ${brl(c.total)}. Ou seja, vale separar uns ${brl(c.inv)} todo mês pra esses gastos não te pegarem de surpresa.`},["calculadora","whatsapp"]],
+ [/organiz|come[çc]|planilha|or[çc]amento|controle/i,"Começa pelo simples: olha o extrato de um mês comum e separa em gasto fixo, variável e futuro. Depois escolhe uma pergunta só pra responder, tipo pra onde está indo o cartão. Planilha boa é a que você consegue manter.",["post-planilha-de-gastos","calculadora"]],
+ [/consult|ajuda|contrat|papo|pre[çc]o|valor|quanto custa a consult/i,"O primeiro papo com o Gabriel é gratuito e sem compromisso. Você conta o que está acontecendo com seu dinheiro e vocês veem juntos se a consultoria faz sentido pra você.",["whatsapp","consultoria"]],
+ [/podcast|epis|spotify|troco/i,"Tem sim! O Fica com o Troco traz histórias, reflexões e papo sobre dinheiro que cabe no meio do seu dia. Está no Spotify.",["podcast"]],
+ [/palestra|roda|empresa|evento|equipe/i,"O Gabriel faz palestras e rodas de conversa sobre dinheiro e comportamento para equipes, grupos e eventos. Um dos temas mais pedidos é sobre os caminhos para os primeiros R$100 mil.",["palestras"]],
+ [/100 ?mil|investi|meta/i,"Não existe um caminho só para os primeiros R$100 mil: tem quem guarde pouco por muito tempo e quem acelere com renda extra. O ritmo certo é o que você consegue manter.",["post-primeiros-100-mil","whatsapp"]],
+ [/impulso|compra|cart[aã]o|gast/i,"Uma dica que funciona: quando bater a vontade de comprar, guarda o link e volta no dia seguinte. E vale desligar as notificações que sempre puxam a mesma vontade.",["post-compras-por-impulso"]],
+ [/d[ií]vida|nome sujo|negativ/i,"Dívida pede um olhar com calma e sem culpa: listar todas, ver juros e prazos, e priorizar as mais caras. Como cada caso é um caso, o melhor é conversar com o Gabriel no papo gratuito.",["whatsapp"]],
+ [/gabriel|quem/i,"O Gabriel é planejador e consultor financeiro. Ele fala de dinheiro no Instagram, no YouTube e no podcast Fica com o Troco, sempre com os pés no chão e sem julgamento.",["quemsou"]]
+];
+function offline(q){
+  for(const [re,t,l] of OFF) if(re.test(q)) return {text:typeof t==="function"?t():t,links:l};
+  return {text:"Boa pergunta! Ainda estou aprendendo a responder tudo. Posso te ajudar com reserva de emergência, organização, a calculadora, consultoria ou o podcast. Pra algo mais específico, o Gabriel responde no papo gratuito.",links:["whatsapp","calculadora"]};
+}
+
+function bubble(cls){const d=document.createElement("div");d.className="msg "+cls;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function clean(t){return t.replace(/\[\[[^\]]*\]\]/g,"").replace(/\[\[[^\]]*$/,"").replace(/\*\*?|__|#+ /g,"").replace(/[ \t]+\n/g,"\n").trim()}
+function tokens(t){return [...new Set([...t.matchAll(/\[\[([\w-]+)\]\]/g)].map(m=>m[1]))].filter(k=>LINKS[k]).slice(0,3)}
+function paint(el,text,links){
+  el.textContent=clean(text);
+  if(links&&links.length){const a=document.createElement("div");a.className="acts";
+    links.forEach(k=>{const [lab,href]=LINKS[k];const l=document.createElement("a");l.textContent=lab;l.href=href;
+      if(href.startsWith("http")){l.target="_blank";l.rel="noopener"}else l.addEventListener("click",()=>{if(innerWidth<=520)close()});a.appendChild(l)});
+    el.appendChild(a)}
+  log.scrollTop=log.scrollHeight;
+}
+function setBusy(b){busy=b;send.disabled=b;status.textContent=b?"digitando...":"assistente virtual do Gabriel"}
+
+async function ask(q){
+  q=q.trim();if(!q||busy)return;
+  bubble("me").textContent=q;input.value="";
+  const el=bubble("bot");el.innerHTML='<span class="typing" aria-label="Money está digitando"><i></i><i></i><i></i></span>';
+  setBusy(true);
+  if(sample){
+    turns.push({role:"user",content:q});turns=turns.slice(-12);
+    ctl=new AbortController();
+    try{
+      const {text}=await sample([{role:"user",content:rules()},...turns],{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>{el.textContent=clean(text);log.scrollTop=log.scrollHeight}});
+      turns.push({role:"assistant",content:text});paint(el,text,tokens(text));setBusy(false);return;
+    }catch(e){
+      turns.pop();
+      if(["not_granted","sampling_disabled","not_declared","capability_disabled","capability_removed"].includes(e.code))sample=null;
+      if(e.code==="cancelled"){el.remove();setBusy(false);return}
+    }
+  }
+  const r=offline(q);
+  await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion: reduce)").matches?0:650));
+  paint(el,r.text,r.links);setBusy(false);
+}
+
+function open(){
+  panel.hidden=false;fab.setAttribute("aria-expanded","true");
+  if(!opened){opened=true;const el=bubble("bot");paint(el,"Oi! Eu sou o Money, o assistente virtual do Gabriel. Me pergunta qualquer coisa sobre organizar seu dinheiro, que eu te ajudo com os pés no chão :)",[])}
+  setTimeout(()=>input.focus(),50);
+}
+function close(){ctl?.abort();panel.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus()}
+fab.addEventListener("click",open);
+document.getElementById("mp-close").addEventListener("click",close);
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
+form.addEventListener("submit",e=>{e.preventDefault();ask(input.value)});
+document.getElementById("mp-chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+document.querySelectorAll("[data-money]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();open();if(b.dataset.money)ask(b.dataset.money)}));
+})();
+</script>
+
+</body>
+</html>
