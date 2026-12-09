@@ -283,6 +283,10 @@ section.block{padding-block:88px}
 .where .w-in{--wb:var(--tint);--wf:var(--forest);--wm:var(--sage);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sage) 45%,transparent)}
 .where .w-in .wi{color:var(--cream)}
 .where .w-pod .wi{color:var(--forest)}
+/* bolinhas claras e sem blob (pedido Nicholas) */
+.belief::before,.where a::before{display:none}
+.belief .bn,.belief:nth-child(n) .bn{background:var(--cream);color:var(--forest);font:600 1.05rem/1 var(--f-title);letter-spacing:.02em;padding:0;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sand) 70%,transparent)}
+.where .wi,.where a[class] .wi{background:var(--cream);color:var(--forest);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--sand) 70%,transparent)}
 @media (max-width:860px){.story{grid-template-columns:1fr;gap:40px}.where{grid-template-columns:1fr 1fr}}
 
 /* páginas internas */
@@ -365,9 +369,12 @@ section.block{padding-block:88px}
 .privacy svg{flex:none;width:18px;height:18px;margin-top:2px;stroke:var(--sage-ink)}
 .premissas{margin-top:14px;font-size:.88rem;color:var(--muted)}
 .res-col{display:grid;gap:26px;justify-items:center;position:sticky;top:110px}
-.after{width:100%;max-width:420px;background:var(--card);border:1.5px solid var(--line);border-radius:24px 34px 26px 30px;padding:24px 26px;display:grid;gap:12px}
+.after{box-sizing:border-box;width:100%;max-width:420px;text-align:center;justify-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:24px 34px 26px 30px;padding:24px 26px;display:grid;gap:12px}
 .after h3{font-size:1.3rem}
 .after p{color:var(--muted);font-size:.96rem}
+.after .actions{justify-content:center}
+.after .btn{background:var(--sage);border-color:var(--sage);color:var(--cream)}
+.after .btn:hover{background:var(--forest);border-color:var(--forest)}
 @media (max-width:860px){.calc{grid-template-columns:1fr;gap:40px}.res-col{position:static}}
 @media (max-width:420px){.field{grid-template-columns:minmax(0,1fr) 136px}}
 
@@ -451,7 +458,8 @@ section.block{padding-block:88px}
 .foot-talk .fh{margin-bottom:10px}
 .foot-talk a{display:inline-block;margin-top:12px;color:var(--sand);font-weight:700;text-decoration:none}
 .foot-talk a:hover{text-decoration:underline}
-.foot-bar{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:20px 92px;border-top:1px solid color-mix(in srgb,var(--on-band) 16%,transparent);font-size:.85rem;color:color-mix(in srgb,var(--on-band) 62%,transparent)}
+.foot-bar{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding-block:20px 92px;border-top:1px solid color-mix(in srgb,var(--on-band) 16%,transparent);font-size:.85rem;color:color-mix(in srgb,var(--on-band) 62%,transparent)}
+.foot-bar .credit{color:var(--on-band);font-size:.92rem}.foot-bar .credit b{font-weight:700}
 .foot-bar .credit a{color:var(--on-band);text-decoration:none;border-bottom:1px solid var(--sand)}
 .foot-bar .credit a:hover{color:var(--sand)}
 @media (max-width:980px){.foot{grid-template-columns:1fr 1fr}}
@@ -950,7 +958,7 @@ section.block{padding-block:88px}
     </div>
     <div class="foot-talk"><p class="fh">Palestras</p><p>Quer levar uma conversa leve sobre dinheiro pra sua empresa ou evento?</p><a data-wa="palestra" href="#">Bora conversar <span aria-hidden="true">→</span></a></div>
   </div>
-  <div class="wrap foot-bar"><span>© 2026 Gabriel Silva · planejador financeiro · @ogabrielmds</span><span class="credit">Site feito por <a href="https://github.com/nickgomesmarketing" target="_blank" rel="noopener">Nicholas Gomes</a></span></div>
+  <div class="wrap foot-bar"><span>© 2026 Gabriel Silva · planejador financeiro · @ogabrielmds</span><span class="credit"><b>Site feito por <a href="https://github.com/nickgomesmarketing" target="_blank" rel="noopener">Nick Gomes</a></b></span></div>
 </footer>
 
 <button class="ask-fab" id="ask-fab" type="button" aria-expanded="false" aria-controls="ask-panel" hidden><span class="av-gs" aria-hidden="true"><svg class="i" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg></span><span class="lbl">Tirar uma dúvida</span></button>
