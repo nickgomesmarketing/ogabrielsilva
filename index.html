@@ -85,9 +85,9 @@ svg.i{display:block;fill:currentColor}
 @media (max-width:780px){
   .nav{flex-wrap:wrap;gap:10px 14px;padding-block:12px;min-height:0}
   .brand .w{display:block;width:128px;height:28px}
-  .navlinks{order:3;width:100%;overflow-x:auto;scrollbar-width:none;justify-content:space-between}
+  .navlinks{order:3;width:calc(100% + 40px);margin-inline:-20px;padding-inline:16px;overflow-x:auto;scrollbar-width:none;justify-content:flex-start;gap:2px;scroll-padding-inline:16px;-webkit-mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent);mask:linear-gradient(90deg,transparent,#000 14px calc(100% - 22px),transparent)}
   .navlinks::-webkit-scrollbar{display:none}
-  .navlinks a{font-size:.82rem;white-space:nowrap;padding:6px 9px}
+  .navlinks a{font-size:.86rem;white-space:nowrap;padding:7px 12px;flex:none}
 }
 @media (max-width:440px){.nav .btn{padding:8px 14px;font-size:.68rem}.brand .w{display:none}.brand .m{width:36px;height:34px}}
 
@@ -467,6 +467,7 @@ section.block{padding-block:88px}
   <div class="wrap nav">
     <a href="#inicio" class="brand" aria-label="Gabriel Silva, planejador financeiro. Início"><svg class="i m" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg><svg class="i w" viewBox="0 0 352.5 77"><use href="#word"/></svg></a>
     <nav class="navlinks" aria-label="Menu principal">
+      <a href="#inicio">Início</a>
       <a href="#quem-sou">Quem sou</a>
       <a href="#como-ajudo">Como ajudo</a>
       <a href="#calculadora">Calculadoras</a>
@@ -477,7 +478,6 @@ section.block{padding-block:88px}
   </div>
 </header>
 
-<nav class="crumb" id="crumb" aria-label="Você está em" hidden><div class="wrap"><a href="#inicio">Início</a><span class="sep">/</span><span id="crumb-path"></span></div></nav>
 <main id="conteudo" tabindex="-1">
 
 <!-- ============ INÍCIO ============ -->
@@ -996,11 +996,8 @@ function show(){
   currentPage=view.dataset.page;currentPost=post||null;
   const sect=post?"blog":(NAVSECT[currentPage]||currentPage);
   navLinks.forEach(a=>a.getAttribute("href")==="#"+sect?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+  {const nl=document.querySelector(".navlinks"),cur=nl.querySelector("[aria-current]");if(cur&&nl.scrollWidth>nl.clientWidth)nl.scrollTo({left:cur.offsetLeft-nl.clientWidth/2+cur.offsetWidth/2,behavior:"smooth"})}
   progress.hidden=!post;
-  const crumb=$("#crumb"),cp=$("#crumb-path");
-  if(post){cp.innerHTML='<a href="#blog">Blog</a><span class="sep"> / </span><b></b>';cp.querySelector("b").textContent=post.title;crumb.hidden=false}
-  else if(CRUMB[currentPage]){cp.innerHTML="<b></b>";cp.querySelector("b").textContent=CRUMB[currentPage];crumb.hidden=false}
-  else crumb.hidden=true;
   refreshWa();
   if(window.__rvReady){reveal(view);printReceipts()}
   if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView());else window.scrollTo(0,0);
