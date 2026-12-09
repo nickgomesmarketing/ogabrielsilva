@@ -2,448 +2,489 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gabriel Silva · Finanças com os pés no chão</title>
-<meta name="description" content="Planejamento financeiro com Gabriel Silva. Consultoria, blog e o podcast Fica com o Troco.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gabriel Silva · Planejador financeiro</title>
+<meta name="claude:search" content="Site institucional de um planejador financeiro, com páginas de quem sou, como ajudo, calculadoras de custo de vida e de liberdade financeira, blog, podcast e depoimentos. O visitante faz contas, lê artigos e marca um papo inicial gratuito pelo WhatsApp. Visual em creme, verde-escuro, sálvia e areia, com linhas orgânicas e um cupom fiscal como peça das calculadoras.">
+<meta name="description" content="Gabriel Silva, planejador financeiro. Planejamento financeiro e consultoria de investimentos com acompanhamento, calculadoras, blog e o podcast Fica com o Troco.">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=IBM+Plex+Mono:wght@400;500&family=Young+Serif&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Montserrat:wght@500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=Public+Sans:wght@400;500;700&display=swap">
 <style>
-/* Layout: a mesa do Gabriel. Papel claro, a serifa encorpada da capa do podcast nos títulos,
-   letra de mão só nas anotações de margem, e um cupom fiscal como peça-assinatura do "troco". */
-:root{
-  --paper:#fbf9f2;
-  --card:#fffdf8;
-  --ink:#22291f;
-  --muted:#565e4f;
-  --line:#deddd0;
-  --green:#2a4636;
-  --green-2:#3a5a47;
-  --on-green:#f6f4ea;
-  --sage:#e8ecdf;
-  --tan:#dcc29b;
-  --yellow:#f4dc9b;
-  --receipt:#fffefa;
-  --shadow:rgba(52,48,30,.16);
-  --f-display:"Young Serif","Rockwell","Georgia",serif;
-  --f-body:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+/* VOICE  a conversa franca de um planejador amigo: calma, acolhedora, sem jargão.
+   IDEA   a papelaria da marca gs: cartão de visita, cupom fiscal, polaroid sobre a mesa.
+   PICTURE a polaroid do Gabriel sobre uma forma orgânica de areia, cercada pelas linhas topográficas do board.
+   COLOUR  creme #FFF9EF de fundo, verde-escuro #242E26 dominante, sálvia #859376 de apoio, areia #D6BD97 de acento.
+   TYPE    Playfair Display nos títulos, Public Sans no texto, Montserrat nas palavras pequenas em caixa-alta, Caveat só em detalhes.
+   LAYOUT  páginas por hash; faixas de cor de ponta a ponta separadas por bordas orgânicas. */
+:root{color-scheme:light dark;
+  --forest:#242E26;--sage:#859376;--sand:#D6BD97;--cream:#FFF9EF;
+  --bg:light-dark(#FFF9EF,#181e19);
+  --card:light-dark(#fffdf9,#202821);
+  --ink:light-dark(#242E26,#f3ecdf);
+  --muted:light-dark(#566052,#b9bcab);
+  --sage-ink:light-dark(#5d6a50,#b4c2a5);
+  --line:light-dark(#e6dbc7,#343e35);
+  --tint:light-dark(#eef0e4,#1f2820);
+  --sand-soft:light-dark(#f3e6d1,#3a3428);
+  --band:light-dark(#242E26,#0f1410);
+  --on-band:#FFF9EF;
+  --btn:light-dark(#242E26,#D6BD97);--btn-ink:light-dark(#FFF9EF,#242E26);
+  --shadow:light-dark(rgba(36,46,38,.18),rgba(0,0,0,.5));
+  --f-title:"Playfair Display",Georgia,"Times New Roman",serif;
+  --f-body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-label:"Montserrat","Public Sans",system-ui,sans-serif;
   --f-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
-  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --paper:#151a16;--card:#1c231e;--ink:#ecebe1;--muted:#a9ae9f;--line:#2e3830;--green:#a9cdb2;--green-2:#c3dfc9;--on-green:#132019;
-  --sage:#1f2a23;--tan:#8a7350;--yellow:#5c4c1f;--receipt:#e9e5d8;--shadow:rgba(0,0,0,.45);color-scheme:dark}}
-:root[data-theme="dark"]{
-  --paper:#151a16;--card:#1c231e;--ink:#ecebe1;--muted:#a9ae9f;--line:#2e3830;--green:#a9cdb2;--green-2:#c3dfc9;--on-green:#132019;
-  --sage:#1f2a23;--tan:#8a7350;--yellow:#5c4c1f;--receipt:#e9e5d8;--shadow:rgba(0,0,0,.45);color-scheme:dark}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased}
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit;text-underline-offset:5px;text-decoration-thickness:1.5px}
 img{display:block;max-width:100%;height:auto}
-:focus-visible{outline:3px solid var(--tan);outline-offset:4px;border-radius:6px}
+:focus-visible{outline:3px solid var(--sand);outline-offset:4px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
-.wrap{max-width:1160px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.04;letter-spacing:-.015em;text-wrap:balance;margin:0}
+.wrap{max-width:1180px;margin-inline:auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-title);font-weight:500;line-height:1.06;letter-spacing:-.01em;text-wrap:balance;margin:0}
 p{margin:0}
-.eyebrow{font-size:.76rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--green-2)}
-.hand{font-family:var(--f-hand);font-weight:700;letter-spacing:0}
-.mark{background:linear-gradient(transparent 60%,var(--yellow) 60% 90%,transparent 90%);padding-inline:.06em;white-space:nowrap}
+.eyebrow{font:600 .72rem/1.3 var(--f-label);letter-spacing:.18em;text-transform:uppercase;color:var(--sage-ink)}
+.hand{font-family:var(--f-hand);font-weight:700}
+.mark{background:linear-gradient(transparent 58%,color-mix(in srgb,var(--sand) 75%,transparent) 58% 92%,transparent 92%);padding-inline:.06em}
+em.it{font-style:italic;font-family:var(--f-title)}
 .skip{position:absolute;left:-999px}
-.skip:focus{left:12px;top:12px;background:var(--card);padding:10px 14px;z-index:20}
+.skip:focus{left:12px;top:12px;background:var(--card);padding:10px 14px;z-index:40}
+svg.i{display:block;fill:currentColor}
+[hidden]{display:none!important}
 
 /* botões */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 22px;border-radius:999px;font-weight:700;font-size:.95rem;text-decoration:none;border:1.5px solid var(--green);background:var(--green);color:var(--on-green);transition:transform .18s ease,background .18s}
-.btn:hover{transform:translateY(-2px);background:var(--green-2)}
-.btn.alt{background:transparent;color:var(--green)}
-.btn.alt:hover{background:var(--sage)}
-.btn.sun{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
-.actions{display:flex;flex-wrap:wrap;gap:12px}
-.link{font-weight:700;text-decoration:underline;text-decoration-color:var(--tan);text-decoration-thickness:2px}
-.link:hover{text-decoration-color:var(--green)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:10px 24px;border-radius:999px;font:600 .82rem/1.2 var(--f-label);letter-spacing:.08em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--btn);background:var(--btn);color:var(--btn-ink);cursor:pointer;transition:transform .18s ease,background .18s,color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:scale(.98)}
+.btn.alt{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.alt:hover{background:var(--sand-soft)}
+.btn.sand{background:var(--sand);border-color:var(--sand);color:#242E26}
+.btn .wa{width:18px;height:18px;fill:currentColor;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.link{font-weight:700;text-decoration:underline;text-decoration-color:var(--sand);text-decoration-thickness:2px}
+.link:hover{text-decoration-color:var(--ink)}
 
 /* header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
-.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:color-mix(in srgb,var(--paper) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
-.brand{display:grid;text-decoration:none;line-height:1}
-.brand strong{font:700 2.05rem/.9 var(--f-hand)}
-.brand small{font-size:.72rem;color:var(--muted);margin:5px 0 0 2px;letter-spacing:.02em}
-.navlinks{display:flex;gap:28px}
-.navlinks a{text-decoration:none;font-size:.95rem;color:var(--muted);padding-block:4px;border-bottom:2px solid transparent}
-.navlinks a:hover{color:var(--ink)}
-.navlinks a[aria-current]{color:var(--ink);border-color:var(--tan)}
-.nav .btn{min-height:42px;padding:6px 18px}
-@media (max-width:980px){.navlinks{gap:18px}}
-@media (max-width:760px){
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:78px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand .m{width:40px;height:38px}
+.brand .w{width:150px;height:33px}
+.navlinks{display:flex;gap:4px}
+.navlinks a{text-decoration:none;font-size:.95rem;color:var(--muted);padding:8px 14px;border-radius:999px;transition:background .15s,color .15s}
+.navlinks a:hover{background:var(--tint);color:var(--ink)}
+.navlinks a[aria-current]{background:var(--forest);color:var(--cream);font-weight:700}
+:root[data-theme=dark] .navlinks a[aria-current]{background:var(--sand);color:#242E26}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .navlinks a[aria-current]{background:var(--sand);color:#242E26}}
+.nav .btn{min-height:44px;padding:8px 18px;font-size:.74rem}
+@media (max-width:1020px){.navlinks a{padding:7px 10px;font-size:.9rem}.brand .w{display:none}}
+@media (max-width:780px){
   .nav{flex-wrap:wrap;gap:10px 14px;padding-block:12px;min-height:0}
-  .navlinks{order:3;width:100%;justify-content:space-between;gap:8px;overflow-x:auto;scrollbar-width:none}
+  .brand .w{display:block;width:128px;height:28px}
+  .navlinks{order:3;width:100%;overflow-x:auto;scrollbar-width:none;justify-content:space-between}
   .navlinks::-webkit-scrollbar{display:none}
-  .navlinks a{font-size:.8rem;white-space:nowrap}
+  .navlinks a{font-size:.82rem;white-space:nowrap;padding:6px 9px}
 }
-[id]{scroll-margin-top:96px}
+@media (max-width:440px){.nav .btn{padding:8px 14px;font-size:.68rem}.brand .w{display:none}.brand .m{width:36px;height:34px}}
 
-/* chamada da calculadora na home */
-.calc-cta{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;background:var(--sage);border:1px solid var(--line);border-radius:24px;padding:48px;overflow:hidden}
-.calc-cta h2{font-size:clamp(2rem,4vw,3.1rem);margin:10px 0 14px}
-.calc-cta p{color:var(--muted);max-width:44ch;margin-bottom:24px}
-.calc-cta .hand{display:inline-block;font-size:1.45rem;color:var(--green-2);margin-left:14px;transform:rotate(-2deg)}
-.mini-receipt{transform:rotate(2deg);max-width:320px;padding:24px 22px 28px;font-size:.84rem}
-.mini-receipt .r-total b{font-size:1.3rem}
-@media (max-width:860px){.calc-cta{grid-template-columns:1fr;padding:30px 22px;gap:32px}}
+/* trilha de navegação */
+.crumb{background:var(--tint);border-bottom:1px solid var(--line)}
+.crumb .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:11px;font-size:.88rem;color:var(--muted)}
+.crumb a{color:var(--muted)}
+.crumb b{color:var(--ink)}
+.crumb .sep{color:var(--sand)}
+.progress{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--sand);z-index:21}
 
-/* trilhas da home */
-.paths{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.path{display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease;min-width:0}
-.path:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px var(--shadow)}
-.path h3{font-size:1.5rem}
-.path p{color:var(--muted);flex:1}
-.path .go{font-weight:700;font-size:.93rem}
-.path .go::after{content:" →"}
-@media (max-width:860px){.paths{grid-template-columns:1fr}}
-
-/* quem sou */
-.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;padding-block:24px 88px}
-.story h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-bottom:16px}
-.story p{color:var(--muted);font-size:1.1rem;margin-bottom:16px;max-width:52ch}
-.beliefs{display:grid;gap:14px;margin-top:8px}
-.belief{padding:24px 26px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
-.belief h3{font-size:1.35rem;margin-bottom:8px}
-.belief p{margin:0;font-size:1rem}
-.quote{font-family:var(--f-display);font-size:clamp(1.7rem,3.4vw,2.6rem);line-height:1.2;max-width:24ch;margin:0 auto;text-align:center;text-wrap:balance}
-.quote-wrap{background:var(--sage);padding-block:72px;text-align:center}
-.quote-wrap .hand{display:block;font-size:1.5rem;color:var(--green-2);margin-top:14px}
-.where{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.where a{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .15s}
-.where a:hover{border-color:var(--green)}
-.where small{color:var(--muted)}
-.where b{font-family:var(--f-display);font-weight:400;font-size:1.25rem}
-.todo{border:1.5px dashed var(--tan);border-radius:16px;padding:22px 26px;margin-top:22px}
-.todo p{margin:0;font-size:.98rem}
-.ph{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:middle}
-@media (max-width:860px){.story{grid-template-columns:1fr;gap:40px}.where{grid-template-columns:1fr 1fr}}
-
-/* progresso de leitura */
-.progress{position:fixed;left:0;top:env(safe-area-inset-top,0px);height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--tan);z-index:11}
+/* bordas orgânicas entre as seções */
+.edge{display:block;width:100%;height:clamp(28px,4vw,56px);fill:var(--to,var(--band));margin-bottom:-1px}
+.edge.flip{transform:scaleY(-1);margin:-1px 0 0}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.2fr .9fr;gap:64px;align-items:center;padding-block:72px 76px}
-.hero h1{font-size:clamp(2.9rem,6.4vw,5.6rem);margin:16px 0 26px}
-.hero .lead{font-size:1.2rem;color:var(--muted);max-width:30ch;margin-bottom:30px}
-.hero-note{position:relative;display:inline-block;margin-top:34px;font:700 1.55rem/1.15 var(--f-hand);color:var(--green-2);padding-left:46px}
-.hero-note svg{position:absolute;left:0;top:-8px;width:38px;height:38px;stroke:var(--green-2)}
-.photo{position:relative;margin:0;justify-self:center;width:min(100%,430px);background:var(--card);padding:14px 14px 10px;border:1px solid var(--line);box-shadow:0 22px 44px -26px var(--shadow);transform:rotate(2.2deg);transition:transform .4s ease}
-.photo:hover{transform:rotate(0deg)}
-.photo::before{content:"";position:absolute;top:-14px;left:36%;width:30%;height:28px;background:color-mix(in srgb,var(--tan) 75%,transparent);transform:rotate(-6deg)}
-.photo img{width:100%;aspect-ratio:1/1.06;object-fit:cover;object-position:center 30%}
-.photo figcaption{font:700 1.6rem/1 var(--f-hand);text-align:center;padding:12px 0 4px}
-@media (max-width:860px){.hero{grid-template-columns:1fr;gap:44px;padding-block:44px 56px}.photo{width:min(92%,380px)}}
+.hero{position:relative;overflow:hidden;isolation:isolate}
+.hero .topo{position:absolute;z-index:-1;color:var(--sage);opacity:.38;pointer-events:none}
+.hero .topo.t1{width:min(42vw,520px);left:-16vw;top:-150px;transform:rotate(-14deg)}
+.hero .topo.t2{width:min(26vw,300px);right:4vw;bottom:-40px;transform:rotate(20deg);opacity:.32}
+.hero-in{display:grid;grid-template-columns:1.15fr .9fr;gap:56px;align-items:center;padding-block:76px 84px}
+.hero h1{font-size:clamp(2.8rem,6vw,5.3rem);margin:18px 0 24px;font-weight:500}
+.hero h1 em{font-style:italic;font-weight:400}
+.hero .lead{font-size:1.2rem;color:var(--muted);max-width:34ch;margin-bottom:32px}
+.hero-note{margin-top:22px;font-size:.92rem;color:var(--muted)}
+.stage{position:relative;justify-self:center;width:min(100%,440px);aspect-ratio:1/1.08;display:grid;place-items:center}
+.stage .blob{position:absolute;inset:4% -6% -2% -4%;color:var(--sand);width:110%;height:100%;z-index:0}
+.stage .ring{position:absolute;inset:-6% -10% -8% -8%;width:118%;height:114%;color:var(--sage);opacity:.75;z-index:0}
+.photo{position:relative;z-index:1;margin:0;width:78%;background:#fffdf9;padding:12px 12px 8px;box-shadow:0 26px 46px -26px var(--shadow);transform:rotate(2.4deg);transition:transform .4s ease}
+.photo:hover{transform:rotate(0)}
+.photo::before{content:"";position:absolute;top:-14px;left:34%;width:32%;height:28px;background:color-mix(in srgb,var(--sand) 82%,transparent);transform:rotate(-6deg)}
+.photo img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:center 30%}
+.photo figcaption{font:700 1.55rem/1 var(--f-hand);text-align:center;padding:12px 0 4px;color:#242E26}
+@media (max-width:860px){.hero-in{grid-template-columns:1fr;gap:40px;padding-block:44px 64px}.stage{width:min(88%,380px)}}
 
 /* faixa do podcast */
-.ticker{background:var(--green);color:var(--on-green);overflow:hidden;border-block:1px solid var(--green)}
-.ticker-track{display:flex;width:max-content;gap:0;animation:slide 48s linear infinite}
+.ticker{background:var(--band);color:var(--on-band);overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:slide 52s linear infinite}
 .ticker:hover .ticker-track{animation-play-state:paused}
-.ticker span{white-space:nowrap;padding:15px 0;font-size:.95rem}
-.ticker span::after{content:"✳";margin-inline:26px;color:var(--tan)}
-.ticker b{font-family:var(--f-display);font-weight:400;font-size:1.05rem;margin-right:10px}
+.ticker span{white-space:nowrap;padding:16px 0;font-size:.95rem}
+.ticker span::after{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--sand);margin-inline:26px;vertical-align:2px}
+.ticker b{font:italic 400 1.08rem var(--f-title);margin-right:10px;color:var(--sand)}
 @keyframes slide{to{transform:translateX(-50%)}}
 
 section.block{padding-block:88px}
 .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
-.head h2{font-size:clamp(2.2rem,4.4vw,3.4rem);margin-top:10px}
-.head p{color:var(--muted);max-width:52ch;margin-top:12px}
-.tint{background:var(--sage)}
+.head h2{font-size:clamp(2.1rem,4.2vw,3.3rem);margin-top:12px}
+.head p{color:var(--muted);max-width:54ch;margin-top:12px}
+.tint{background:var(--tint)}
+.sandbg{background:var(--sand-soft)}
 
-/* calculadora */
+/* chamada da calculadora na home */
+.calc-cta{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;background:var(--card);border:1.5px solid var(--line);border-radius:28px 44px 30px 38px;padding:48px;position:relative;overflow:hidden}
+.calc-cta h2{font-size:clamp(2rem,3.8vw,3rem);margin:12px 0 14px}
+.calc-cta p{color:var(--muted);max-width:46ch;margin-bottom:26px}
+.calc-cta .topo{position:absolute;right:-60px;top:-70px;width:280px;color:var(--sage);opacity:.25;pointer-events:none}
+.mini-receipt{transform:rotate(2deg);max-width:320px;padding:24px 22px 28px;font-size:.84rem;text-decoration:none}
+@media (max-width:860px){.calc-cta{grid-template-columns:1fr;padding:30px 22px;gap:32px}}
+
+/* caminhos da home */
+.paths{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.path{display:flex;flex-direction:column;gap:10px;padding:30px;border-radius:22px;background:var(--card);border:1.5px solid var(--line);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.path:hover{transform:translateY(-4px);border-color:var(--sage);box-shadow:0 20px 34px -24px var(--shadow)}
+.path h3{font-size:1.55rem}
+.path p{color:var(--muted);flex:1}
+.go{font:600 .76rem var(--f-label);letter-spacing:.1em;text-transform:uppercase}
+.go::after{content:" →";transition:margin .2s}
+.path:hover .go::after,.post:hover .go::after{margin-left:5px}
+@media (max-width:860px){.paths{grid-template-columns:1fr}}
+
+/* depoimentos */
+.quotes{position:relative}
+.q-track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none;padding:6px 2px 10px;outline:none}
+.q-track::-webkit-scrollbar{display:none}
+.q{flex:0 0 min(560px,86%);scroll-snap-align:start;position:relative;background:var(--card);border:1.5px solid var(--line);border-radius:30px 46px 34px 40px;padding:40px 40px 32px;display:flex;flex-direction:column;gap:22px;overflow:hidden}
+.q::before{content:"“";position:absolute;right:26px;top:-28px;font:400 9rem/1 var(--f-title);color:var(--sand);opacity:.6}
+.q blockquote{margin:0;font:400 clamp(1.2rem,2vw,1.42rem)/1.45 var(--f-title);text-wrap:pretty;position:relative}
+.q footer{display:flex;align-items:center;gap:14px;border:0;padding:0;margin-top:auto}
+.q .av{width:46px;height:46px;border-radius:50%;background:var(--sand-soft);display:grid;place-items:center;font:700 1rem var(--f-title);color:var(--ink);flex:none}
+.q b{display:block;font-weight:700}
+.q small{color:var(--muted);font-size:.88rem}
+.q .ex{position:absolute;left:40px;top:16px;font:600 .62rem var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:2px 7px}
+.q-ctrl{display:flex;align-items:center;gap:14px;margin-top:24px}
+.q-ctrl button.arw{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font-size:1.2rem;cursor:pointer;transition:background .15s}
+.q-ctrl button.arw:hover{background:var(--sand-soft)}
+.q-ctrl button.arw:disabled{opacity:.3;cursor:default}
+.dots{display:flex;gap:8px;margin-left:8px}
+.dots button{width:10px;height:10px;border-radius:999px;border:0;background:var(--line);padding:0;cursor:pointer;transition:width .25s,background .25s}
+.dots button[aria-current]{width:28px;background:var(--sage)}
+.dots button::after{content:"";display:block;margin:-17px;width:44px;height:44px}
+
+/* blog */
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.posts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.post{display:flex;flex-direction:column;gap:12px;padding:30px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease,border-color .2s}
+.post:hover{transform:translateY(-4px);border-color:var(--sage);box-shadow:0 20px 34px -24px var(--shadow)}
+.post .meta{display:flex;justify-content:space-between;gap:10px;font:600 .68rem var(--f-label);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.post .meta b{color:var(--sage-ink)}
+.post h3{font-size:1.55rem;line-height:1.14}
+.post p{color:var(--muted);flex:1}
+.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.filter button{font:500 .92rem var(--f-body);color:var(--ink);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+.filter button:hover{border-color:var(--sage)}
+.filter button[aria-pressed="true"]{background:var(--forest);border-color:var(--forest);color:var(--cream)}
+@media (max-width:900px){.posts,.posts.two{grid-template-columns:1fr}}
+
+/* faixa de contato */
+.contact{background:var(--band);color:var(--on-band);padding-block:72px 80px;position:relative;overflow:hidden;isolation:isolate}
+.contact .topo{position:absolute;right:-40px;bottom:-80px;width:340px;color:var(--sand);opacity:.18;z-index:-1}
+.contact .wrap{display:grid;grid-template-columns:1.3fr auto;gap:32px;align-items:end}
+.contact h2{font-size:clamp(2.1rem,4.4vw,3.4rem)}
+.contact p{margin-top:14px;color:color-mix(in srgb,var(--on-band) 80%,transparent);max-width:48ch}
+.contact .eyebrow{color:var(--sand)}
+@media (max-width:760px){.contact .wrap{grid-template-columns:1fr}}
+
+/* quem sou */
+.about{display:grid;grid-template-columns:1fr .9fr;gap:64px;align-items:center;padding-block:72px 88px}
+.about h1{font-size:clamp(2.6rem,5.2vw,4.3rem);margin:16px 0 22px}
+.about p{color:var(--muted);font-size:1.1rem;margin-bottom:16px;max-width:52ch}
+.cut{position:relative;justify-self:center;width:min(100%,420px);isolation:isolate}
+.cut img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 40%;border-radius:38% 30% 34% 24% / 24% 30% 22% 30%}
+.cut .blob{position:absolute;width:62%;right:-14%;bottom:-10%;color:var(--sand);z-index:-1}
+.cut .ring{position:absolute;width:72%;left:-18%;top:-10%;color:var(--sage);z-index:-1;opacity:.8}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
+.chips li{border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;background:var(--card)}
+@media (max-width:860px){.about{grid-template-columns:1fr;gap:44px;padding-block:44px 64px}.cut{width:min(84%,360px)}}
+.quote-wrap{background:var(--sand-soft);padding-block:76px;text-align:center}
+.quote{font:italic 400 clamp(1.7rem,3.4vw,2.6rem)/1.25 var(--f-title);max-width:26ch;margin:0 auto;text-wrap:balance}
+.quote-wrap .eyebrow{margin-top:18px;display:block}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:start;padding-block:88px}
+.story h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin:12px 0 16px}
+.story p{color:var(--muted);font-size:1.1rem;margin-bottom:16px;max-width:52ch}
+.beliefs{display:grid;gap:14px;margin-top:14px}
+.belief{padding:24px 26px;border-radius:22px;background:var(--card);border:1.5px solid var(--line)}
+.belief h3{font-size:1.35rem;margin-bottom:8px}
+.belief p{margin:0;font-size:1rem;color:var(--muted)}
+.todo{border:1.5px dashed var(--sand);border-radius:16px;padding:20px 24px;margin-top:22px}
+.todo p{margin:0!important;font-size:.98rem}
+.ph{display:inline-block;font:600 .64rem var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border:1px dashed var(--muted);border-radius:4px;padding:2px 7px;margin-right:6px;vertical-align:middle}
+.where{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.where a{display:flex;flex-direction:column;gap:4px;padding:22px;border-radius:18px;border:1.5px solid var(--line);background:var(--card);text-decoration:none;transition:border-color .15s}
+.where a:hover{border-color:var(--sage)}
+.where small{color:var(--muted)}
+.where b{font:500 1.2rem var(--f-title)}
+@media (max-width:860px){.story{grid-template-columns:1fr;gap:40px}.where{grid-template-columns:1fr 1fr}}
+
+/* páginas internas */
+.pagehead{padding-block:64px 40px;position:relative}
+.pagehead h1{font-size:clamp(2.4rem,5.2vw,4.2rem);margin:16px 0 18px;max-width:20ch}
+.pagehead .lead{font-size:1.18rem;color:var(--muted);max-width:56ch}
+
+/* como ajudo */
+.svc{display:grid;grid-template-columns:1.05fr .95fr;gap:0;border-radius:32px 48px 34px 42px;overflow:hidden;border:1.5px solid var(--line);background:var(--card)}
+.svc-main{background:var(--band);color:var(--on-band);padding:44px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;isolation:isolate}
+.svc-main .topo{position:absolute;right:-70px;bottom:-60px;width:300px;color:var(--sand);opacity:.18;z-index:-1}
+.svc-main h2{font-size:clamp(1.8rem,3.2vw,2.5rem)}
+.svc-main p{color:color-mix(in srgb,var(--on-band) 82%,transparent)}
+.svc-main .eyebrow{color:var(--sand)}
+.svc-side{padding:44px;display:grid;gap:18px;align-content:start}
+.svc-side h3{font-size:1.4rem}
+.ticks{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ticks li{padding-left:26px;position:relative}
+.ticks li::before{content:"";position:absolute;left:0;top:.5em;width:12px;height:12px;border-radius:46% 54% 42% 58%;background:var(--sand)}
+.terms{display:flex;flex-wrap:wrap;gap:10px}
+.terms span{border:1.5px solid color-mix(in srgb,var(--on-band) 35%,transparent);border-radius:999px;padding:6px 14px;font-size:.92rem}
+@media (max-width:860px){.svc{grid-template-columns:1fr}.svc-main,.svc-side{padding:30px 24px}}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;position:relative}
+.steps li{position:relative;padding:30px 28px;border-radius:24px;background:var(--card);border:1.5px solid var(--line)}
+.steps .n{display:grid;place-items:center;width:54px;height:54px;margin-bottom:18px;color:#242E26;font:500 1.4rem var(--f-title);background:var(--sand);border-radius:46% 54% 40% 60% / 55% 42% 58% 45%}
+.steps li:nth-child(2) .n{background:color-mix(in srgb,var(--sage) 60%,var(--sand))}
+.steps li:nth-child(3) .n{background:var(--sage);color:#FFF9EF}
+.steps h3{font-size:1.4rem;margin-bottom:8px}
+.steps p{color:var(--muted)}
+.steps li:not(:last-child)::after{content:"→";position:absolute;right:-16px;top:42px;width:22px;text-align:center;font:400 1.3rem var(--f-title);color:var(--sage-ink);z-index:1}
+@media (max-width:860px){.steps{grid-template-columns:1fr}.steps li:not(:last-child)::after{content:"↓";right:auto;left:42px;top:auto;bottom:-24px}}
+.talks{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:22px 0 0;margin-top:36px;border-top:1.5px solid var(--line);color:var(--muted)}
+.talks .hand{font-size:1.5rem;color:var(--sage-ink)}
+
+/* dúvidas */
+.faq{display:grid;gap:12px;max-width:820px}
+.faq details{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:0 24px;transition:border-color .2s}
+.faq details[open]{border-color:var(--sage)}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font:500 1.18rem/1.3 var(--f-title);min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font:400 1.6rem/1 var(--f-title);color:var(--sage-ink);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{color:var(--muted);padding-bottom:20px;max-width:64ch}
+.q .tags{display:flex;flex-wrap:wrap;gap:6px}
+.q .tags span{font:600 .64rem var(--f-label);letter-spacing:.12em;text-transform:uppercase;color:var(--sage-ink);background:var(--tint);border-radius:999px;padding:4px 10px}
+
+/* calculadoras */
+.calc-tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--tint);border:1.5px solid var(--line);margin-bottom:8px;flex-wrap:wrap}
+.calc-tabs a{text-decoration:none;padding:9px 18px;border-radius:999px;font-size:.94rem;color:var(--muted);min-height:40px;display:inline-flex;align-items:center}
+.calc-tabs a[aria-current]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 2px 8px -4px var(--shadow)}
 .calc{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
-.calc-intro p{color:var(--muted);margin-top:14px;max-width:44ch}
-.calc-intro .hand{display:block;font-size:1.6rem;color:var(--green-2);margin-top:24px;transform:rotate(-2deg);transform-origin:left}
-.fields{display:grid;gap:10px;margin-top:28px}
-.field{display:grid;grid-template-columns:1fr 150px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.calc-intro p.sub{color:var(--muted);margin-top:14px;max-width:46ch}
+.fields{display:grid;gap:6px;margin-top:28px}
+.field{display:grid;grid-template-columns:minmax(0,1fr) 160px;align-items:center;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line)}
 .field label{font-size:.98rem}
-.field label small{display:block;color:var(--muted);font-size:.82rem}
-.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;transition:border-color .15s}
-.money:focus-within{border-color:var(--green)}
-.money span{color:var(--muted);font-size:.88rem}
-.money input{width:100%;border:0;background:transparent;font:500 1rem var(--f-mono);color:var(--ink);padding:10px 6px;text-align:right;font-variant-numeric:tabular-nums;outline:none}
+.field label small{display:block;color:var(--muted);font-size:.84rem}
+.money{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:12px;background:var(--card);padding:0 12px;transition:border-color .15s}
+.money:focus-within{border-color:var(--sage)}
+.money span{color:var(--muted);font-size:.88rem;white-space:nowrap}
+.money input{width:100%;border:0;background:transparent;font:500 1rem var(--f-mono);color:var(--ink);padding:11px 6px;text-align:right;font-variant-numeric:tabular-nums;outline:none}
 .field.main{border-bottom:1.5px solid var(--ink);padding-bottom:16px;margin-bottom:6px}
-@media (max-width:860px){.calc{grid-template-columns:1fr;gap:36px}}
-@media (max-width:420px){.field{grid-template-columns:1fr 128px}}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin-top:22px;padding:14px 16px;border-radius:14px;background:var(--tint);font-size:.9rem;color:var(--muted)}
+.privacy svg{flex:none;width:18px;height:18px;margin-top:2px;stroke:var(--sage-ink)}
+.premissas{margin-top:14px;font-size:.88rem;color:var(--muted)}
+.res-col{display:grid;gap:26px;justify-items:center;position:sticky;top:110px}
+.after{width:100%;max-width:420px;background:var(--card);border:1.5px solid var(--line);border-radius:24px 34px 26px 30px;padding:24px 26px;display:grid;gap:12px}
+.after h3{font-size:1.3rem}
+.after p{color:var(--muted);font-size:.96rem}
+@media (max-width:860px){.calc{grid-template-columns:1fr;gap:40px}.res-col{position:static}}
+@media (max-width:420px){.field{grid-template-columns:minmax(0,1fr) 136px}}
 
 /* cupom fiscal */
-.receipt{position:relative;background:var(--receipt);color:#262a22;font-family:var(--f-mono);font-size:.9rem;line-height:1.55;padding:30px 28px 34px;max-width:420px;justify-self:center;width:100%;
-  box-shadow:0 26px 40px -28px var(--shadow);transform:rotate(-1.2deg);
+.receipt{position:relative;display:block;background:#fffefa;color:#262a22;font-family:var(--f-mono);font-size:.9rem;line-height:1.55;padding:28px 28px 34px;max-width:420px;width:100%;box-shadow:0 26px 40px -28px var(--shadow);transform:rotate(-1.2deg);
   -webkit-mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 100%/18px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat;
   mask:radial-gradient(circle 7px at 50% 100%,transparent 6.5px,#000 7px) 0 100%/18px 18px repeat-x,linear-gradient(#000,#000) 0 0/100% calc(100% - 9px) no-repeat}
-.receipt .r-head{text-align:center;border-bottom:1px dashed #9a9a8a;padding-bottom:14px;margin-bottom:14px}
-.receipt .r-head strong{display:block;font-family:var(--f-display);font-weight:400;font-size:1.35rem;letter-spacing:.01em;color:#2a4636}
-.receipt .r-head span{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:#6b6c5f}
+.r-head{display:grid;justify-items:center;gap:6px;text-align:center;border-bottom:1px dashed #9a9a8a;padding-bottom:14px;margin-bottom:14px;color:#242E26}
+.r-head .m{width:46px;height:44px}
+.r-head .w{width:132px;height:29px}
+.r-head span{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#6b6c5f}
 .r-row{display:flex;justify-content:space-between;gap:12px;font-variant-numeric:tabular-nums}
+.r-row span:last-child{white-space:nowrap}
 .r-row.dim{color:#6b6c5f}
 .r-sep{border-top:1px dashed #9a9a8a;margin:12px 0}
 .r-total{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:500}
-.r-total b{font-size:1.5rem;font-weight:500;color:#2a4636}
+.r-total b{font-size:1.5rem;font-weight:500;color:#242E26;white-space:nowrap}
 .r-foot{margin-top:16px;text-align:center;font-size:.76rem;color:#6b6c5f;letter-spacing:.06em}
-.r-note{font:700 1.45rem/1.15 var(--f-hand);color:#2a4636;margin-top:16px;text-align:center}
+.r-note{font:700 1.4rem/1.15 var(--f-hand);color:#4d5a43;margin-top:16px;text-align:center}
 .bump{animation:bump .35s ease}
 @keyframes bump{40%{transform:scale(1.06)}}
 
-/* serviços */
-.services{display:grid;grid-template-columns:1.1fr 1fr;gap:20px}
-.svc{display:flex;flex-direction:column;gap:14px;padding:34px;border-radius:18px;border:1px solid var(--line);background:var(--card);min-width:0}
-.svc h3{font-size:clamp(1.6rem,2.6vw,2.1rem)}
-.svc p{color:var(--muted);flex:1}
-.svc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
-.svc li{padding-left:22px;position:relative}
-.svc li::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:10px;border-radius:50%;background:var(--tan)}
-.svc.dark{background:var(--green);color:var(--on-green);border-color:var(--green)}
-.svc.dark p{color:color-mix(in srgb,var(--on-green) 78%,transparent)}
-.svc.dark .eyebrow{color:var(--tan)}
-.svc .free{align-self:flex-start;font:700 1.35rem/1 var(--f-hand);background:var(--yellow);color:var(--ink);padding:4px 12px 6px;border-radius:6px;transform:rotate(-2deg)}
-@media (max-width:860px){.services{grid-template-columns:1fr}}
-
-/* blog */
-.posts{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.posts.two{grid-template-columns:repeat(2,1fr)}
-.post{display:flex;flex-direction:column;gap:12px;padding:28px;border-radius:16px;border:1px solid var(--line);background:var(--card);text-decoration:none;min-width:0;transition:transform .2s ease,box-shadow .2s ease}
-.post:hover{transform:translateY(-4px);box-shadow:0 18px 30px -22px var(--shadow)}
-.post .meta{display:flex;justify-content:space-between;gap:10px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.post .meta b{color:var(--green-2);font-weight:700}
-.post h3{font-size:1.55rem;line-height:1.12}
-.post p{color:var(--muted);flex:1}
-.post .go{font-weight:700;font-size:.93rem}
-.post .go::after{content:" →";transition:margin .2s}
-.post:hover .go::after{margin-left:4px}
-.filter{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
-.filter button{font:500 .92rem var(--f-body);color:var(--green);background:transparent;border:1.5px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer}
-.filter button:hover{border-color:var(--green)}
-.filter button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
-@media (max-width:900px){.posts,.posts.two{grid-template-columns:1fr}}
+/* artigo */
+.article{display:grid;grid-template-columns:minmax(0,680px) minmax(0,1fr);gap:56px;padding-bottom:90px}
+.prose h2{font-size:1.75rem;margin:40px 0 12px}
+.prose p{margin-bottom:18px;font-size:1.1rem}
+.prose .demo{font-size:.92rem;color:var(--muted);font-style:italic;margin-top:30px}
+.side{position:sticky;top:110px;align-self:start;display:grid;gap:20px}
+.margin-note{font:700 1.5rem/1.2 var(--f-hand);color:var(--sage-ink);transform:rotate(-1.5deg);border-left:3px solid var(--sand);padding-left:16px}
+.side .box{border:1.5px solid var(--line);border-radius:20px;padding:22px;background:var(--card)}
+.side .box p{color:var(--muted);font-size:.95rem;margin:6px 0 14px}
+@media (max-width:900px){.article{grid-template-columns:1fr;gap:24px}.side{position:static}}
 
 /* podcast */
 .pod{display:grid;grid-template-columns:.85fr 1.15fr;gap:60px;align-items:center}
-.pod-cover{border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -30px var(--shadow);max-width:440px;width:100%;justify-self:center;transform:rotate(-1.5deg)}
+.pod-cover{border-radius:28px 40px 30px 36px;overflow:hidden;box-shadow:0 26px 50px -30px var(--shadow);max-width:440px;width:100%;justify-self:center;transform:rotate(-1.5deg)}
 .eps{list-style:none;margin:26px 0 30px;padding:0;counter-reset:ep}
 .eps li{counter-increment:ep;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line);font-size:1.05rem}
 .eps li::before{content:"ep. " counter(ep,decimal-leading-zero);font:500 .8rem var(--f-mono);color:var(--muted)}
 @media (max-width:860px){.pod{grid-template-columns:1fr;gap:36px}}
 
-/* contato */
-.contact{background:var(--green);color:var(--on-green);padding-block:76px}
-.contact .wrap{display:grid;grid-template-columns:1.3fr auto;gap:32px;align-items:end}
-.contact h2{font-size:clamp(2.2rem,4.6vw,3.6rem)}
-.contact p{margin-top:14px;color:color-mix(in srgb,var(--on-green) 80%,transparent);max-width:46ch}
-.contact .hand{color:var(--tan);font-size:1.6rem;display:block;margin-bottom:6px}
-@media (max-width:760px){.contact .wrap{grid-template-columns:1fr}}
-
-/* páginas internas */
-.pagehead{padding-block:64px 34px}
-.pagehead h1{font-size:clamp(2.4rem,5.4vw,4.4rem);margin:14px 0 18px;max-width:18ch}
-.pagehead .lead{font-size:1.18rem;color:var(--muted);max-width:52ch}
-.article{display:grid;grid-template-columns:minmax(0,680px) 1fr;gap:56px;padding-bottom:90px}
-.prose h2{font-size:1.75rem;margin:40px 0 12px}
-.prose p{margin-bottom:18px;font-size:1.1rem}
-.prose .demo{font-size:.92rem;color:var(--muted);font-style:italic;margin-top:30px}
-.side{position:sticky;top:110px;align-self:start;display:grid;gap:22px}
-.margin-note{font:700 1.55rem/1.2 var(--f-hand);color:var(--green-2);transform:rotate(-1.5deg);border-left:3px solid var(--tan);padding-left:16px}
-.side .box{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--card)}
-.side .box p{color:var(--muted);font-size:.95rem;margin:6px 0 14px}
-@media (max-width:900px){.article{grid-template-columns:1fr;gap:20px}.side{position:static}}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding-block:72px 88px}
-.about h1{font-size:clamp(2.6rem,5.4vw,4.4rem);margin:14px 0 22px}
-.about p{color:var(--muted);font-size:1.1rem;margin-bottom:16px;max-width:50ch}
-.about img{border-radius:22px;width:min(100%,460px);justify-self:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px;padding:0;list-style:none}
-.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.9rem;background:var(--card)}
-@media (max-width:860px){.about{grid-template-columns:1fr;gap:36px;padding-block:44px 64px}}
-
 /* link na bio */
 .bio{max-width:520px;margin:0 auto;padding-block:56px 80px;text-align:center}
-.bio img{width:112px;height:112px;border-radius:50%;object-fit:cover;object-position:center 30%;margin:0 auto 16px;border:4px solid var(--card);box-shadow:0 10px 24px -14px var(--shadow)}
-.bio h1{font-size:2.3rem}
-.bio .who{color:var(--muted);margin:8px 0 28px}
+.bio .m{width:84px;height:80px;margin:0 auto 10px;color:var(--ink)}
+.bio .w{width:220px;height:48px;margin:0 auto;color:var(--ink)}
+.bio .who{color:var(--muted);margin:14px 0 28px}
 .bio-list{display:grid;gap:12px;text-align:left}
-.bio-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:14px;border:1.5px solid var(--green);text-decoration:none;background:var(--card);font-weight:700;transition:transform .15s,background .15s}
-.bio-list a:hover{transform:translateY(-2px);background:var(--sage)}
+.bio-list a{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;border-radius:18px;border:1.5px solid var(--line);text-decoration:none;background:var(--card);font-weight:700;transition:transform .15s,border-color .15s}
+.bio-list a:hover{transform:translateY(-2px);border-color:var(--sage)}
 .bio-list a small{display:block;font-weight:400;color:var(--muted);font-size:.85rem}
-.bio-list a.first{background:var(--green);color:var(--on-green)}
-.bio-list a.first small{color:color-mix(in srgb,var(--on-green) 75%,transparent)}
-.bio-list a .arr{font:700 1.5rem var(--f-hand)}
-.bio .hand{display:block;font-size:1.5rem;color:var(--green-2);margin-top:26px}
+.bio-list a.first{background:var(--band);color:var(--on-band);border-color:var(--band)}
+.bio-list a.first small{color:color-mix(in srgb,var(--on-band) 75%,transparent)}
+.bio-list .arr{font:400 1.4rem var(--f-title)}
 
-footer{border-top:1px solid var(--line);padding-block:30px}
-.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.foot nav{display:flex;flex-wrap:wrap;gap:20px}
-.foot nav a{font-weight:500;font-size:.95rem}
+/* rodapé */
+.foot-wrap{background:var(--band);color:var(--on-band)}
+.foot{display:grid;grid-template-columns:auto 1fr auto;gap:28px 40px;align-items:center;padding-block:44px 30px}
+.foot .brand{color:var(--cream)}
+.foot .brand .w{display:block}
+.foot nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center}
+.foot nav a{font-size:.95rem;text-decoration:none;opacity:.85}
+.foot nav a:hover{opacity:1;text-decoration:underline}
+.foot .talk{grid-column:1/-1;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid color-mix(in srgb,var(--on-band) 18%,transparent);padding-top:22px;font-size:.92rem;color:color-mix(in srgb,var(--on-band) 75%,transparent)}
+.foot .talk a{color:var(--sand)}
+@media (max-width:860px){.foot{grid-template-columns:1fr}.foot nav{justify-content:flex-start}}
 
-/* ===== V4: mais contraste e orientação ===== */
-:root{--line:#d2d3c2;--sage:#e2e9d6;--card:#ffffff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--line:#38443b;--sage:#202c24;--card:#1f2721}}
-:root[data-theme="dark"]{--line:#38443b;--sage:#202c24;--card:#1f2721}
-.navlinks{gap:6px}
-.navlinks a{padding:7px 14px;border:0;border-radius:999px;transition:background .15s,color .15s}
-.navlinks a:hover{background:var(--sage)}
-.navlinks a[aria-current]{background:var(--green);color:var(--on-green);font-weight:700}
-@media (max-width:760px){.navlinks{gap:2px}.navlinks a{padding:6px 9px}}
-.crumb{background:var(--sage);border-bottom:1px solid var(--line)}
-.crumb .wrap{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px;font-size:.88rem;color:var(--muted)}
-.crumb a{color:var(--muted)}
-.crumb b{color:var(--ink);font-weight:700}
-.crumb .sep{color:var(--tan)}
-.crumb .here{margin-left:auto;font:700 1.25rem/1 var(--f-hand);color:var(--green-2)}
-@media (max-width:560px){.crumb .here{display:none}}
-.pagehead{border-bottom:1.5px solid var(--line);margin-bottom:40px}
-section.block+section.block{border-top:1.5px solid var(--line)}
-.tint{border-block:1.5px solid var(--line)}
-.head{padding-bottom:18px;border-bottom:1.5px solid var(--line)}
-.eyebrow::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--tan);margin-right:9px;vertical-align:1px}
-.svc,.post,.path,.belief,.side .box,.where a,.bio-list a{border-width:1.5px;border-color:var(--line);box-shadow:0 1px 0 var(--line),0 14px 28px -22px var(--shadow)}
-.svc.dark{border-color:var(--green)}
-.post:hover,.path:hover,.where a:hover{border-color:var(--green);box-shadow:0 20px 34px -22px var(--shadow)}
-.post,.path{border-top:5px solid var(--tan)}
-.calc-cta{border:1.5px solid var(--line);box-shadow:0 18px 40px -30px var(--shadow)}
-.field.main{border-bottom-color:var(--green)}
-.contact{border-top:6px solid var(--tan)}
-
-@media (max-width:760px){.navlinks{gap:0}.navlinks a{padding:6px 6px;font-size:.76rem}}
-.svc .eyebrow{flex:0 0 auto}
-/* ===== transições ===== */
-.btn:active,.post:active,.path:active,.bio-list a:active{transform:scale(.98)}
-.page-in{animation:pageIn .55s cubic-bezier(.2,.7,.2,1) both}
+/* transições */
 .page-in>*{animation:pageIn .6s cubic-bezier(.2,.7,.2,1) both}
 .page-in>*:nth-child(2){animation-delay:.08s}
 .page-in>*:nth-child(3){animation-delay:.16s}
-.page-in>*:nth-child(4){animation-delay:.24s}
 @keyframes pageIn{from{opacity:0;transform:translateY(14px)}}
-.crumb-in .wrap{animation:crumbIn .4s ease both}
-@keyframes crumbIn{from{opacity:0;transform:translateX(-10px)}}
-.navlinks a[aria-current]{animation:pill .35s ease}
-@keyframes pill{from{transform:scale(.9)}}
-.photo img,.about img,.pod-cover{transition:transform .5s ease}
-.about img:hover,.pod-cover:hover{transform:scale(1.02) rotate(-.5deg)}
-@supports (animation-timeline:view()){
-  .post,.path,.belief,.svc,.where a,.calc-cta,.eps li,.quote{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 45%}
-  @keyframes reveal{from{opacity:0;transform:translateY(28px)}}
-}
-::view-transition-old(root){animation:vtOut .22s ease both}
-::view-transition-new(root){animation:vtIn .38s cubic-bezier(.2,.7,.2,1) both}
-@keyframes vtOut{to{opacity:0}}
-@keyframes vtIn{from{opacity:0;transform:translateY(10px)}}
-@media (prefers-reduced-motion:reduce){::view-transition-old(root),::view-transition-new(root){animation:none}}
-/* ===== Money, o assistente ===== */
-.money-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;padding:8px 18px 8px 8px;border-radius:999px;border:0;background:var(--green);color:var(--on-green);font:700 .95rem var(--f-body);cursor:pointer;box-shadow:0 14px 30px -12px rgba(20,30,24,.55);transition:transform .2s ease,box-shadow .2s}
-.money-fab:hover{transform:translateY(-3px);box-shadow:0 18px 34px -12px rgba(20,30,24,.6)}
-.coin{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:#22291f;font:400 1rem var(--f-display);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--tan) 80%,transparent);flex:0 0 auto}
-.money-fab .ping{position:absolute;top:4px;left:36px;width:10px;height:10px;border-radius:50%;background:var(--tan);border:2px solid var(--green);animation:ping 2s ease-in-out infinite}
-@keyframes ping{50%{transform:scale(1.35)}}
-.money-fab[aria-expanded="true"]{transform:scale(.92);opacity:0;pointer-events:none}
-.money-panel{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:31;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--paper);border:1.5px solid var(--line);border-radius:22px;box-shadow:0 30px 70px -28px rgba(20,30,24,.55);overflow:hidden;transform-origin:100% 100%;animation:panelIn .32s cubic-bezier(.2,.8,.2,1) both}
+
+/* assistente do Gabriel */
+.ask-fab{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;padding:7px 20px 7px 7px;border-radius:999px;border:0;background:var(--forest);color:var(--cream);font:600 .78rem var(--f-label);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 14px 30px -12px rgba(20,30,24,.55);transition:transform .2s ease}
+.ask-fab:hover{transform:translateY(-3px)}
+.ask-fab[aria-expanded="true"]{opacity:0;pointer-events:none}
+.av-gs{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--sand);color:#242E26;flex:none}
+.av-gs svg{width:24px;height:23px}
+.ask-panel{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:31;width:min(400px,calc(100vw - 36px));height:min(620px,calc(100vh - 110px));display:flex;flex-direction:column;background:var(--bg);border:1.5px solid var(--line);border-radius:24px;box-shadow:0 30px 70px -28px rgba(20,30,24,.55);overflow:hidden;transform-origin:100% 100%;animation:panelIn .32s cubic-bezier(.2,.8,.2,1) both}
 @keyframes panelIn{from{opacity:0;transform:translateY(16px) scale(.96)}}
-.mp-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--green);color:var(--on-green)}
-.mp-head .who{flex:1;min-width:0;line-height:1.25}
-.mp-head b{display:block;font:400 1.15rem var(--f-display)}
-.mp-head small{font-size:.8rem;opacity:.8}
-.mp-close{border:0;background:transparent;color:inherit;width:36px;height:36px;border-radius:50%;font-size:1.3rem;cursor:pointer}
-.mp-close:hover{background:color-mix(in srgb,var(--on-green) 15%,transparent)}
-.mp-log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
-.msg{max-width:88%;padding:11px 14px;border-radius:16px;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:msgIn .28s ease both}
+.ap-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:var(--forest);color:var(--cream)}
+.ap-head .who{flex:1;line-height:1.25}
+.ap-head b{display:block;font:500 1.12rem var(--f-title)}
+.ap-head small{font-size:.8rem;opacity:.8}
+.ap-close{border:0;background:transparent;color:inherit;width:44px;height:44px;border-radius:50%;font-size:1.4rem;cursor:pointer}
+.ap-close:hover{background:rgba(255,249,239,.14)}
+.ap-log{flex:1;overflow-y:auto;padding:18px 16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
+.msg{max-width:88%;padding:11px 14px;border-radius:18px;font-size:.95rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere;animation:msgIn .28s ease both}
 @keyframes msgIn{from{opacity:0;transform:translateY(8px)}}
 .msg.bot{align-self:flex-start;background:var(--card);border:1.5px solid var(--line);border-bottom-left-radius:4px}
-.msg.me{align-self:flex-end;background:var(--green);color:var(--on-green);border-bottom-right-radius:4px}
+.msg.me{align-self:flex-end;background:var(--forest);color:var(--cream);border-bottom-right-radius:4px}
 .msg .acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;white-space:normal}
-.msg .acts a{font-size:.82rem;font-weight:700;text-decoration:none;padding:5px 11px;border-radius:999px;background:var(--sage);border:1px solid var(--line);color:var(--ink)}
-.msg .acts a:hover{border-color:var(--green)}
+.msg .acts a{font-size:.84rem;font-weight:700;text-decoration:none;padding:6px 12px;border-radius:999px;background:var(--tint);border:1px solid var(--line);color:var(--ink)}
+.msg .acts a.wa-l{background:var(--sand);border-color:var(--sand);color:#242E26}
 .typing{display:inline-flex;gap:4px;align-items:center;height:1.2em}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
-.mp-chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
-.mp-chips::-webkit-scrollbar{display:none}
-.mp-chips button{flex:0 0 auto;font:500 .82rem var(--f-body);color:var(--green);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
-.mp-chips button:hover{border-color:var(--green)}
-.mp-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1.5px solid var(--line);background:var(--card)}
-.mp-form input{flex:1;min-width:0;border:1.5px solid var(--line);border-radius:999px;padding:10px 16px;font:400 .95rem var(--f-body);background:var(--paper);color:var(--ink);outline:none}
-.mp-form input:focus{border-color:var(--green)}
-.mp-form button{border:0;border-radius:999px;background:var(--green);color:var(--on-green);font:700 .9rem var(--f-body);padding:0 16px;cursor:pointer}
-.mp-form button:disabled{opacity:.5;cursor:default}
-.mp-foot{font-size:.72rem;color:var(--muted);text-align:center;padding:0 12px 10px;background:var(--card)}
+.ap-chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.ap-chips::-webkit-scrollbar{display:none}
+.ap-chips button{flex:0 0 auto;font:500 .84rem var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+.ap-chips button:hover{border-color:var(--sage)}
+.ap-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1.5px solid var(--line);background:var(--card)}
+.ap-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;font:400 1rem var(--f-body);background:var(--bg);color:var(--ink);outline:none}
+.ap-form input:focus{border-color:var(--sage)}
+.ap-form button{border:0;border-radius:999px;background:var(--forest);color:var(--cream);font:600 .78rem var(--f-label);letter-spacing:.06em;text-transform:uppercase;padding:0 16px;min-height:44px;cursor:pointer}
+.ap-form button:disabled{opacity:.5;cursor:default}
+.ap-foot{font-size:.74rem;color:var(--muted);text-align:center;padding:0 14px 10px;background:var(--card)}
 @media (max-width:520px){
-  .money-fab .lbl{display:none}.money-fab{padding:7px}
-  .money-panel{right:0;left:0;bottom:0;width:100%;height:min(86vh,640px);border-radius:22px 22px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .ask-fab .lbl{display:none}.ask-fab{padding:6px}
+  .ask-panel{right:0;left:0;bottom:0;width:100%;height:min(86vh,640px);border-radius:24px 24px 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
-[hidden]{display:none!important}
 </style>
-<link rel="icon" href="img/gabriel-retrato.webp">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="gs" viewBox="0 0 289.1 274.3"><defs><g id="gs-glyph-19-0"><path d="M 80.59 69.5 C 65.31 69.5 51.69 68.20 39.73 65.60 C 27.78 63.02 18.42 59.08 11.64 53.78 C 4.86 48.48 1.48 42.01 1.48 34.37 C 1.48 26.73 4.92 19.89 11.82 13.85 C 18.73 7.82 28.96 3.08 42.51 -0.37 L 45.84 5.54 C 41.15 9.24 37.76 13.25 35.67 17.56 C 33.57 21.87 32.53 26.37 32.53 31.06 C 32.53 41.40 37.27 49.34 46.76 54.89 C 56.25 60.44 69.13 63.21 85.40 63.21 C 96.48 63.21 106.40 61.73 115.15 58.78 C 123.90 55.82 130.80 51.38 135.85 45.46 C 140.91 39.55 143.43 32.28 143.43 23.65 C 143.43 16.25 140.72 10.03 135.29 4.98 C 129.87 -0.06 119.03 -2.59 102.78 -2.59 L 79.85 -2.59 C 69.75 -2.59 60.94 -3.70 53.42 -5.92 C 45.89 -8.14 40.04 -11.64 35.85 -16.45 C 31.67 -21.25 29.57 -27.35 29.57 -34.75 C 29.57 -45.10 33.64 -54.22 41.78 -62.10 C 49.91 -69.99 61.98 -77.39 78 -84.29 L 81.70 -81.32 C 77.02 -78.36 72.64 -75.22 68.57 -71.90 C 64.51 -68.58 62.48 -64.33 62.48 -59.15 C 62.48 -51.26 67.41 -47.32 77.26 -47.32 L 117.56 -47.32 C 131.12 -47.32 143.26 -45.72 153.98 -42.51 C 164.70 -39.30 173.20 -34.06 179.48 -26.79 C 185.77 -19.52 188.92 -10.09 188.92 1.48 C 188.92 13.55 185.03 24.76 177.26 35.12 C 169.50 45.47 157.61 53.79 141.59 60.07 C 125.57 66.35 105.23 69.5 80.59 69.5 Z M 84.29 -78.75 C 70.24 -78.75 57.67 -80.84 46.57 -85.03 C 35.49 -89.21 26.74 -95.62 20.32 -104.25 C 13.92 -112.88 10.71 -123.97 10.71 -137.53 C 10.71 -151.08 13.92 -162.23 20.32 -170.98 C 26.74 -179.73 35.49 -186.14 46.57 -190.20 C 57.67 -194.27 70.24 -196.31 84.29 -196.31 C 98.33 -196.31 110.90 -194.27 122 -190.20 C 133.09 -186.14 141.84 -179.73 148.25 -170.98 C 154.65 -162.23 157.85 -151.08 157.85 -137.53 C 157.85 -123.97 154.65 -112.88 148.25 -104.25 C 141.84 -95.62 133.09 -89.21 122 -85.03 C 110.90 -80.84 98.33 -78.75 84.29 -78.75 Z M 84.29 -85.40 C 90.95 -85.40 96.12 -89.16 99.81 -96.67 C 103.50 -104.19 105.35 -117.81 105.35 -137.53 C 105.35 -157.25 103.50 -170.86 99.81 -178.37 C 96.12 -185.89 90.95 -189.65 84.29 -189.65 C 77.89 -189.65 72.77 -185.89 68.95 -178.37 C 65.12 -170.86 63.21 -157.25 63.21 -137.53 C 63.21 -117.81 65.12 -104.19 68.95 -96.67 C 72.77 -89.16 77.89 -85.40 84.29 -85.40 Z M 141.96 -164.51 L 134.57 -167.10 C 138.27 -176.72 144.25 -184.73 152.5 -191.14 C 160.75 -197.54 169.69 -200.75 179.31 -200.75 C 187.19 -200.75 193.17 -198.59 197.23 -194.28 C 201.30 -189.96 203.34 -184.35 203.34 -177.45 C 203.34 -170.05 201.36 -164.57 197.42 -161 C 193.47 -157.42 189.03 -155.64 184.10 -155.64 C 179.92 -155.64 176.03 -157.11 172.46 -160.07 C 168.89 -163.03 166.85 -167.53 166.35 -173.57 C 165.86 -179.61 167.96 -187.44 172.65 -197.04 L 175.23 -194.82 C 165.86 -191.37 158.84 -187.37 154.15 -182.81 C 149.47 -178.25 145.41 -172.16 141.96 -164.51 Z M 141.96 -164.51 "/></g><g id="gs-glyph-19-1"><path d="M 82.07 -196.31 C 92.42 -196.31 101.48 -195.01 109.25 -192.42 C 117.00 -189.83 122.61 -187.31 126.06 -184.84 C 134.44 -179.17 139.62 -182.87 141.59 -195.93 L 149.35 -195.93 C 148.86 -189.03 148.5 -180.59 148.25 -170.60 C 148 -160.62 147.87 -147.38 147.87 -130.87 L 140.12 -130.87 C 138.88 -139.98 136.53 -148.98 133.09 -157.85 C 129.64 -166.73 124.65 -174.00 118.12 -179.67 C 111.59 -185.33 103.14 -188.17 92.79 -188.17 C 85.64 -188.17 79.60 -186.14 74.67 -182.07 C 69.74 -178.01 67.28 -172.16 67.28 -164.51 C 67.28 -157.11 69.5 -150.64 73.93 -145.10 C 78.37 -139.56 84.10 -134.26 91.12 -129.20 C 98.15 -124.14 105.48 -118.78 113.12 -113.12 C 121.25 -106.96 128.65 -100.86 135.31 -94.82 C 141.96 -88.78 147.26 -82.19 151.20 -75.04 C 155.14 -67.89 157.12 -59.39 157.12 -49.54 C 157.12 -38.45 153.92 -28.77 147.51 -20.51 C 141.10 -12.26 132.66 -5.92 122.18 -1.48 C 111.70 2.95 100.06 5.17 87.25 5.17 C 79.85 5.17 73.25 4.42 67.46 2.95 C 61.67 1.47 56.68 -0.37 52.5 -2.59 C 49.28 -4.07 46.26 -5.48 43.43 -6.84 C 40.60 -8.19 37.95 -9.36 35.48 -10.35 C 33.02 -11.08 30.86 -10.21 29.01 -7.75 C 27.17 -5.28 25.75 -1.84 24.76 2.59 L 17 2.59 C 17.5 -5.30 17.86 -14.91 18.10 -26.25 C 18.35 -37.58 18.48 -52.61 18.48 -71.35 L 26.25 -71.35 C 27.72 -58.04 30.43 -46.27 34.37 -36.04 C 38.32 -25.81 43.67 -17.80 50.45 -12.01 C 57.23 -6.22 65.80 -3.32 76.15 -3.32 C 80.34 -3.32 84.41 -4.18 88.35 -5.90 C 92.30 -7.63 95.57 -10.46 98.15 -14.40 C 100.73 -18.35 102.03 -23.41 102.03 -29.57 C 102.03 -40.42 98.51 -49.41 91.5 -56.56 C 84.47 -63.70 75.54 -71.47 64.70 -79.85 C 56.81 -86.26 49.35 -92.60 42.32 -98.89 C 35.30 -105.17 29.57 -112.08 25.14 -119.59 C 20.70 -127.11 18.48 -135.67 18.48 -145.29 C 18.48 -156.39 21.44 -165.75 27.35 -173.39 C 33.27 -181.02 41.09 -186.75 50.82 -190.57 C 60.56 -194.39 70.98 -196.31 82.07 -196.31 Z M 82.07 -196.31 "/></g></defs><g transform="matrix(1 0 0 1 -547.44 -171.76)"><use href="#gs-glyph-19-0" x="547.96" y="374.51" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -547.44 -171.76)"><use href="#gs-glyph-19-1" x="677.46" y="416.04" fill="currentColor"/></g></symbol><symbol id="word" viewBox="0 0 352.5 77.0"><defs><g id="word-glyph-15-0"><path d="M 13.56 11.96 C 11.31 11.96 9.18 11.73 7.18 11.26 C 5.19 10.80 3.59 10.07 2.39 9.07 C 1.17 8.07 0.57 6.81 0.57 5.28 C 0.57 3.80 1.17 2.53 2.35 1.46 C 3.54 0.40 5.16 -0.39 7.20 -0.95 L 7.57 0.06 C 6.64 0.36 5.89 0.95 5.34 1.84 C 4.78 2.73 4.51 3.73 4.51 4.84 C 4.51 6.78 5.41 8.28 7.21 9.32 C 9.03 10.36 11.37 10.89 14.26 10.89 C 16.17 10.89 18.03 10.64 19.85 10.15 C 21.69 9.66 23.20 8.84 24.39 7.70 C 25.57 6.55 26.17 5.05 26.17 3.18 C 26.17 1.78 25.67 0.62 24.67 -0.28 C 23.67 -1.19 21.71 -1.65 18.78 -1.65 L 14.07 -1.65 C 12.71 -1.65 11.39 -1.75 10.12 -1.96 C 8.85 -2.18 7.81 -2.63 7 -3.31 C 6.19 -3.98 5.79 -5.03 5.79 -6.43 C 5.79 -7.87 6.39 -9.25 7.57 -10.59 C 8.76 -11.93 10.95 -13.31 14.14 -14.71 L 14.90 -14.14 C 13.45 -13.37 12.20 -12.60 11.14 -11.81 C 10.07 -11.03 9.54 -10.10 9.54 -9.04 C 9.54 -7.67 10.56 -7 12.60 -7 L 20.57 -7 C 22.35 -7 24 -6.74 25.5 -6.23 C 27.00 -5.73 28.22 -4.92 29.15 -3.82 C 30.09 -2.72 30.56 -1.27 30.56 0.51 C 30.56 2.50 29.92 4.36 28.65 6.10 C 27.38 7.84 25.48 9.25 22.95 10.34 C 20.42 11.42 17.30 11.96 13.56 11.96 Z M 13.89 -13.56 C 11.80 -13.56 9.91 -13.91 8.21 -14.60 C 6.51 -15.31 5.17 -16.41 4.20 -17.89 C 3.22 -19.37 2.73 -21.28 2.73 -23.62 C 2.73 -25.95 3.22 -27.86 4.20 -29.35 C 5.17 -30.84 6.51 -31.94 8.21 -32.64 C 9.91 -33.33 11.80 -33.68 13.89 -33.68 C 16.00 -33.68 17.89 -33.33 19.57 -32.64 C 21.25 -31.94 22.58 -30.84 23.56 -29.35 C 24.53 -27.86 25.03 -25.95 25.03 -23.62 C 25.03 -21.28 24.53 -19.37 23.56 -17.89 C 22.58 -16.41 21.25 -15.31 19.57 -14.60 C 17.89 -13.91 16.00 -13.56 13.89 -13.56 Z M 13.89 -14.71 C 15.49 -14.71 16.75 -15.35 17.67 -16.62 C 18.58 -17.89 19.04 -20.22 19.04 -23.62 C 19.04 -27.01 18.58 -29.35 17.67 -30.62 C 16.75 -31.90 15.49 -32.54 13.89 -32.54 C 12.31 -32.54 11.06 -31.90 10.12 -30.62 C 9.18 -29.35 8.71 -27.01 8.71 -23.62 C 8.71 -20.22 9.18 -17.89 10.12 -16.62 C 11.06 -15.35 12.31 -14.71 13.89 -14.71 Z M 23.06 -28.40 L 21.90 -28.84 C 22.5 -30.28 23.51 -31.56 24.95 -32.67 C 26.39 -33.77 27.91 -34.32 29.48 -34.32 C 30.58 -34.32 31.47 -34.01 32.15 -33.40 C 32.84 -32.78 33.18 -31.86 33.18 -30.64 C 33.18 -29.31 32.83 -28.39 32.12 -27.85 C 31.42 -27.32 30.71 -27.06 30 -27.06 C 29.36 -27.06 28.76 -27.28 28.21 -27.73 C 27.66 -28.17 27.34 -28.89 27.25 -29.85 C 27.16 -30.83 27.46 -32.09 28.15 -33.62 L 28.98 -33.43 C 27.19 -32.75 25.91 -32.04 25.15 -31.29 C 24.39 -30.55 23.69 -29.59 23.06 -28.40 Z M 23.06 -28.40 "/></g><g id="word-glyph-15-1"><path d="M 10.89 0.45 C 9.14 0.45 7.64 0.12 6.35 -0.53 C 5.08 -1.19 4.12 -2.12 3.46 -3.31 C 2.81 -4.5 2.48 -5.87 2.48 -7.45 C 2.48 -9.31 2.91 -10.84 3.78 -12.03 C 4.65 -13.21 5.76 -14.17 7.12 -14.89 C 8.48 -15.61 9.92 -16.22 11.42 -16.71 C 12.92 -17.20 14.36 -17.67 15.71 -18.10 C 17.08 -18.55 18.19 -19.07 19.06 -19.67 C 19.93 -20.27 20.37 -21.06 20.37 -22.03 L 20.37 -25.98 C 20.37 -27.76 20.10 -29.12 19.57 -30.06 C 19.04 -31 18.33 -31.62 17.43 -31.93 C 16.55 -32.25 15.55 -32.42 14.45 -32.42 C 13.39 -32.42 12.25 -32.26 11.04 -31.96 C 9.83 -31.67 8.87 -31.06 8.15 -30.12 C 8.95 -29.95 9.65 -29.53 10.25 -28.84 C 10.84 -28.16 11.14 -27.29 11.14 -26.23 C 11.14 -25.17 10.80 -24.33 10.12 -23.71 C 9.44 -23.10 8.57 -22.79 7.51 -22.79 C 6.28 -22.79 5.38 -23.18 4.81 -23.96 C 4.23 -24.75 3.95 -25.64 3.95 -26.62 C 3.95 -27.72 4.22 -28.61 4.78 -29.29 C 5.33 -29.97 6.03 -30.60 6.87 -31.20 C 7.85 -31.87 9.11 -32.46 10.67 -32.95 C 12.22 -33.44 13.97 -33.68 15.92 -33.68 C 17.66 -33.68 19.14 -33.48 20.37 -33.07 C 21.61 -32.67 22.63 -32.09 23.43 -31.32 C 24.53 -30.31 25.25 -29.07 25.59 -27.60 C 25.93 -26.14 26.10 -24.39 26.10 -22.35 L 26.10 -4.65 C 26.10 -3.59 26.26 -2.82 26.57 -2.35 C 26.89 -1.89 27.40 -1.65 28.09 -1.65 C 28.55 -1.65 28.99 -1.75 29.42 -1.96 C 29.84 -2.18 30.35 -2.53 30.95 -3 L 31.65 -1.90 C 30.75 -1.22 29.90 -0.66 29.09 -0.21 C 28.28 0.22 27.21 0.45 25.85 0.45 C 24.62 0.45 23.60 0.23 22.79 -0.18 C 21.99 -0.61 21.39 -1.23 20.98 -2.06 C 20.57 -2.89 20.37 -3.94 20.37 -5.21 C 19.22 -3.31 17.85 -1.89 16.26 -0.95 C 14.67 -0.01 12.89 0.45 10.89 0.45 Z M 13.18 -2.10 C 14.58 -2.10 15.88 -2.50 17.09 -3.31 C 18.31 -4.11 19.40 -5.32 20.37 -6.93 L 20.37 -19.42 C 19.86 -18.70 19.11 -18.09 18.14 -17.60 C 17.17 -17.11 16.11 -16.62 14.96 -16.14 C 13.82 -15.64 12.72 -15.07 11.68 -14.42 C 10.64 -13.76 9.78 -12.90 9.10 -11.84 C 8.42 -10.78 8.09 -9.39 8.09 -7.70 C 8.09 -6.00 8.54 -4.64 9.45 -3.62 C 10.36 -2.61 11.61 -2.10 13.18 -2.10 Z M 13.18 -2.10 "/></g><g id="word-glyph-15-2"><path d="M 20.76 -33.68 C 24.24 -33.68 27.12 -32.25 29.42 -29.39 C 31.71 -26.52 32.85 -22.18 32.85 -16.37 C 32.85 -12.55 32.21 -9.35 30.92 -6.78 C 29.62 -4.20 27.89 -2.28 25.73 -1.01 C 23.56 0.25 21.20 0.89 18.65 0.89 C 16.53 0.89 14.47 0.28 12.5 -0.92 C 10.53 -2.12 9.06 -3.92 8.09 -6.31 L 9.35 -5.60 C 10.42 -3.91 11.73 -2.64 13.31 -1.81 C 14.88 -0.98 16.5 -0.57 18.15 -0.57 C 21 -0.57 23.12 -1.85 24.54 -4.42 C 25.97 -6.99 26.68 -10.97 26.68 -16.37 C 26.68 -19.81 26.41 -22.67 25.85 -24.96 C 25.30 -27.25 24.45 -28.96 23.31 -30.09 C 22.16 -31.21 20.70 -31.78 18.92 -31.78 C 16.96 -31.78 15.14 -30.89 13.46 -29.14 C 11.78 -27.37 10.75 -24.80 10.37 -21.40 L 9.60 -22.29 C 10.07 -25.89 11.34 -28.69 13.40 -30.68 C 15.46 -32.68 17.92 -33.68 20.76 -33.68 Z M 10.82 -49.87 L 10.82 -3.31 C 10.27 -2.84 9.71 -2.36 9.14 -1.87 C 8.56 -1.38 8.00 -0.90 7.45 -0.43 C 6.89 0.01 6.32 0.50 5.73 1.01 L 4.65 0.57 C 4.82 -0.01 4.93 -0.61 5 -1.23 C 5.06 -1.85 5.09 -2.48 5.09 -3.12 L 5.09 -42.21 C 5.09 -44.13 4.75 -45.54 4.07 -46.45 C 3.39 -47.36 2.12 -47.82 0.25 -47.82 L 0.25 -49.17 C 1.61 -49.03 2.92 -48.96 4.20 -48.96 C 5.42 -48.96 6.60 -49.03 7.73 -49.18 C 8.85 -49.34 9.89 -49.57 10.82 -49.87 Z M 10.82 -49.87 "/></g><g id="word-glyph-15-3"><path d="M 21.65 -33.68 C 22.80 -33.68 23.80 -33.45 24.67 -32.98 C 25.54 -32.52 26.22 -31.92 26.71 -31.17 C 27.20 -30.42 27.45 -29.59 27.45 -28.65 C 27.45 -27.59 27.11 -26.65 26.45 -25.84 C 25.79 -25.03 24.91 -24.64 23.81 -24.64 C 22.92 -24.64 22.14 -24.92 21.45 -25.5 C 20.77 -26.07 20.43 -26.89 20.43 -27.95 C 20.43 -28.76 20.66 -29.45 21.10 -30.03 C 21.55 -30.60 22.05 -31.05 22.60 -31.39 C 22.30 -31.81 21.85 -32.03 21.26 -32.03 C 19.95 -32.03 18.74 -31.63 17.64 -30.84 C 16.53 -30.06 15.59 -29.05 14.82 -27.82 C 14.06 -26.59 13.47 -25.28 13.04 -23.90 C 12.62 -22.53 12.42 -21.25 12.42 -20.06 L 12.42 -6.56 C 12.42 -4.47 13.02 -3.08 14.23 -2.39 C 15.44 -1.69 17.08 -1.34 19.17 -1.34 L 19.17 0 C 18.19 -0.03 16.81 -0.09 15.03 -0.15 C 13.25 -0.21 11.35 -0.25 9.35 -0.25 C 7.92 -0.25 6.48 -0.21 5.06 -0.15 C 3.63 -0.09 2.56 -0.03 1.84 0 L 1.84 -1.34 C 3.58 -1.34 4.82 -1.66 5.56 -2.29 C 6.31 -2.92 6.68 -4.14 6.68 -5.92 L 6.68 -25.85 C 6.68 -27.76 6.34 -29.17 5.67 -30.09 C 4.99 -31.00 3.71 -31.46 1.84 -31.46 L 1.84 -32.79 C 3.20 -32.67 4.52 -32.60 5.79 -32.60 C 7.02 -32.60 8.20 -32.67 9.32 -32.82 C 10.45 -32.97 11.48 -33.19 12.42 -33.5 L 12.42 -25.53 C 12.89 -26.76 13.55 -28.01 14.42 -29.26 C 15.29 -30.51 16.34 -31.56 17.57 -32.40 C 18.80 -33.25 20.16 -33.68 21.65 -33.68 Z M 21.65 -33.68 "/></g><g id="word-glyph-15-4"><path d="M 9.10 -48.71 C 10.21 -48.71 11.16 -48.31 11.96 -47.5 C 12.76 -46.69 13.17 -45.74 13.17 -44.64 C 13.17 -43.53 12.76 -42.57 11.96 -41.76 C 11.16 -40.96 10.21 -40.56 9.10 -40.56 C 8.00 -40.56 7.04 -40.96 6.23 -41.76 C 5.42 -42.57 5.03 -43.53 5.03 -44.64 C 5.03 -45.74 5.42 -46.69 6.23 -47.5 C 7.04 -48.31 8.00 -48.71 9.10 -48.71 Z M 12.42 -33.5 L 12.42 -5.92 C 12.42 -4.14 12.78 -2.92 13.53 -2.29 C 14.26 -1.66 15.51 -1.34 17.26 -1.34 L 17.26 0 C 16.53 -0.03 15.43 -0.09 13.96 -0.15 C 12.50 -0.21 11.03 -0.25 9.54 -0.25 C 8.10 -0.25 6.64 -0.21 5.15 -0.15 C 3.66 -0.09 2.56 -0.03 1.84 0 L 1.84 -1.34 C 3.58 -1.34 4.82 -1.66 5.56 -2.29 C 6.31 -2.92 6.68 -4.14 6.68 -5.92 L 6.68 -25.85 C 6.68 -27.76 6.34 -29.17 5.67 -30.09 C 4.99 -31.00 3.71 -31.46 1.84 -31.46 L 1.84 -32.79 C 3.20 -32.67 4.52 -32.60 5.79 -32.60 C 7.02 -32.60 8.20 -32.67 9.32 -32.82 C 10.45 -32.97 11.48 -33.19 12.42 -33.5 Z M 12.42 -33.5 "/></g><g id="word-glyph-15-5"><path d="M 17.32 -33.68 C 21.05 -33.68 23.97 -32.55 26.07 -30.28 C 28.17 -28.00 29.23 -24.47 29.23 -19.67 L 6.75 -19.67 L 6.68 -20.89 L 23.12 -20.89 C 23.20 -22.97 23.03 -24.89 22.60 -26.65 C 22.17 -28.41 21.50 -29.82 20.59 -30.89 C 19.68 -31.95 18.50 -32.48 17.06 -32.48 C 15.11 -32.48 13.38 -31.50 11.87 -29.54 C 10.36 -27.59 9.46 -24.5 9.17 -20.25 L 9.35 -20 C 9.27 -19.36 9.21 -18.66 9.17 -17.89 C 9.12 -17.12 9.10 -16.36 9.10 -15.60 C 9.10 -12.71 9.57 -10.22 10.5 -8.14 C 11.43 -6.06 12.66 -4.48 14.17 -3.40 C 15.67 -2.32 17.23 -1.78 18.84 -1.78 C 20.12 -1.78 21.33 -1.98 22.48 -2.39 C 23.62 -2.79 24.68 -3.46 25.65 -4.39 C 26.63 -5.32 27.48 -6.58 28.21 -8.15 L 29.48 -7.64 C 29.01 -6.24 28.25 -4.88 27.18 -3.56 C 26.13 -2.25 24.80 -1.17 23.18 -0.34 C 21.57 0.47 19.70 0.89 17.57 0.89 C 14.52 0.89 11.90 0.19 9.71 -1.20 C 7.53 -2.60 5.84 -4.55 4.67 -7.03 C 3.50 -9.51 2.92 -12.37 2.92 -15.60 C 2.92 -19.33 3.51 -22.55 4.70 -25.25 C 5.89 -27.94 7.58 -30.02 9.75 -31.48 C 11.91 -32.95 14.44 -33.68 17.32 -33.68 Z M 17.32 -33.68 "/></g><g id="word-glyph-15-6"><path d="M 11.96 -49.93 L 11.96 -5.92 C 11.96 -4.14 12.33 -2.92 13.07 -2.29 C 13.82 -1.66 15.07 -1.34 16.81 -1.34 L 16.81 0 C 16.09 -0.03 15 -0.09 13.53 -0.15 C 12.07 -0.21 10.59 -0.25 9.10 -0.25 C 7.66 -0.25 6.19 -0.21 4.70 -0.15 C 3.22 -0.09 2.12 -0.03 1.40 0 L 1.40 -1.34 C 3.14 -1.34 4.38 -1.66 5.12 -2.29 C 5.86 -2.92 6.23 -4.14 6.23 -5.92 L 6.23 -42.28 C 6.23 -44.19 5.89 -45.60 5.21 -46.51 C 4.53 -47.42 3.26 -47.89 1.40 -47.89 L 1.40 -49.23 C 2.75 -49.10 4.07 -49.04 5.34 -49.04 C 6.58 -49.04 7.76 -49.11 8.89 -49.26 C 10.01 -49.41 11.03 -49.63 11.96 -49.93 Z M 11.96 -49.93 "/></g><g id="word-glyph-16-0"></g><g id="word-glyph-17-0"><path d="M 14.14 -33.81 C 15.92 -33.81 17.47 -33.58 18.81 -33.14 C 20.15 -32.70 21.12 -32.26 21.71 -31.84 C 23.16 -30.86 24.05 -31.5 24.39 -33.75 L 25.73 -33.75 C 25.64 -32.56 25.58 -31.10 25.53 -29.39 C 25.48 -27.67 25.46 -25.39 25.46 -22.54 L 24.14 -22.54 C 23.92 -24.11 23.51 -25.66 22.92 -27.18 C 22.32 -28.71 21.46 -29.97 20.34 -30.95 C 19.21 -31.92 17.76 -32.42 15.98 -32.42 C 14.75 -32.42 13.71 -32.06 12.85 -31.35 C 12.01 -30.66 11.59 -29.65 11.59 -28.34 C 11.59 -27.07 11.97 -25.95 12.73 -25 C 13.50 -24.03 14.49 -23.12 15.70 -22.25 C 16.91 -21.38 18.17 -20.46 19.48 -19.48 C 20.89 -18.42 22.16 -17.36 23.31 -16.32 C 24.45 -15.29 25.36 -14.16 26.04 -12.92 C 26.72 -11.69 27.06 -10.22 27.06 -8.53 C 27.06 -6.62 26.50 -4.95 25.40 -3.53 C 24.30 -2.11 22.84 -1.01 21.04 -0.25 C 19.24 0.50 17.23 0.89 15.03 0.89 C 13.75 0.89 12.62 0.75 11.62 0.5 C 10.62 0.25 9.76 -0.06 9.04 -0.45 C 8.49 -0.70 7.97 -0.94 7.48 -1.17 C 6.99 -1.41 6.53 -1.61 6.10 -1.78 C 5.69 -1.90 5.32 -1.75 5 -1.32 C 4.67 -0.91 4.42 -0.31 4.26 0.45 L 2.92 0.45 C 3.01 -0.91 3.08 -2.56 3.12 -4.51 C 3.16 -6.47 3.18 -9.06 3.18 -12.29 L 4.51 -12.29 C 4.77 -10.00 5.24 -7.97 5.92 -6.20 C 6.59 -4.44 7.51 -3.06 8.68 -2.06 C 9.85 -1.07 11.33 -0.57 13.12 -0.57 C 13.84 -0.57 14.53 -0.72 15.21 -1.01 C 15.89 -1.31 16.45 -1.80 16.90 -2.48 C 17.35 -3.16 17.57 -4.03 17.57 -5.09 C 17.57 -6.95 16.97 -8.50 15.76 -9.73 C 14.55 -10.97 13.01 -12.31 11.14 -13.75 C 9.78 -14.85 8.50 -15.94 7.29 -17.03 C 6.08 -18.11 5.09 -19.30 4.32 -20.59 C 3.56 -21.89 3.18 -23.37 3.18 -25.03 C 3.18 -26.93 3.69 -28.54 4.70 -29.85 C 5.72 -31.17 7.07 -32.17 8.75 -32.82 C 10.42 -33.48 12.22 -33.81 14.14 -33.81 Z M 14.14 -33.81 "/></g><g id="word-glyph-17-1"><path d="M 9.81 -49.35 C 11.59 -49.35 13 -48.92 14.03 -48.04 C 15.07 -47.17 15.59 -45.98 15.59 -44.45 C 15.59 -42.92 15.07 -41.71 14.03 -40.84 C 13 -39.97 11.59 -39.54 9.81 -39.54 C 8.01 -39.54 6.60 -39.97 5.56 -40.84 C 4.53 -41.71 4.01 -42.92 4.01 -44.45 C 4.01 -45.98 4.53 -47.17 5.56 -48.04 C 6.60 -48.92 8.01 -49.35 9.81 -49.35 Z M 14.78 -33.62 L 14.78 -5.92 C 14.78 -4.14 15.08 -2.92 15.70 -2.29 C 16.31 -1.66 17.36 -1.34 18.84 -1.34 L 18.84 0 C 18.08 -0.03 16.89 -0.09 15.28 -0.15 C 13.66 -0.21 12.03 -0.25 10.37 -0.25 C 8.71 -0.25 7.03 -0.21 5.34 -0.15 C 3.64 -0.09 2.37 -0.03 1.53 0 L 1.53 -1.34 C 3.00 -1.34 4.05 -1.66 4.67 -2.29 C 5.29 -2.92 5.60 -4.14 5.60 -5.92 L 5.60 -25.98 C 5.60 -27.89 5.32 -29.30 4.75 -30.21 C 4.17 -31.13 3.10 -31.59 1.53 -31.59 L 1.53 -32.92 C 2.88 -32.79 4.20 -32.73 5.48 -32.73 C 7.26 -32.73 8.92 -32.80 10.46 -32.95 C 12.01 -33.10 13.45 -33.33 14.78 -33.62 Z M 14.78 -33.62 "/></g><g id="word-glyph-17-2"><path d="M 14.51 -49.87 L 14.51 -5.92 C 14.51 -4.14 14.82 -2.92 15.43 -2.29 C 16.06 -1.66 17.11 -1.34 18.59 -1.34 L 18.59 0 C 17.78 -0.03 16.58 -0.09 14.96 -0.15 C 13.35 -0.21 11.71 -0.25 10.06 -0.25 C 8.40 -0.25 6.73 -0.21 5.06 -0.15 C 3.38 -0.09 2.12 -0.03 1.28 0 L 1.28 -1.34 C 2.75 -1.34 3.80 -1.66 4.42 -2.29 C 5.03 -2.92 5.34 -4.14 5.34 -5.92 L 5.34 -42.21 C 5.34 -44.13 5.05 -45.54 4.48 -46.45 C 3.91 -47.36 2.84 -47.82 1.28 -47.82 L 1.28 -49.17 C 2.63 -49.03 3.94 -48.96 5.21 -48.96 C 6.95 -48.96 8.61 -49.03 10.18 -49.18 C 11.75 -49.34 13.20 -49.57 14.51 -49.87 Z M 14.51 -49.87 "/></g><g id="word-glyph-17-3"><path d="M 32.29 -32.92 L 32.29 -31.65 C 31.48 -31.43 30.71 -30.93 30 -30.15 C 29.28 -29.37 28.57 -28.04 27.89 -26.17 L 18.59 0.12 C 17.91 0.08 17.22 0.06 16.51 0.06 C 15.81 0.06 15.12 0.08 14.45 0.12 L 3.12 -28.01 C 2.44 -29.67 1.77 -30.67 1.10 -31.04 C 0.45 -31.41 -0.10 -31.59 -0.57 -31.59 L -0.57 -32.92 C 0.78 -32.83 2.19 -32.76 3.65 -32.70 C 5.12 -32.64 6.72 -32.60 8.46 -32.60 C 9.78 -32.60 11.17 -32.64 12.64 -32.70 C 14.10 -32.76 15.47 -32.83 16.75 -32.92 L 16.75 -31.59 C 15.85 -31.59 15.05 -31.54 14.35 -31.45 C 13.66 -31.36 13.17 -31.09 12.92 -30.62 C 12.67 -30.16 12.71 -29.34 13.06 -28.15 L 20.5 -8.40 L 19.87 -7.51 L 24.90 -21.46 C 25.70 -23.75 26.04 -25.63 25.92 -27.09 C 25.79 -28.56 25.32 -29.66 24.51 -30.40 C 23.71 -31.15 22.62 -31.57 21.26 -31.65 L 21.26 -32.92 C 21.91 -32.87 22.60 -32.84 23.34 -32.82 C 24.08 -32.80 24.80 -32.78 25.5 -32.76 C 26.20 -32.74 26.83 -32.73 27.39 -32.73 C 28.23 -32.73 29.12 -32.75 30.06 -32.79 C 31 -32.83 31.74 -32.87 32.29 -32.92 Z M 32.29 -32.92 "/></g><g id="word-glyph-17-4"><path d="M 10.31 0.45 C 8.40 0.45 6.81 0.09 5.53 -0.62 C 4.25 -1.35 3.32 -2.32 2.73 -3.53 C 2.14 -4.73 1.84 -6.06 1.84 -7.51 C 1.84 -9.33 2.25 -10.82 3.07 -11.96 C 3.91 -13.11 4.98 -14.04 6.29 -14.76 C 7.61 -15.49 9.00 -16.09 10.46 -16.56 C 11.93 -17.03 13.33 -17.48 14.67 -17.92 C 16.01 -18.36 17.09 -18.89 17.92 -19.51 C 18.75 -20.12 19.17 -20.92 19.17 -21.90 L 19.17 -26.87 C 19.17 -27.97 18.98 -28.96 18.62 -29.82 C 18.26 -30.70 17.71 -31.37 16.96 -31.84 C 16.22 -32.31 15.26 -32.54 14.07 -32.54 C 13.22 -32.54 12.36 -32.42 11.51 -32.18 C 10.67 -31.95 9.97 -31.56 9.42 -31.01 C 10.60 -30.58 11.53 -29.93 12.18 -29.06 C 12.85 -28.19 13.18 -27.21 13.18 -26.10 C 13.18 -24.67 12.68 -23.52 11.68 -22.67 C 10.68 -21.82 9.50 -21.40 8.15 -21.40 C 6.62 -21.40 5.46 -21.87 4.67 -22.82 C 3.89 -23.78 3.5 -24.94 3.5 -26.29 C 3.5 -27.53 3.80 -28.55 4.42 -29.35 C 5.03 -30.16 5.89 -30.92 7 -31.65 C 8.18 -32.33 9.61 -32.85 11.29 -33.23 C 12.97 -33.61 14.78 -33.81 16.75 -33.81 C 18.69 -33.81 20.45 -33.60 22.03 -33.20 C 23.60 -32.80 24.92 -32.07 25.98 -31.01 C 26.96 -30.03 27.59 -28.83 27.89 -27.40 C 28.19 -25.98 28.34 -24.19 28.34 -22.03 L 28.34 -4.71 C 28.34 -3.65 28.44 -2.92 28.65 -2.51 C 28.87 -2.10 29.23 -1.90 29.73 -1.90 C 30.11 -1.90 30.48 -2.00 30.84 -2.21 C 31.20 -2.43 31.60 -2.69 32.03 -3 L 32.67 -1.90 C 31.77 -1.14 30.74 -0.56 29.57 -0.15 C 28.41 0.25 27.10 0.45 25.67 0.45 C 24.09 0.45 22.84 0.22 21.90 -0.21 C 20.96 -0.66 20.29 -1.26 19.89 -2.03 C 19.49 -2.80 19.29 -3.69 19.29 -4.71 C 18.27 -3.10 17.03 -1.83 15.59 -0.92 C 14.15 -0.00 12.39 0.45 10.31 0.45 Z M 14.84 -3.62 C 15.68 -3.62 16.45 -3.82 17.15 -4.23 C 17.86 -4.64 18.53 -5.30 19.17 -6.23 L 19.17 -19.29 C 18.78 -18.66 18.25 -18.08 17.57 -17.57 C 16.89 -17.06 16.17 -16.54 15.40 -16.01 C 14.64 -15.48 13.91 -14.89 13.21 -14.26 C 12.51 -13.62 11.95 -12.84 11.53 -11.90 C 11.10 -10.97 10.89 -9.85 10.89 -8.53 C 10.89 -6.87 11.25 -5.64 11.96 -4.82 C 12.69 -4.02 13.65 -3.62 14.84 -3.62 Z M 14.84 -3.62 "/></g><g id="word-glyph-17-5"></g><g id="word-glyph-18-0"><path d="M 8.29 -15.45 C 10.27 -15.45 11.82 -14.97 12.93 -14.03 C 14.05 -13.09 14.60 -11.80 14.60 -10.15 C 14.60 -8.50 14.05 -7.21 12.93 -6.28 C 11.82 -5.34 10.27 -4.87 8.29 -4.87 L 4.15 -4.87 L 4.15 0 L 2.51 0 L 2.51 -15.45 Z M 8.25 -6.31 C 9.78 -6.31 10.95 -6.64 11.76 -7.31 C 12.57 -7.98 12.98 -8.93 12.98 -10.15 C 12.98 -11.40 12.57 -12.36 11.76 -13.03 C 10.95 -13.70 9.78 -14.04 8.25 -14.04 L 4.15 -14.04 L 4.15 -6.31 Z M 8.25 -6.31 "/></g><g id="word-glyph-18-1"><path d="M 2.51 -15.45 L 4.15 -15.45 L 4.15 -1.40 L 12.81 -1.40 L 12.81 0 L 2.51 0 Z M 2.51 -15.45 "/></g><g id="word-glyph-18-2"><path d="M 12.20 -4.12 L 3.59 -4.12 L 1.75 0 L 0.04 0 L 7.10 -15.45 L 8.71 -15.45 L 15.78 0 L 14.06 0 Z M 11.60 -5.45 L 7.90 -13.75 L 4.18 -5.45 Z M 11.60 -5.45 "/></g><g id="word-glyph-18-3"><path d="M 15.43 -15.45 L 15.43 0 L 14.07 0 L 4.15 -12.54 L 4.15 0 L 2.51 0 L 2.51 -15.45 L 3.85 -15.45 L 13.82 -2.92 L 13.82 -15.45 Z M 15.43 -15.45 "/></g><g id="word-glyph-18-4"><path d="M 13.45 -1.40 L 13.45 0 L 2.51 0 L 2.51 -15.45 L 13.10 -15.45 L 13.10 -14.04 L 4.15 -14.04 L 4.15 -8.54 L 12.14 -8.54 L 12.14 -7.15 L 4.15 -7.15 L 4.15 -1.40 Z M 13.45 -1.40 "/></g><g id="word-glyph-18-5"><path d="M 4.17 0.12 C 3.28 0.12 2.46 -0.06 1.71 -0.43 C 0.96 -0.82 0.35 -1.36 -0.10 -2.07 L 0.85 -3.17 C 1.71 -1.91 2.82 -1.28 4.18 -1.28 C 6.10 -1.28 7.06 -2.41 7.06 -4.68 L 7.06 -14.04 L 1.40 -14.04 L 1.40 -15.45 L 8.67 -15.45 L 8.67 -4.75 C 8.67 -3.12 8.28 -1.90 7.53 -1.09 C 6.78 -0.28 5.66 0.12 4.17 0.12 Z M 4.17 0.12 "/></g><g id="word-glyph-18-6"><path d="M 2.51 -15.45 L 8.81 -15.45 C 10.44 -15.45 11.89 -15.12 13.14 -14.46 C 14.39 -13.81 15.35 -12.89 16.04 -11.73 C 16.74 -10.56 17.09 -9.23 17.09 -7.73 C 17.09 -6.22 16.74 -4.88 16.04 -3.71 C 15.35 -2.55 14.39 -1.64 13.14 -0.98 C 11.89 -0.32 10.44 0 8.81 0 L 2.51 0 Z M 8.71 -1.40 C 10.07 -1.40 11.25 -1.67 12.26 -2.21 C 13.28 -2.75 14.07 -3.50 14.64 -4.45 C 15.20 -5.39 15.48 -6.49 15.48 -7.73 C 15.48 -8.96 15.20 -10.05 14.64 -11 C 14.07 -11.95 13.28 -12.70 12.26 -13.23 C 11.25 -13.77 10.07 -14.04 8.71 -14.04 L 4.15 -14.04 L 4.15 -1.40 Z M 8.71 -1.40 "/></g><g id="word-glyph-18-7"><path d="M 9.26 0.12 C 7.74 0.12 6.35 -0.21 5.10 -0.89 C 3.86 -1.57 2.89 -2.51 2.18 -3.70 C 1.48 -4.89 1.14 -6.24 1.14 -7.73 C 1.14 -9.21 1.48 -10.54 2.18 -11.73 C 2.89 -12.92 3.86 -13.87 5.10 -14.56 C 6.35 -15.25 7.74 -15.59 9.26 -15.59 C 10.79 -15.59 12.17 -15.25 13.40 -14.57 C 14.63 -13.89 15.60 -12.95 16.31 -11.75 C 17.01 -10.55 17.37 -9.21 17.37 -7.73 C 17.37 -6.24 17.01 -4.89 16.31 -3.70 C 15.60 -2.50 14.63 -1.56 13.40 -0.89 C 12.17 -0.21 10.79 0.12 9.26 0.12 Z M 9.26 -1.32 C 10.49 -1.32 11.59 -1.60 12.57 -2.15 C 13.56 -2.70 14.33 -3.47 14.89 -4.45 C 15.45 -5.42 15.73 -6.52 15.73 -7.73 C 15.73 -8.92 15.45 -10.01 14.89 -11 C 14.33 -11.97 13.56 -12.74 12.57 -13.29 C 11.59 -13.84 10.49 -14.12 9.26 -14.12 C 8.04 -14.12 6.93 -13.84 5.93 -13.29 C 4.94 -12.74 4.17 -11.97 3.60 -11 C 3.04 -10.01 2.76 -8.92 2.76 -7.73 C 2.76 -6.52 3.04 -5.42 3.60 -4.45 C 4.17 -3.47 4.94 -2.70 5.93 -2.15 C 6.93 -1.60 8.04 -1.32 9.26 -1.32 Z M 9.26 -1.32 "/></g><g id="word-glyph-18-8"><path d="M 13.06 0 L 9.53 -4.96 C 9.13 -4.92 8.72 -4.90 8.29 -4.90 L 4.15 -4.90 L 4.15 0 L 2.51 0 L 2.51 -15.45 L 8.29 -15.45 C 10.27 -15.45 11.82 -14.97 12.93 -14.03 C 14.05 -13.09 14.60 -11.80 14.60 -10.15 C 14.60 -8.94 14.30 -7.92 13.68 -7.09 C 13.08 -6.25 12.21 -5.66 11.07 -5.29 L 14.85 0 Z M 8.25 -6.29 C 9.78 -6.29 10.95 -6.63 11.76 -7.31 C 12.57 -7.98 12.98 -8.93 12.98 -10.15 C 12.98 -11.40 12.57 -12.36 11.76 -13.03 C 10.95 -13.70 9.78 -14.04 8.25 -14.04 L 4.15 -14.04 L 4.15 -6.29 Z M 8.25 -6.29 "/></g><g id="word-glyph-18-9"></g><g id="word-glyph-18-10"><path d="M 4.15 -14.04 L 4.15 -7.96 L 12.14 -7.96 L 12.14 -6.56 L 4.15 -6.56 L 4.15 0 L 2.51 0 L 2.51 -15.45 L 13.10 -15.45 L 13.10 -14.04 Z M 4.15 -14.04 "/></g><g id="word-glyph-18-11"><path d="M 2.51 -15.45 L 4.15 -15.45 L 4.15 0 L 2.51 0 Z M 2.51 -15.45 "/></g><g id="word-glyph-18-12"><path d="M 9.23 0.12 C 7.70 0.12 6.32 -0.21 5.09 -0.89 C 3.86 -1.56 2.89 -2.50 2.18 -3.70 C 1.48 -4.89 1.14 -6.24 1.14 -7.73 C 1.14 -9.21 1.48 -10.55 2.18 -11.75 C 2.89 -12.95 3.86 -13.89 5.09 -14.57 C 6.33 -15.25 7.71 -15.59 9.25 -15.59 C 10.39 -15.59 11.45 -15.39 12.42 -15.01 C 13.39 -14.62 14.22 -14.06 14.90 -13.32 L 13.85 -12.29 C 12.64 -13.51 11.12 -14.12 9.29 -14.12 C 8.07 -14.12 6.96 -13.84 5.95 -13.28 C 4.95 -12.72 4.17 -11.96 3.60 -10.98 C 3.04 -10.01 2.76 -8.92 2.76 -7.73 C 2.76 -6.52 3.04 -5.42 3.60 -4.45 C 4.17 -3.48 4.95 -2.71 5.95 -2.15 C 6.96 -1.60 8.07 -1.32 9.29 -1.32 C 11.14 -1.32 12.67 -1.94 13.85 -3.17 L 14.90 -2.14 C 14.22 -1.39 13.39 -0.83 12.42 -0.45 C 11.44 -0.06 10.37 0.12 9.23 0.12 Z M 9.23 0.12 "/></g></defs><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-15-0" x="514.93" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-15-1" x="548.55" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-15-2" x="580.27" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-15-3" x="616.13" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-15-4" x="644.47" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-15-5" x="663.13" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-15-6" x="695.36" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-16-0" x="713.57" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-17-0" x="729.69" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-17-1" x="759.11" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-17-2" x="779.17" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-17-3" x="798.98" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-17-4" x="831.33" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-17-5" x="864.33" y="519.37" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-0" x="552.69" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-1" x="568.55" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-2" x="581.56" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-3" x="597.39" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-4" x="615.35" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-5" x="630.12" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-2" x="641.18" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-6" x="657.02" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-7" x="675.26" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-8" x="693.79" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-9" x="709.75" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-10" x="715.54" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-11" x="729.52" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-3" x="736.19" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-2" x="754.14" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-3" x="769.98" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-12" x="787.93" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-4" x="803.81" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-11" x="818.58" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-8" x="825.25" y="542.33" fill="currentColor"/></g><g transform="matrix(1 0 0 1 -513.50 -467.44)"><use href="#word-glyph-18-7" x="841.22" y="542.33" fill="currentColor"/></g></symbol><symbol id="topo-a" viewBox="0 0 244.6 235.0"><g transform="matrix(1 0 0 1 -313.87 -1804.75)"><path fill-rule="nonzero" fill-opacity="1" d="M 521.31 1806.93 C 502.64 1809.65 484.64 1826.56 472.73 1837.75 C 449.29 1859.76 427.50 1871.85 404.16 1875.79 C 399.12 1876.64 393.47 1877 387.49 1877.37 C 372.61 1878.32 355.75 1879.38 344.87 1888.95 C 342.50 1891.03 337.16 1896.46 338.85 1901.70 C 340.10 1905.57 345.12 1907.34 348.79 1908.63 C 349.54 1908.89 350.24 1909.14 350.85 1909.38 C 355.98 1911.42 360.96 1913.82 365.80 1916.45 C 352.80 1918.05 339.17 1921.54 328.28 1931.11 C 320.28 1938.15 315.87 1946.70 315.87 1955.19 C 315.87 1957.77 316.27 1960.32 317.06 1962.76 C 321.02 1975.05 332.53 1979.10 338.08 1981.05 C 338.62 1981.24 339.17 1981.44 339.45 1981.55 C 353.71 1987.22 366.76 1996.12 380.58 2005.55 C 390.49 2012.30 400.73 2019.28 411.85 2025.32 C 425.63 2032.80 446.16 2041.84 467.52 2035.78 C 475.5 2038.05 483.96 2038.74 492.23 2035.91 C 510.22 2029.76 519.23 2011.03 526.26 1993.96 C 539.67 1961.41 549.34 1931.24 555.00 1904.28 C 555.73 1900.79 556.46 1896.59 556.46 1892.68 C 556.46 1888.74 555.72 1885.09 553.51 1882.75 C 551.79 1880.91 549.33 1880.06 546.20 1880.18 C 546.36 1878.45 546.46 1876.66 546.46 1874.84 C 546.46 1861.94 541.19 1854.67 536.77 1850.85 C 534.76 1849.10 532.00 1847.27 528.44 1846.02 C 529.75 1840.86 530.92 1835.81 531.96 1830.87 C 532.69 1827.37 533.42 1823.18 533.42 1819.26 C 533.42 1815.33 532.68 1811.68 530.48 1809.33 C 528.42 1807.15 525.35 1806.35 521.31 1806.93 Z M 412.46 2024.18 C 401.41 2018.18 391.19 2011.21 381.32 2004.48 C 367.43 1995.01 354.32 1986.07 339.93 1980.34 C 339.63 1980.23 339.06 1980.03 338.49 1979.82 C 333.16 1977.95 322.06 1974.04 318.30 1962.36 C 317.55 1960.05 317.17 1957.64 317.17 1955.20 C 317.17 1947.08 321.42 1938.88 329.14 1932.10 C 340.26 1922.31 354.42 1919.02 367.76 1917.54 C 377.38 1922.91 386.51 1929.14 395.45 1935.23 C 402.90 1940.32 410.56 1945.53 418.47 1950.25 C 415.91 1950.46 413.26 1950.63 410.53 1950.80 C 395.66 1951.74 378.80 1952.81 367.92 1962.37 C 365.55 1964.46 360.21 1969.88 361.90 1975.13 C 363.15 1979.00 368.17 1980.77 371.83 1982.06 C 372.58 1982.32 373.28 1982.57 373.89 1982.81 C 389.99 1989.21 404.48 1999.10 418.49 2008.66 C 428.03 2015.16 437.90 2021.89 448.21 2027.49 C 453.32 2030.26 459.07 2033.08 465.16 2035.07 C 444.96 2039.89 425.61 2031.32 412.46 2024.18 Z M 381.64 1916.42 C 387.18 1916.07 392.41 1915.74 396.60 1915.03 C 416.85 1911.62 435.35 1901.20 456.58 1881.25 C 470.01 1868.64 490.30 1849.58 514.12 1846.12 C 519.17 1845.39 523.40 1845.83 526.88 1846.87 C 522.77 1862.90 517.38 1879.92 510.75 1897.78 C 505.13 1902.36 500.05 1907.13 495.76 1911.16 C 472.33 1933.18 450.54 1945.27 427.20 1949.20 C 425.12 1949.55 422.94 1949.82 420.69 1950.03 C 412.25 1945.10 404.10 1939.55 396.18 1934.15 C 387.71 1928.37 379.07 1922.48 370 1917.30 C 374.01 1916.91 377.93 1916.66 381.64 1916.42 Z M 502.02 1920.05 C 495.10 1936.86 486.24 1955.29 468.76 1961.27 C 453.76 1966.40 437.92 1959.50 425.79 1952.92 C 424.73 1952.34 423.66 1951.75 422.60 1951.14 C 424.25 1950.96 425.86 1950.75 427.42 1950.49 C 440.28 1948.32 452.49 1943.79 464.72 1936.64 C 475.10 1930.57 485.55 1922.54 496.65 1912.11 C 500.48 1908.52 504.93 1904.33 509.83 1900.22 C 507.39 1906.73 504.79 1913.33 502.02 1920.05 Z M 511.84 1898.57 C 521.62 1890.62 532.99 1883.31 544.53 1881.64 C 544.60 1881.62 544.67 1881.62 544.74 1881.61 C 544.36 1884.76 543.82 1887.63 543.35 1889.83 C 537.49 1917.78 527.52 1948.94 513.73 1982.42 C 509.91 1991.68 505.53 2001.46 499.37 2010.26 C 491.23 2021.89 481.26 2029.78 469.74 2033.73 C 469.00 2033.98 468.26 2034.21 467.53 2034.42 C 460.80 2032.46 454.42 2029.37 448.83 2026.33 C 438.57 2020.76 428.74 2014.05 419.22 2007.56 C 405.15 1997.96 390.60 1988.04 374.37 1981.58 C 373.75 1981.33 373.03 1981.08 372.27 1980.82 C 368.67 1979.55 364.19 1977.97 363.14 1974.71 C 362.96 1974.16 362.88 1973.60 362.88 1973.04 C 362.88 1968.87 367.28 1964.65 368.78 1963.33 C 379.32 1954.06 395.95 1953.01 410.62 1952.08 C 414.00 1951.86 417.27 1951.65 420.40 1951.36 C 421.98 1952.28 423.58 1953.18 425.18 1954.05 C 437.54 1960.76 453.71 1967.78 469.19 1962.49 C 487.19 1956.33 496.20 1937.61 503.23 1920.54 C 506.29 1913.09 509.16 1905.76 511.84 1898.57 Z M 552.56 1883.63 C 557.00 1888.36 554.53 1900.14 553.72 1904.01 C 548.08 1930.90 538.44 1960.99 525.06 1993.47 C 518.14 2010.27 509.28 2028.71 491.80 2034.68 C 484.51 2037.17 477.03 2036.83 469.86 2035.06 C 469.96 2035.03 470.06 2034.99 470.16 2034.96 C 481.95 2030.93 492.13 2022.87 500.43 2011.01 C 506.66 2002.11 511.08 1992.25 514.92 1982.92 C 528.75 1949.36 538.75 1918.13 544.62 1890.10 C 545.10 1887.81 545.68 1884.80 546.06 1881.48 C 548.89 1881.34 551.08 1882.06 552.56 1883.63 Z M 535.92 1851.83 C 540.14 1855.48 545.16 1862.43 545.16 1874.84 C 545.16 1876.69 545.05 1878.52 544.88 1880.28 C 544.70 1880.30 544.53 1880.32 544.35 1880.35 C 533.18 1881.97 522.25 1888.68 512.71 1896.20 C 519.01 1879.07 524.16 1862.72 528.11 1847.28 C 531.44 1848.47 534.02 1850.19 535.92 1851.83 Z M 529.52 1810.22 C 533.97 1814.94 531.5 1826.73 530.68 1830.60 C 529.65 1835.50 528.49 1840.51 527.20 1845.62 C 523.57 1844.54 519.17 1844.08 513.93 1844.84 C 489.70 1848.36 469.24 1867.58 455.69 1880.31 C 434.66 1900.07 416.36 1910.39 396.39 1913.76 C 392.26 1914.45 387.06 1914.78 381.56 1915.13 C 377.26 1915.40 372.70 1915.69 368.03 1916.19 C 362.64 1913.20 357.09 1910.47 351.33 1908.17 C 350.70 1907.92 349.98 1907.67 349.22 1907.41 C 345.62 1906.14 341.14 1904.56 340.09 1901.31 C 339.91 1900.76 339.83 1900.19 339.83 1899.63 C 339.83 1895.47 344.23 1891.24 345.73 1889.92 C 356.28 1880.65 372.90 1879.60 387.57 1878.67 C 393.58 1878.29 399.26 1877.93 404.37 1877.07 C 417.25 1874.90 429.45 1870.37 441.68 1863.22 C 452.06 1857.15 462.51 1849.12 473.61 1838.69 C 485.41 1827.61 503.23 1810.87 521.49 1808.21 C 525.08 1807.69 527.79 1808.37 529.52 1810.22 Z M 529.52 1810.22 " fill="currentColor"/></g></symbol><symbol id="topo-b" viewBox="0 0 159.0 167.4"><g transform="matrix(1 0 0 1 -612.38 -1875.78)"><path fill-rule="nonzero" fill-opacity="1" d="M 720.67 1895.10 C 709.74 1887.39 696.13 1877.78 679.77 1877.78 C 670.22 1877.78 661.62 1880.48 654.21 1885.78 C 647.92 1890.30 642.65 1896.60 638.56 1904.54 C 636.74 1908.08 635.25 1911.71 634.04 1915.33 C 632.46 1916.53 630.96 1917.90 629.54 1919.44 C 623.70 1925.76 619.28 1935.05 616.75 1946.32 C 614.66 1955.67 613.91 1966.01 614.67 1975.44 C 616.10 1993.27 624.91 2018.59 640.88 2032.04 C 648.99 2038.87 658.01 2041.88 667.70 2041 C 675.52 2040.28 682.89 2037.43 689.49 2033.63 C 691.38 2033.69 693.28 2033.63 695.20 2033.46 C 705.54 2032.51 716.03 2028.58 726.38 2021.77 C 734.43 2016.47 742.20 2009.58 749.48 2001.29 C 755.26 1994.71 759.65 1988.48 762.90 1982.23 C 767.23 1973.92 769.43 1965.66 769.43 1957.69 C 769.43 1951.00 767.89 1944.51 764.86 1938.39 C 764.38 1937.43 763.88 1936.5 763.37 1935.57 C 764.30 1934.02 765.03 1932.50 765.57 1931.00 C 766.28 1929.01 766.64 1927.07 766.64 1925.19 C 766.64 1922.92 766.12 1920.75 765.10 1918.68 C 761.64 1911.70 755.07 1906.76 748.08 1901.91 C 747.58 1901.56 747.08 1901.21 746.57 1900.85 C 741.95 1897.58 736.71 1893.89 730.89 1893.89 C 727.73 1893.89 724.92 1894.73 722.49 1896.40 C 721.90 1895.98 721.30 1895.55 720.67 1895.10 Z M 667.62 2040.14 C 658.17 2041 649.36 2038.05 641.44 2031.38 C 625.66 2018.09 616.94 1993.03 615.53 1975.37 C 615.34 1973.03 615.25 1970.58 615.25 1968.07 C 615.25 1951.22 619.62 1931.46 630.17 1920.03 C 631.25 1918.85 632.39 1917.79 633.56 1916.82 C 629.62 1929.37 628.91 1941.58 628.91 1948.76 C 628.91 1951.58 629.02 1954.35 629.23 1957.01 C 630.10 1967.82 633.15 1979.79 637.83 1990.72 C 643.39 2003.69 650.93 2014.42 659.64 2021.76 C 668.09 2028.88 677.74 2032.89 687.87 2033.55 C 681.68 2036.96 674.85 2039.48 667.62 2040.14 Z M 634.78 1915.87 C 640.08 1911.92 646.31 1909.92 653.35 1909.92 C 665.66 1909.92 676.94 1917.89 686.89 1924.91 C 688.03 1925.72 689.12 1926.48 690.21 1927.24 C 705.37 1937.77 719.58 1948.47 727.01 1963.44 C 734.14 1977.81 729.71 1993.77 713.48 2012.25 C 708.28 2018.17 699.76 2026.67 689.27 2032.76 C 678.83 2032.38 668.88 2028.41 660.20 2021.10 C 651.59 2013.85 644.14 2003.23 638.64 1990.38 C 633.99 1979.53 630.95 1967.66 630.10 1956.94 C 629.88 1954.31 629.78 1951.56 629.78 1948.76 C 629.78 1941.41 630.53 1928.73 634.78 1915.87 Z M 764.08 1938.77 C 767.06 1944.77 768.57 1951.13 768.57 1957.69 C 768.57 1965.52 766.40 1973.64 762.14 1981.83 C 758.91 1988.01 754.56 1994.19 748.83 2000.71 C 741.60 2008.95 733.89 2015.79 725.91 2021.05 C 715.68 2027.78 705.33 2031.67 695.12 2032.60 C 693.71 2032.73 692.31 2032.78 690.92 2032.78 C 700.96 2026.70 709.08 2018.56 714.13 2012.82 C 721.35 2004.60 726.14 1997.02 728.80 1989.64 C 730.34 1985.34 731.11 1981.15 731.11 1977.08 C 731.11 1972.21 730.00 1967.52 727.79 1963.05 C 720.27 1947.89 705.96 1937.12 690.70 1926.53 C 689.62 1925.77 688.53 1925.01 687.39 1924.20 C 677.34 1917.10 665.94 1909.06 653.35 1909.06 C 646.55 1909.06 640.5 1910.87 635.26 1914.46 C 636.38 1911.25 637.73 1908.05 639.33 1904.93 C 643.36 1897.12 648.54 1890.91 654.72 1886.48 C 661.98 1881.28 670.41 1878.64 679.78 1878.64 C 695.86 1878.64 709.34 1888.16 720.17 1895.81 C 720.71 1896.19 721.24 1896.56 721.76 1896.93 C 721.09 1897.45 720.45 1898.04 719.85 1898.69 C 714.18 1904.83 712.32 1916.06 712.99 1924.45 C 713.65 1932.64 717.70 1944.28 725.05 1950.47 C 728.80 1953.62 732.98 1955.02 737.47 1954.61 C 746.92 1953.75 754.91 1946.13 758.83 1941.66 C 760.42 1939.85 761.76 1938.10 762.85 1936.41 C 763.27 1937.19 763.69 1937.98 764.08 1938.77 Z M 722.50 1897.46 C 722.81 1897.67 723.11 1897.88 723.41 1898.09 C 738.24 1908.40 753.39 1919.76 762.37 1935.55 C 761.25 1937.34 759.85 1939.19 758.17 1941.09 C 754.34 1945.46 746.53 1952.92 737.39 1953.75 C 733.13 1954.14 729.17 1952.81 725.60 1949.81 C 718.44 1943.78 714.49 1932.41 713.85 1924.39 C 713.76 1923.32 713.72 1922.21 713.72 1921.07 C 713.72 1913.42 715.70 1904.46 720.48 1899.28 C 721.12 1898.60 721.79 1897.99 722.50 1897.46 Z M 730.89 1894.75 C 736.44 1894.75 741.56 1898.36 746.07 1901.55 C 746.59 1901.91 747.09 1902.27 747.59 1902.62 C 754.49 1907.41 760.96 1912.27 764.32 1919.06 C 766.68 1923.82 766.21 1928.98 762.88 1934.71 C 753.78 1918.98 738.69 1907.65 723.90 1897.38 C 723.69 1897.23 723.47 1897.08 723.25 1896.92 C 725.48 1895.48 728.03 1894.75 730.89 1894.75 Z M 730.89 1894.75 " fill="currentColor"/></g></symbol><symbol id="blob" viewBox="0 0 221.2 206.0"><g transform="matrix(1 0 0 1 -564.92 -2157.02)"><path fill-rule="nonzero" fill-opacity="1" d="M 779.44 2235.26 C 774.91 2221.46 779.26 2229.10 768.59 2209 C 762.06 2196.76 754.33 2185.17 742.93 2177.47 C 735.38 2172.37 727.58 2167.45 719 2164.98 C 706.89 2161.58 694.43 2159.58 681.87 2159.02 C 676.30 2159.19 670.76 2159.79 665.28 2160.81 C 657.85 2162.59 650.66 2165.22 643.84 2168.65 C 621.69 2176.01 597.89 2196.64 585.70 2214.39 C 580.33 2222.83 575.45 2231.59 571.10 2240.61 C 565.87 2254.08 566.30 2267.31 568.32 2281.41 C 569.84 2291.34 572.90 2300.98 577.38 2309.97 C 580.67 2316.68 585.22 2322.70 590.78 2327.69 C 596.53 2333.63 602.94 2338.89 609.89 2343.38 C 613.62 2346.07 617.49 2348.55 621.49 2350.81 C 623.57 2351.94 628.29 2354.44 630.85 2355.62 C 636.00 2358.10 641.56 2359.64 647.26 2360.15 C 653.28 2360.78 659.33 2361.08 665.39 2361.06 C 667.55 2361.06 673.14 2360.76 677.58 2360.22 C 692.57 2358.36 724.73 2348.89 738.78 2340.77 C 757.96 2329.82 770.13 2314.89 775.71 2301.26 C 775.71 2301.04 779.17 2292.70 778.95 2293.22 C 782.32 2281.62 784.05 2269.60 784.09 2257.52 C 783.13 2249.99 781.58 2242.55 779.44 2235.26 Z M 779.44 2235.26 " fill="currentColor"/></g></symbol><symbol id="blob-a" viewBox="0 0 205.8 193.1"><g transform="matrix(1 0 0 1 -32.90 -2201.36)"><path fill-rule="nonzero" fill-opacity="1" d="M 80.91 2205.79 C 71.13 2209.48 62.81 2217.31 54.73 2230.39 C 52.10 2234.62 49.73 2239.04 47.37 2243.34 C 46.32 2245.28 45.21 2247.34 44.10 2249.32 L 43.43 2250.53 C 40.89 2255.09 38.26 2259.77 36.48 2264.72 C 32.78 2274.93 36.23 2284.28 40.07 2292.03 C 44.69 2301.37 49.70 2310.71 54.54 2319.71 C 56.83 2323.96 59.18 2328.33 61.46 2332.62 L 85.58 2378.26 C 88.88 2384.53 94.16 2392.77 102.06 2392.46 C 108.32 2392.20 112.75 2386.69 116.63 2381.85 L 116.91 2381.48 C 133.35 2361.01 156.17 2346.70 181.75 2340.79 C 184.19 2340.21 186.72 2339.73 189.21 2339.20 C 201.51 2336.70 214.22 2334.16 222.13 2324.66 C 228.78 2316.67 230.18 2305.45 231.29 2296.48 L 235.82 2260.44 C 236.02 2258.75 236.21 2257.05 236.37 2255.38 C 237.10 2247.49 236.87 2240.04 232.84 2233.91 C 227.86 2226.37 217.39 2222.41 204.83 2223.32 C 200.37 2223.63 195.90 2224.46 191.59 2225.22 C 185.94 2226.25 180.05 2227.27 174.17 2227.25 C 160.35 2227.13 147.41 2221.05 134.84 2215.17 C 132.69 2214.17 130.47 2213.13 128.33 2212.13 C 115.78 2206.46 97.23 2199.62 80.91 2205.79 Z M 127.98 2212.86 C 130.12 2213.86 132.35 2214.91 134.49 2215.90 C 147.10 2221.82 160.16 2227.95 174.14 2228.04 C 180.05 2228.07 185.99 2227.02 191.68 2225.99 C 195.99 2225.23 200.42 2224.39 204.85 2224.08 C 217.08 2223.22 227.28 2227.04 232.12 2234.32 C 236.85 2241.48 236.16 2250.68 234.96 2260.28 L 230.42 2296.32 C 229.32 2305.21 227.94 2316.28 221.42 2324.11 C 213.73 2333.39 201.14 2335.91 188.96 2338.38 C 186.48 2338.87 183.91 2339.39 181.50 2339.96 C 155.77 2345.90 132.77 2360.32 116.24 2380.90 L 115.96 2381.27 C 112.17 2386.00 107.92 2391.36 101.98 2391.57 C 94.64 2391.85 89.73 2384.41 86.26 2377.85 L 62.18 2332.21 C 59.90 2327.88 57.55 2323.51 55.26 2319.30 C 50.42 2310.26 45.41 2300.96 40.79 2291.62 C 37.02 2283.96 33.63 2274.81 37.23 2264.87 C 39.00 2259.96 41.59 2255.32 44.08 2250.79 L 44.76 2249.58 C 45.86 2247.60 46.97 2245.58 48.03 2243.60 C 50.34 2239.34 52.75 2234.92 55.34 2230.69 C 63.29 2217.75 71.51 2210.08 81.13 2206.41 C 97.23 2200.46 115.59 2207.24 127.98 2212.86 Z M 127.98 2212.86 " fill="currentColor"/></g></symbol><symbol id="blob-b" viewBox="0 0 201.8 177.1"><g transform="matrix(1 0 0 1 -285.06 -2225.61)"><path fill-rule="nonzero" fill-opacity="1" d="M 484.75 2278.58 C 484.59 2281.23 484.24 2283.83 483.92 2286.40 L 483.78 2287.48 C 482.64 2296.40 481.07 2308.14 478.98 2319.98 C 476.91 2331.69 474.59 2342.09 471.89 2351.80 C 470.41 2357.14 468.76 2362.35 467.03 2367.26 C 465.44 2371.77 463.63 2376.56 461.08 2380.96 C 458.69 2385.10 455.75 2388.58 452.33 2391.28 C 449.31 2393.68 445.71 2395.63 441.68 2397.12 C 434.78 2399.66 426.85 2400.79 416.67 2400.72 C 405.38 2400.64 394.26 2399.34 385.82 2398.21 C 373.48 2396.55 363.58 2394.69 354.66 2392.33 C 343.97 2389.51 335.85 2386.05 329.08 2381.41 C 321.78 2376.40 315.77 2369.39 311.23 2360.55 C 306.76 2351.86 303.90 2342.56 301.15 2333.60 C 300.29 2330.80 299.44 2327.95 298.63 2325.17 C 296.40 2317.59 294.09 2309.76 291.17 2302.28 C 290.96 2301.75 290.75 2301.23 290.57 2300.68 C 289.15 2297.07 287.67 2293.33 287.25 2289.23 C 286.35 2280.27 288.72 2270.69 293.60 2263.63 C 298.05 2257.17 305 2251.72 315.44 2246.44 C 332.46 2237.86 351.64 2234.69 369.87 2232.56 C 374.57 2232.01 379.38 2231.50 384.03 2231.02 C 388.78 2230.52 393.69 2230.01 398.5 2229.44 L 399.08 2229.38 C 409.41 2228.17 420.07 2226.91 430.60 2228.07 C 436.09 2228.66 441.27 2229.97 445.98 2231.93 C 450.21 2233.69 454.42 2236.06 458.84 2239.17 C 462.54 2241.78 466.30 2244.80 470.35 2248.48 C 474.46 2252.20 477.32 2255.32 479.56 2258.59 C 482.41 2262.73 484.09 2267.14 484.62 2271.73 C 484.87 2274.01 484.89 2276.30 484.75 2278.58 Z M 288.58 2283.18 C 288.47 2285.17 288.5 2287.17 288.69 2289.13 C 289.10 2293.00 290.47 2296.49 291.91 2300.18 C 292.12 2300.70 292.33 2301.25 292.55 2301.78 C 295.46 2309.33 297.79 2317.19 300.04 2324.80 C 300.85 2327.55 301.70 2330.40 302.56 2333.20 C 305.29 2342.10 308.13 2351.33 312.54 2359.92 C 316.97 2368.54 322.82 2375.39 329.93 2380.27 C 336.55 2384.80 344.53 2388.20 355.06 2390.97 C 363.89 2393.27 373.73 2395.12 386.01 2396.78 C 394.39 2397.89 405.46 2399.21 416.69 2399.26 C 426.69 2399.32 434.46 2398.23 441.15 2395.75 C 445.06 2394.33 448.51 2392.41 451.40 2390.12 C 454.67 2387.55 457.47 2384.21 459.78 2380.23 C 462.25 2375.92 464.07 2371.20 465.62 2366.76 C 467.35 2361.88 468.97 2356.71 470.46 2351.39 C 473.15 2341.74 475.44 2331.38 477.50 2319.72 C 479.59 2307.91 481.17 2296.19 482.31 2287.30 L 482.44 2286.21 C 483.04 2281.50 483.67 2276.64 483.15 2271.91 C 482.65 2267.57 481.05 2263.38 478.34 2259.45 C 476.16 2256.27 473.40 2253.24 469.35 2249.58 C 465.33 2245.96 461.62 2242.94 457.99 2240.39 C 453.64 2237.33 449.55 2235.01 445.41 2233.31 C 440.82 2231.40 435.78 2230.15 430.41 2229.57 C 420.06 2228.44 409.46 2229.68 399.21 2230.87 L 398.62 2230.94 C 393.79 2231.50 388.89 2232.01 384.14 2232.51 C 379.51 2232.99 374.70 2233.51 370 2234.06 C 351.92 2236.17 332.89 2239.30 316.07 2247.77 C 305.85 2252.94 299.08 2258.23 294.76 2264.48 C 291.16 2269.74 288.99 2276.41 288.58 2283.18 Z M 288.58 2283.18 " fill="currentColor"/></g></symbol><symbol id="brush" viewBox="0 0 352.3 22.3"><g transform="matrix(1 0 0 1 -238.37 -2192.79)"><path fill-rule="nonzero" fill-opacity="1" d="M 584.86 2204.30 C 565.05 2203.89 545.25 2203.57 525.44 2203.37 C 526.91 2203.02 528.20 2202.44 529.07 2201.48 C 529.60 2200.89 529.32 2199.99 529.05 2199.37 C 528.84 2198.86 528.34 2197.71 527.41 2197.55 C 509.95 2194.46 491.60 2194.71 473.65 2194.87 C 454.92 2195.05 436.21 2195.53 417.52 2196.32 C 380.22 2197.88 343.26 2200.91 306.38 2204.71 C 295.92 2205.79 285.47 2206.85 275.01 2207.88 C 269.96 2208.38 264.91 2208.85 259.85 2209.29 C 257.21 2209.51 254.58 2209.76 251.96 2209.99 C 250.65 2210.10 249.34 2210.24 248.04 2210.37 C 247.60 2210.41 247.16 2210.45 246.72 2210.49 C 245.97 2210.56 245.21 2210.62 244.45 2210.67 C 243.82 2210.83 243.21 2211 242.60 2211.17 C 241.93 2211.32 240.85 2211.61 240.51 2212.04 C 240.33 2212.26 240.32 2212.40 240.51 2212.47 C 240.50 2212.47 240.5 2212.47 240.49 2212.48 C 241.30 2212.62 241.87 2212.78 242.71 2212.78 C 243.17 2212.78 243.64 2212.76 244.10 2212.75 C 245.26 2212.72 246.42 2212.69 247.58 2212.66 C 248.03 2212.65 248.47 2212.63 248.91 2212.62 C 250.71 2212.76 252.51 2212.94 254.30 2213.04 C 254.48 2213.05 254.10 2212.60 253.87 2212.57 C 253.49 2212.53 253.10 2212.49 252.72 2212.46 C 253.56 2212.42 254.39 2212.38 255.23 2212.35 C 260.05 2212.15 264.88 2211.77 269.68 2211.43 C 279.18 2210.76 288.64 2209.92 298.11 2209.07 C 316.92 2207.36 335.71 2205.54 354.58 2204.12 C 391.92 2201.30 429.42 2199.55 467.01 2199.04 C 482.64 2198.83 498.73 2198.38 514.34 2199.75 C 509.78 2199.70 505.21 2199.67 500.65 2199.70 C 490.03 2199.76 479.41 2200.05 468.81 2200.51 C 449.56 2201.35 430.38 2202.76 411.26 2204.40 C 396.96 2205.17 382.71 2206.36 368.66 2208.27 C 367.11 2208.48 368.5 2212.51 370.20 2212.35 C 382.21 2211.16 394.26 2210.00 406.33 2208.94 C 422.35 2207.90 438.46 2207.42 454.58 2207.23 C 482.91 2206.90 511.27 2207.15 539.60 2207.49 C 550.25 2207.62 560.90 2207.78 571.55 2207.97 C 571.71 2208.45 572 2208.79 572.41 2208.77 C 577.63 2208.56 582.86 2208.57 588.08 2208.30 C 589.95 2208.20 586.69 2204.34 584.86 2204.30 " fill="currentColor"/></g></symbol></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></symbol>
+<symbol id="edge" viewBox="0 0 1440 80" preserveAspectRatio="none"><path d="M0 46C150 18 300 12 470 30s330 44 520 26 300-48 450-40V80H0Z"/></symbol></svg>
+
 <a href="#conteudo" class="skip" id="skip">Ir para o conteúdo</a>
-<div class="progress" id="progress" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true" hidden></div>
 <header class="bar">
   <div class="wrap nav">
-    <a href="#inicio" class="brand" aria-label="Gabriel Silva, início"><strong>gabriel silva</strong><small>planejamento financeiro</small></a>
+    <a href="#inicio" class="brand" aria-label="Gabriel Silva, planejador financeiro. Início"><svg class="i m" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg><svg class="i w" viewBox="0 0 352.5 77"><use href="#word"/></svg></a>
     <nav class="navlinks" aria-label="Menu principal">
       <a href="#quem-sou">Quem sou</a>
-      <a href="#consultoria">Como ajudo</a>
-      <a href="#calculadora">Calculadora</a>
+      <a href="#como-ajudo">Como ajudo</a>
+      <a href="#calculadora">Calculadoras</a>
       <a href="#blog">Blog</a>
       <a href="#podcast">Podcast</a>
     </nav>
-    <a class="btn" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Bora conversar?</a>
+    <a class="btn" data-wa href="#">Papo inicial gratuito</a>
   </div>
 </header>
 
-<nav class="crumb" id="crumb" aria-label="Você está em" hidden><div class="wrap"><a href="#inicio">Início</a><span class="sep">/</span><span id="crumb-path"></span><span class="here" id="crumb-here"></span></div></nav>
+<nav class="crumb" id="crumb" aria-label="Você está em" hidden><div class="wrap"><a href="#inicio">Início</a><span class="sep">/</span><span id="crumb-path"></span></div></nav>
 <main id="conteudo" tabindex="-1">
 
 <!-- ============ INÍCIO ============ -->
-<div data-page="inicio" data-title="Gabriel Silva · Finanças com os pés no chão">
-  <section class="wrap hero">
-    <div>
-      <p class="eyebrow">Gabriel Silva · planejamento financeiro</p>
-      <h1>finanças com os <span class="mark">pés no chão.</span></h1>
-      <p class="lead">Te ajudo a entender pra onde vai seu dinheiro e a fazer planos que cabem na sua vida.</p>
-      <div class="actions">
-        <a class="btn" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Marcar um papo gratuito</a>
-        <a class="btn alt" href="#calculadora">Quanto custa a minha vida?</a>
+<div data-page="inicio" data-title="Gabriel Silva · Planejador financeiro">
+  <section class="hero">
+    <svg class="i topo t1" viewBox="0 0 244.6 235" aria-hidden="true"><use href="#topo-a"/></svg>
+    <svg class="i topo t2" viewBox="0 0 159 167.4" aria-hidden="true"><use href="#topo-b"/></svg>
+    <div class="wrap hero-in">
+      <div>
+        <p class="eyebrow">Gabriel Silva · planejador financeiro</p>
+        <h1>finanças com os <em class="mark">pés no chão.</em></h1>
+        <p class="lead">Te ajudo a entender pra onde vai seu dinheiro e a montar planos e investimentos que cabem na sua vida.</p>
+        <div class="actions">
+          <a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a>
+          <a class="btn alt" href="#calculadora">Quanto custa a minha vida?</a>
+        </div>
+        <p class="hero-note">30 minutos pelo WhatsApp, sem compromisso e sem julgar o extrato de ninguém.</p>
       </div>
-      <p class="hero-note"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6c2 14 10 22 26 24"/><path d="M24 24l8 6-9 3"/></svg>sem planilha impossível, prometo</p>
+      <div class="stage">
+        <svg class="i blob" viewBox="0 0 221.2 206" preserveAspectRatio="none" aria-hidden="true"><use href="#blob"/></svg>
+        <svg class="i ring" viewBox="0 0 201.8 177.1" preserveAspectRatio="none" aria-hidden="true"><use href="#blob-b"/></svg>
+        <figure class="photo">
+          <img src="img/gabriel-home.webp" alt="Gabriel Silva, de óculos e camisa azul, apoiando o rosto na mão" width="1000" height="1000">
+          <figcaption>oi, eu sou o gabriel :)</figcaption>
+        </figure>
+      </div>
     </div>
-    <figure class="photo">
-      <img src="img/gabriel-hero.webp" alt="Gabriel Silva, de óculos e camisa azul, apoiando o rosto na mão" width="1000" height="1000">
-      <figcaption>oi, eu sou o gabriel :)</figcaption>
-    </figure>
   </section>
 
   <div class="ticker" aria-label="Episódios do podcast Fica com o Troco">
-    <div class="ticker-track">
-      <span><b>fica com o troco</b> por que a IA não vai resolver sua vida financeira</span>
-      <span>você sabe quanto gasta, mas sabe quanto sua vida custa?</span>
-      <span>por que você sempre abandona a planilha de gastos</span>
-      <span>o algoritmo tá gastando por você?</span>
-      <span aria-hidden="true"><b>fica com o troco</b> por que a IA não vai resolver sua vida financeira</span>
-      <span aria-hidden="true">você sabe quanto gasta, mas sabe quanto sua vida custa?</span>
-      <span aria-hidden="true">por que você sempre abandona a planilha de gastos</span>
-      <span aria-hidden="true">o algoritmo tá gastando por você?</span>
-    </div>
+    <div class="ticker-track" data-ticker></div>
   </div>
 
   <section class="block">
     <div class="wrap">
       <div class="calc-cta">
+        <svg class="i topo" viewBox="0 0 244.6 235" aria-hidden="true"><use href="#topo-a"/></svg>
         <div>
           <p class="eyebrow">Calculadora do custo de vida real</p>
           <h2>sua vida custa mais do que o extrato mostra.</h2>
-          <p>IPVA, material escolar, presentes de fim de ano. Os gastos que aparecem uma vez por ano também são gastos do mês. Faça a conta em 1 minuto e descubra quanto separar.</p>
-          <a class="btn" href="#calculadora">Fazer o meu cálculo</a><span class="hand">leva 1 minutinho</span>
+          <p>IPVA, material escolar, presentes de fim de ano. Os gastos que aparecem uma vez por ano também são gastos do mês. Faça a conta em 1 minuto.</p>
+          <div class="actions"><a class="btn" href="#calculadora">Fazer o meu cálculo</a><a class="link" href="#liberdade">ou simule sua liberdade financeira</a></div>
         </div>
-        <a class="receipt mini-receipt" href="#calculadora" aria-label="Abrir a calculadora" style="text-decoration:none">
-          <div class="r-head"><strong>Fica com o Troco</strong><span>cupom do custo de vida real</span></div>
+        <a class="receipt mini-receipt" href="#calculadora" aria-label="Abrir a calculadora">
+          <div class="r-head"><svg class="i m" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg><span>cupom do custo de vida real</span></div>
           <div class="r-row"><span>MÊS COMUM</span><span>R$ 3.200</span></div>
           <div class="r-row dim"><span>IPVA / IPTU</span><span>R$ 150</span></div>
           <div class="r-row dim"><span>Presentes</span><span>R$ 100</span></div>
           <div class="r-row dim"><span>Férias</span><span>R$ 300</span></div>
-          <div class="r-row dim"><span>...</span><span></span></div>
           <div class="r-sep"></div>
           <div class="r-total"><span>CUSTO REAL</span><b>R$ ?</b></div>
           <p class="r-foot">e o seu, quanto dá?</p>
@@ -457,13 +498,22 @@ section.block+section.block{border-top:1.5px solid var(--line)}
       <div class="head"><div><p class="eyebrow">Por onde começar</p><h2>escolhe o seu caminho.</h2></div></div>
       <div class="paths">
         <a class="path" href="#quem-sou"><p class="eyebrow">Quem sou</p><h3>prazer, gabriel.</h3><p>Quem está do outro lado da conversa e como eu enxergo dinheiro.</p><span class="go">Me conhecer</span></a>
-        <a class="path" href="#consultoria"><p class="eyebrow">Como ajudo</p><h3>consultoria e palestras</h3><p>Planejamento financeiro pra você e rodas de conversa pra equipes e eventos.</p><span class="go">Ver como funciona</span></a>
+        <a class="path" href="#como-ajudo"><p class="eyebrow">Como ajudo</p><h3>planejamento com acompanhamento</h3><p>Planejamento financeiro e investimentos, lado a lado com você por 6 ou 12 meses.</p><span class="go">Ver como funciona</span></a>
         <a class="path" href="#podcast"><p class="eyebrow">Podcast</p><h3>fica com o troco</h3><p>Histórias, reflexões e um papo sobre dinheiro que cabe no meio do seu dia.</p><span class="go">Ouvir episódios</span></a>
       </div>
     </div>
   </section>
 
-  <section class="block tint">
+  <svg class="edge" style="--to:var(--sand-soft)" aria-hidden="true"><use href="#edge"/></svg>
+  <section class="block sandbg" style="padding-top:56px">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Depoimentos</p><h2>quem já sentou pra conversar.</h2></div></div>
+      <div class="quotes" data-quotes></div>
+    </div>
+  </section>
+  <svg class="edge flip" style="--to:var(--sand-soft)" aria-hidden="true"><use href="#edge"/></svg>
+
+  <section class="block">
     <div class="wrap">
       <div class="head">
         <div><p class="eyebrow">Blog</p><h2>dinheiro dá assunto.</h2><p>Leituras pra pensar no jeito como a gente ganha, gasta e faz planos.</p></div>
@@ -473,10 +523,12 @@ section.block+section.block{border-top:1.5px solid var(--line)}
     </div>
   </section>
 
+  <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
   <section class="contact">
+    <svg class="i topo" viewBox="0 0 244.6 235" aria-hidden="true"><use href="#topo-a"/></svg>
     <div class="wrap">
-      <div><span class="hand">me conta o que te trouxe até aqui</span><h2>quer conversar sobre a sua vida financeira?</h2><p>O primeiro papo é gratuito e sem compromisso.</p></div>
-      <a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <div><p class="eyebrow">Me conta o que te trouxe até aqui</p><h2>quer conversar sobre a sua vida financeira?</h2><p>O papo inicial é gratuito, leva uns 30 minutos e não tem compromisso.</p></div>
+      <a class="btn sand" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a>
     </div>
   </section>
 </div>
@@ -487,27 +539,32 @@ section.block+section.block{border-top:1.5px solid var(--line)}
     <div>
       <p class="eyebrow">Quem sou</p>
       <h1>oi, eu sou o gabriel.</h1>
-      <p>Sou planejador e consultor financeiro. Também falo sobre dinheiro no Instagram, no YouTube e no podcast <em>Fica com o Troco</em>, onde cabem histórias, reflexões e até uma fofoca de vez em quando.</p>
+      <p>Sou planejador financeiro. Também falo sobre dinheiro no Instagram, no YouTube e no podcast <em>Fica com o Troco</em>, onde cabem histórias, reflexões e até uma fofoca de vez em quando.</p>
       <p>O que me interessa é o que acontece com o dinheiro no dia a dia. As escolhas no mercado, os planos que ficam pra depois e as conversas que a gente evita ter.</p>
-      <ul class="chips"><li>Planejamento financeiro</li><li>Consultoria</li><li>Palestras</li><li>Podcast</li></ul>
+      <ul class="chips"><li>Planejamento financeiro</li><li>Investimentos</li><li>Acompanhamento</li><li>Podcast</li></ul>
+      <a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a>
     </div>
-    <img src="img/gabriel-retrato.webp" width="900" height="900" alt="Retrato de Gabriel Silva, de óculos e camisa azul">
+    <div class="cut">
+      <svg class="i ring" viewBox="0 0 205.8 193.1" aria-hidden="true"><use href="#blob-a"/></svg>
+      <svg class="i blob" viewBox="0 0 221.2 206" aria-hidden="true"><use href="#blob"/></svg>
+      <img src="img/gabriel-quem-sou.webp" width="414" height="736" alt="Gabriel Silva sorrindo, de óculos e camiseta verde, com as mãos entrelaçadas">
+    </div>
   </section>
 
   <div class="quote-wrap">
     <div class="wrap">
       <p class="quote">dinheiro não é sobre planilha. é sobre a vida que você quer levar.</p>
-      <span class="hand">— o jeito que eu enxergo finanças</span>
+      <span class="eyebrow">o jeito que eu enxergo finanças</span>
     </div>
   </div>
 
-  <section class="wrap story" style="padding-top:88px">
+  <section class="wrap story">
     <div>
       <p class="eyebrow">Minha história</p>
       <h2>por que eu falo de dinheiro</h2>
       <p>Muita gente cresce sem conversar sobre dinheiro em casa. Aprende na marra, entre um boleto e outro, e carrega a sensação de que todo mundo sabe o que está fazendo, menos você.</p>
       <p>Eu quis ser a pessoa que torna essa conversa leve. Sem jargão, sem fórmula mágica e sem julgar o extrato de ninguém. Só olhando com calma pra onde o dinheiro vai e montando planos que cabem na vida real.</p>
-      <p>Foi assim que nasceram a consultoria, as rodas de conversa e o <em>Fica com o Troco</em>.</p>
+      <p>Foi assim que nasceram o meu trabalho de planejamento e o <em>Fica com o Troco</em>.</p>
       <div class="todo"><p><span class="ph">a completar</span>Formação, certificações e trajetória profissional do Gabriel. Esse trecho entra com as informações do LinkedIn dele.</p></div>
     </div>
     <div>
@@ -530,85 +587,156 @@ section.block+section.block{border-top:1.5px solid var(--line)}
     </div>
   </section>
 
+  <svg class="edge" aria-hidden="true"><use href="#edge"/></svg>
   <section class="contact">
+    <svg class="i topo" viewBox="0 0 244.6 235" aria-hidden="true"><use href="#topo-a"/></svg>
     <div class="wrap">
-      <div><span class="hand">agora que você me conhece</span><h2>me conta da sua vida financeira?</h2><p>O primeiro papo é gratuito e sem compromisso.</p></div>
-      <a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <div><p class="eyebrow">Agora que você me conhece</p><h2>me conta da sua vida financeira?</h2><p>O papo inicial é gratuito e sem compromisso.</p></div>
+      <a class="btn sand" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a>
     </div>
   </section>
 </div>
 
-<!-- ============ CALCULADORA ============ -->
+<!-- ============ COMO AJUDO ============ -->
+<div data-page="como-ajudo" data-title="Como ajudo · Gabriel Silva" hidden>
+  <div class="wrap pagehead"><p class="eyebrow">Como ajudo</p><h1>um plano pra sua vida, com alguém do seu lado.</h1><p class="lead">Um serviço só, feito sob medida: planejamento financeiro e consultoria de investimentos, com acompanhamento.</p></div>
+  <section class="wrap" style="padding-bottom:72px">
+    <div class="svc">
+      <div class="svc-main">
+        <svg class="i topo" viewBox="0 0 244.6 235" aria-hidden="true"><use href="#topo-a"/></svg>
+        <p class="eyebrow">O serviço</p>
+        <h2>Planejamento financeiro e consultoria de investimentos</h2>
+        <p>A gente organiza o dinheiro que entra e o que sai, define prioridades e monta os investimentos de acordo com os seus objetivos. E eu sigo com você enquanto o plano sai do papel.</p>
+        <div class="terms"><span>Acompanhamento de 6 ou 12 meses</span><span>Encontros definidos com você</span><span>Valor definido caso a caso</span></div>
+        <div class="actions" style="margin-top:8px"><a class="btn sand" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a></div>
+      </div>
+      <div class="svc-side">
+        <h3>O que entra no acompanhamento</h3>
+        <ul class="ticks">
+          <li>Um retrato claro de quanto custa a sua vida e pra onde vai o dinheiro</li>
+          <li>Metas com prazo, do curto ao longo prazo</li>
+          <li>Reserva, dívidas e investimentos organizados num plano só</li>
+          <li>Encontros pra revisar o caminho e ajustar quando a vida muda</li>
+        </ul>
+        <p style="color:var(--muted)">Quantidade de encontros e valor dependem do seu momento. A gente define juntos depois do papo inicial.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:88px">
+    <div class="head"><div><p class="eyebrow">O caminho</p><h2>como a gente começa.</h2></div></div>
+    <ol class="steps">
+      <li><span class="n">1</span><h3>Papo inicial</h3><p>Uma conversa gratuita de uns 30 minutos. Você conta o que está acontecendo com o seu dinheiro e o que quer mudar.</p></li>
+      <li><span class="n">2</span><h3>Proposta personalizada</h3><p>Com base no papo, eu te mando uma proposta com o formato do acompanhamento, os encontros e o valor.</p></li>
+      <li><span class="n">3</span><h3>Acompanhamento</h3><p>Por 6 ou 12 meses, a gente monta o plano, organiza os investimentos e revisa tudo junto.</p></li>
+    </ol>
+    <div class="actions" style="margin-top:32px"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a></div>
+  </section>
+
+  <section class="wrap" style="padding-bottom:88px">
+    <div class="head"><div><p class="eyebrow">Dúvidas</p><h2>antes de você chamar.</h2></div></div>
+    <div class="faq">
+      <details><summary>Preciso entender de investimentos pra começar?</summary><p>Não. A gente começa do ponto em que você está, com calma e sem jargão. Entender o próprio dinheiro faz parte do caminho.</p></details>
+      <details><summary>Qual a diferença entre planejamento e consultoria de investimentos?</summary><p>O planejamento organiza a sua vida financeira: quanto custa a sua vida, suas prioridades e metas. A consultoria de investimentos monta os investimentos de acordo com esses objetivos. No acompanhamento, as duas coisas andam juntas.</p></details>
+      <details><summary>Quanto custa o acompanhamento?</summary><p>Depende do seu momento, da duração (6 ou 12 meses) e da quantidade de encontros. Por isso o valor é definido caso a caso e vem na proposta personalizada, depois do papo inicial.</p></details>
+      <details><summary>O papo inicial é gratuito mesmo?</summary><p>É sim. São uns 30 minutos pelo WhatsApp, sem compromisso de contratar. Serve pra você contar o que está acontecendo e pra gente ver se faz sentido seguir junto.</p></details>
+    </div>
+  </section>
+
+  <svg class="edge" style="--to:var(--sand-soft)" aria-hidden="true"><use href="#edge"/></svg>
+  <section class="block sandbg" style="padding-top:56px">
+    <div class="wrap">
+      <div class="head"><div><p class="eyebrow">Depoimentos</p><h2>quem já fez esse caminho.</h2></div></div>
+      <div class="quotes" data-quotes></div>
+      <p class="talks"><span class="hand">e pra sua equipe?</span><span>Também levo essa conversa sobre dinheiro pra empresas, equipes e eventos, em formato de palestra.</span><a class="link" data-wa="palestra" href="#">Bora marcar uma palestra</a></p>
+    </div>
+  </section>
+  <svg class="edge flip" style="--to:var(--sand-soft)" aria-hidden="true"><use href="#edge"/></svg>
+</div>
+
+<!-- ============ CALCULADORA: CUSTO DE VIDA ============ -->
 <div data-page="calculadora" data-title="Calculadora do custo de vida real · Gabriel Silva" hidden>
-  <section class="block" style="padding-top:64px">
+  <section class="block" style="padding-top:56px">
     <div class="wrap calc">
       <div class="calc-intro">
-        <p class="eyebrow">Faça a conta</p>
-        <h1 style="font-size:clamp(2.4rem,5vw,4rem);margin-top:12px">quanto custa a sua vida de verdade?</h1>
-        <p>O extrato do mês mostra o que aconteceu. Mas e o IPVA, o material escolar, o presente de fim de ano? Coloque seus números e veja quanto separar por mês pra esses gastos pararem de te pegar de surpresa.</p>
-        <div class="fields">
-          <div class="field main">
-            <label for="c-mes">Gastos de um mês comum<small>moradia, mercado, transporte, contas</small></label>
-            <div class="money"><span>R$</span><input id="c-mes" inputmode="numeric" value="3.200" data-k="mes"></div>
-          </div>
+        <nav class="calc-tabs" aria-label="Calculadoras"><a href="#calculadora" aria-current="page">Custo de vida real</a><a href="#liberdade">Liberdade financeira</a></nav>
+        <h1 style="font-size:clamp(2.3rem,4.8vw,3.8rem);margin-top:22px">quanto custa a sua vida de verdade?</h1>
+        <p class="sub">O extrato do mês mostra o que aconteceu. Mas e o IPVA, o material escolar, o presente de fim de ano? Coloque seus números e veja quanto esses gastos pesam por mês.</p>
+        <div class="fields" data-calc="custo">
+          <div class="field main"><label for="c-mes">Gastos de um mês comum<small>moradia, mercado, transporte, contas</small></label><div class="money"><span>R$</span><input id="c-mes" inputmode="numeric" value="3.200" data-k="mes"></div></div>
           <div class="field"><label for="c-ipva">IPVA, IPTU e licenciamento<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-ipva" inputmode="numeric" value="1.800" data-k="ano" data-label="IPVA / IPTU"></div></div>
           <div class="field"><label for="c-escola">Material e matrícula escolar<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-escola" inputmode="numeric" value="900" data-k="ano" data-label="Escola"></div></div>
           <div class="field"><label for="c-presentes">Presentes e fim de ano<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-presentes" inputmode="numeric" value="1.200" data-k="ano" data-label="Presentes"></div></div>
           <div class="field"><label for="c-manut">Manutenção da casa e do carro<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-manut" inputmode="numeric" value="1.500" data-k="ano" data-label="Manutenção"></div></div>
           <div class="field"><label for="c-ferias">Férias e viagens<small>valor do ano</small></label><div class="money"><span>R$</span><input id="c-ferias" inputmode="numeric" value="3.600" data-k="ano" data-label="Férias"></div></div>
         </div>
-        <span class="hand">valores de exemplo, troca pelos seus ↑</span>
-        <div class="actions" style="margin-top:22px"><button type="button" class="btn alt" data-money="Explica meu resultado da calculadora">Pedir pro Money explicar meu resultado</button></div>
+        <p class="premissas">Os valores que já aparecem são só de exemplo. Troca pelos seus.</p>
+        <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Seus números ficam só nesta página. Nada é salvo nem enviado, e tudo some quando você fecha ou recarrega.</span></p>
       </div>
-
-      <div class="receipt" aria-live="polite">
-        <div class="r-head"><strong>Fica com o Troco</strong><span>cupom do custo de vida real</span></div>
-        <div class="r-row"><span>MÊS COMUM</span><span id="r-mes">R$ 0</span></div>
-        <div class="r-sep"></div>
-        <div class="r-row dim"><span>GASTOS DO ANO ÷ 12</span><span></span></div>
-        <div id="r-items"></div>
-        <div class="r-sep"></div>
-        <div class="r-row"><span>INVISÍVEIS / MÊS</span><span id="r-inv">R$ 0</span></div>
-        <div class="r-sep"></div>
-        <div class="r-total"><span>CUSTO REAL / MÊS</span><b id="r-total">R$ 0</b></div>
-        <p class="r-note" id="r-note"></p>
-        <p class="r-foot">*** obrigado pela preferência ***<br>@ogabrielmds</p>
+      <div class="res-col">
+        <div class="receipt" aria-live="polite">
+          <div class="r-head"><svg class="i m" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg><svg class="i w" viewBox="0 0 352.5 77"><use href="#word"/></svg><span>cupom do custo de vida real</span></div>
+          <div class="r-row"><span>MÊS COMUM</span><span id="r-mes">R$ 0</span></div>
+          <div class="r-sep"></div>
+          <div class="r-row dim"><span>GASTOS DO ANO ÷ 12</span><span></span></div>
+          <div id="r-items"></div>
+          <div class="r-sep"></div>
+          <div class="r-row"><span>INVISÍVEIS / MÊS</span><span id="r-inv">R$ 0</span></div>
+          <div class="r-sep"></div>
+          <div class="r-total"><span>CUSTO REAL / MÊS</span><b id="r-total">R$ 0</b></div>
+          <p class="r-note" id="r-note"></p>
+          <p class="r-foot">*** obrigado pela preferência ***<br>@ogabrielmds</p>
+        </div>
+        <div class="after">
+          <p class="eyebrow">E agora?</p>
+          <h3>bora transformar essa conta num plano?</h3>
+          <p>No papo inicial, que é gratuito, a gente olha esse número junto e vê por onde começar.</p>
+          <div class="actions"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a><button type="button" class="link" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit" data-ask="Me explica o resultado da calculadora">Entender o resultado</button></div>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="contact">
-    <div class="wrap">
-      <div><span class="hand">deu um número que assustou?</span><h2>bora transformar essa conta num plano?</h2><p>No primeiro papo, que é gratuito, a gente olha esse número junto e vê por onde começar.</p></div>
-      <a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Marcar um papo gratuito</a>
     </div>
   </section>
 </div>
 
-<!-- ============ CONSULTORIA ============ -->
-<div data-page="consultoria" data-title="Como posso ajudar · Gabriel Silva" hidden>
-  <div class="wrap pagehead"><p class="eyebrow">Como posso ajudar</p><h1>vamos falar de dinheiro?</h1><p class="lead">Consultoria financeira para pessoas, e palestras e rodas de conversa para equipes, grupos e eventos.</p></div>
-  <section class="wrap" style="padding-bottom:72px">
-    <div class="services">
-      <article class="svc dark">
-        <span class="free">o 1º papo é grátis</span>
-        <p class="eyebrow">Para você</p>
-        <h3>Planejamento financeiro</h3>
-        <p>Um espaço pra olhar com calma para o dinheiro que entra, o que sai e os planos que você quer colocar de pé.</p>
-        <div class="actions"><a class="btn sun" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Marcar um papo gratuito</a></div>
-      </article>
-      <article class="svc">
-        <p class="eyebrow">O que cabe no primeiro papo?</p>
-        <h3>Você conta, a gente organiza</h3>
-        <p>Você conta o que está acontecendo com o seu dinheiro e o que gostaria de organizar. É também o momento de tirar dúvidas e entender se a consultoria faz sentido pra você.</p>
-        <ul><li>Sem julgamento sobre o seu extrato</li><li>Sem compromisso de contratar</li><li>Pelo WhatsApp, no seu horário</li></ul>
-      </article>
-      <article class="svc" style="grid-column:1/-1">
-        <p class="eyebrow">Para equipes, grupos e eventos</p>
-        <h3>Palestras e rodas de conversa</h3>
-        <p>Conversas sobre dinheiro e comportamento. Um dos temas mais pedidos: <b>os diferentes caminhos para os primeiros R$100 mil (e o que vem depois disso!)</b>.</p>
-        <a class="link" href="https://wa.link/tyljc7" target="_blank" rel="noopener">Conversar sobre um evento</a>
-      </article>
+<!-- ============ CALCULADORA: LIBERDADE FINANCEIRA ============ -->
+<div data-page="liberdade" data-title="Calculadora de liberdade financeira · Gabriel Silva" hidden>
+  <section class="block" style="padding-top:56px">
+    <div class="wrap calc">
+      <div class="calc-intro">
+        <nav class="calc-tabs" aria-label="Calculadoras"><a href="#calculadora">Custo de vida real</a><a href="#liberdade" aria-current="page">Liberdade financeira</a></nav>
+        <h1 style="font-size:clamp(2.3rem,4.8vw,3.8rem);margin-top:22px">quando o trabalho vira escolha?</h1>
+        <p class="sub">Liberdade financeira é ter um patrimônio que paga a vida que você quer, sem depender do salário. Simule quanto você precisa juntar e em que ritmo.</p>
+        <div class="fields" data-calc="liberdade">
+          <div class="field"><label for="l-idade">Sua idade hoje</label><div class="money"><input id="l-idade" inputmode="numeric" value="30" data-l="idade"><span>anos</span></div></div>
+          <div class="field"><label for="l-alvo">Idade pra ter liberdade<small>quando o trabalho vira opcional</small></label><div class="money"><input id="l-alvo" inputmode="numeric" value="55" data-l="alvo"><span>anos</span></div></div>
+          <div class="field main"><label for="l-renda">Renda mensal desejada<small>em dinheiro de hoje</small></label><div class="money"><span>R$</span><input id="l-renda" inputmode="numeric" value="6.000" data-l="renda"></div></div>
+          <div class="field"><label for="l-pat">Quanto você já tem investido</label><div class="money"><span>R$</span><input id="l-pat" inputmode="numeric" value="20.000" data-l="pat"></div></div>
+          <div class="field"><label for="l-aporte">Quanto você investe por mês</label><div class="money"><span>R$</span><input id="l-aporte" inputmode="numeric" value="1.000" data-l="aporte"></div></div>
+        </div>
+        <p class="premissas" id="l-premissas"></p>
+        <p class="privacy"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>Seus números ficam só nesta página. Nada é salvo nem enviado, e tudo some quando você fecha ou recarrega.</span></p>
+      </div>
+      <div class="res-col">
+        <div class="receipt" aria-live="polite">
+          <div class="r-head"><svg class="i m" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg><svg class="i w" viewBox="0 0 352.5 77"><use href="#word"/></svg><span>cupom da liberdade financeira</span></div>
+          <div class="r-row"><span>RENDA DESEJADA</span><span id="l-r-renda">R$ 0</span></div>
+          <div class="r-row dim"><span>PRAZO</span><span id="l-r-prazo">0 anos</span></div>
+          <div class="r-sep"></div>
+          <div class="r-total"><span>PATRIMÔNIO META</span><b id="l-r-meta">R$ 0</b></div>
+          <div class="r-sep"></div>
+          <div class="r-row"><span>NO RITMO ATUAL</span><span id="l-r-proj">R$ 0</span></div>
+          <div class="r-row dim"><span id="l-r-gap-l">FALTAM</span><span id="l-r-gap">R$ 0</span></div>
+          <div class="r-row"><span>APORTE P/ CHEGAR</span><span id="l-r-ap">R$ 0</span></div>
+          <p class="r-note" id="l-r-note"></p>
+          <p class="r-foot">simulação educativa · valores de hoje<br>@ogabrielmds</p>
+        </div>
+        <div class="after">
+          <p class="eyebrow">E agora?</p>
+          <h3>esse número tem caminho.</h3>
+          <p>No papo inicial, que é gratuito, a gente conversa sobre o que faz sentido pra você chegar lá.</p>
+          <div class="actions"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a><button type="button" class="link" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit" data-ask="Me explica a simulação de liberdade financeira">Entender a simulação</button></div>
+        </div>
+      </div>
     </div>
   </section>
 </div>
@@ -617,18 +745,11 @@ section.block+section.block{border-top:1.5px solid var(--line)}
 <div data-page="blog" data-title="Blog · Gabriel Silva" hidden>
   <div class="wrap pagehead"><p class="eyebrow">Blog</p><h1>dinheiro dá assunto.</h1><p class="lead">Textos sobre dinheiro e as decisões que fazem parte da nossa rotina.</p></div>
   <section class="wrap" style="padding-bottom:88px">
-    <div class="filter" role="group" aria-label="Filtrar artigos">
-      <button type="button" aria-pressed="true" id="f-todos">Todos</button>
-      <button type="button" aria-pressed="false" id="f-plan">Planejamento</button>
-      <button type="button" aria-pressed="false" id="f-org">Organização</button>
-      <button type="button" aria-pressed="false" id="f-comp">Comportamento</button>
-      <button type="button" aria-pressed="false" id="f-metas">Metas</button>
-    </div>
+    <div class="filter" role="group" aria-label="Filtrar artigos"></div>
     <div class="posts two" data-posts="all"></div>
   </section>
 </div>
 
-<!-- artigo (preenchido via script) -->
 <div data-page="artigo" data-title="" hidden id="artigo-view"></div>
 
 <!-- ============ PODCAST ============ -->
@@ -637,15 +758,10 @@ section.block+section.block{border-top:1.5px solid var(--line)}
     <img class="pod-cover" src="img/podcast-fica-com-o-troco.webp" alt="Capa do podcast Fica com o Troco, por Gabriel Silva" width="640" height="640">
     <div>
       <p class="eyebrow">Podcast</p>
-      <h1 style="font-size:clamp(2.4rem,5vw,4rem);margin:12px 0 16px">fica com o troco</h1>
+      <h1 style="font-size:clamp(2.4rem,5vw,4rem);margin:14px 0 16px">fica com o troco</h1>
       <p style="color:var(--muted);font-size:1.15rem;max-width:44ch">Histórias, reflexões e um papo sobre dinheiro que cabe no meio do seu dia.</p>
-      <ol class="eps">
-        <li>por que a IA não vai resolver sua vida financeira</li>
-        <li>você sabe quanto gasta, mas sabe quanto sua vida custa?</li>
-        <li>por que você sempre abandona a planilha de gastos</li>
-        <li>o algoritmo tá gastando por você?</li>
-      </ol>
-      <div class="actions"><a class="btn" href="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY" target="_blank" rel="noopener">Ouvir no Spotify</a></div>
+      <ol class="eps" data-eps></ol>
+      <div class="actions"><a class="btn" href="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY" target="_blank" rel="noopener">Ouvir no Spotify</a><a class="btn alt" data-wa href="#">Papo inicial gratuito</a></div>
     </div>
   </section>
 </div>
@@ -653,26 +769,25 @@ section.block+section.block{border-top:1.5px solid var(--line)}
 <!-- ============ LINK NA BIO ============ -->
 <div data-page="links" data-title="@ogabrielmds · links" hidden>
   <section class="wrap bio">
-    <img src="img/gabriel-retrato.webp" alt="Gabriel Silva">
-    <h1>gabriel silva</h1>
+    <svg class="i m" viewBox="0 0 289.1 274.3" aria-hidden="true"><use href="#gs"/></svg>
+    <svg class="i w" viewBox="0 0 352.5 77" role="img" aria-label="Gabriel Silva, planejador financeiro"><use href="#word"/></svg>
     <p class="who">te ajudo a planejar suas finanças com os pés no chão :)</p>
     <div class="bio-list">
-      <a class="first" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener"><span>Papo inicial (gratuito)<small>pelo WhatsApp</small></span><span class="arr">→</span></a>
+      <a class="first" data-wa href="#"><span>Papo inicial gratuito<small>30 minutos pelo WhatsApp</small></span><span class="arr">→</span></a>
+      <a href="#calculadora"><span>Quanto custa a sua vida de verdade?<small>faça a conta em 1 minuto</small></span><span class="arr">→</span></a>
+      <a href="#liberdade"><span>Calculadora de liberdade financeira<small>quanto juntar e em que ritmo</small></span><span class="arr">→</span></a>
       <a href="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY" target="_blank" rel="noopener"><span>Podcast Fica com o Troco<small>no Spotify</small></span><span class="arr">→</span></a>
       <a href="#blog"><span>Blog<small>textos sobre dinheiro e vida real</small></span><span class="arr">→</span></a>
-      <a href="https://www.youtube.com/@ogabrielmds?sub_confirmation=1" target="_blank" rel="noopener"><span>Canal no YouTube<small>vídeos novos toda semana</small></span><span class="arr">→</span></a>
-      <a href="https://wa.link/tyljc7" target="_blank" rel="noopener"><span>Contrate: palestras e rodas de conversa<small>para equipes, grupos e eventos</small></span><span class="arr">→</span></a>
-      <a href="#calculadora"><span>Quanto custa a sua vida de verdade?<small>faça a conta em 1 minuto</small></span><span class="arr">→</span></a>
+      <a href="https://www.youtube.com/@ogabrielmds?sub_confirmation=1" target="_blank" rel="noopener"><span>Canal no YouTube<small>vídeos sobre dinheiro</small></span><span class="arr">→</span></a>
     </div>
-    <span class="hand">essa página substitui o linktree :)</span>
   </section>
 </div>
 
 </main>
 
-<footer>
+<footer class="foot-wrap">
   <div class="wrap foot">
-    <a class="brand" href="#inicio"><strong>gabriel silva</strong><small>finanças com os pés no chão · © 2026</small></a>
+    <a class="brand" href="#inicio" aria-label="Gabriel Silva, início"><svg class="i m" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg><svg class="i w" viewBox="0 0 352.5 77"><use href="#word"/></svg></a>
     <nav aria-label="Redes">
       <a href="https://www.instagram.com/ogabrielmds/" target="_blank" rel="noopener">Instagram</a>
       <a href="https://www.linkedin.com/in/ogabrielmds/" target="_blank" rel="noopener">LinkedIn</a>
@@ -680,39 +795,74 @@ section.block+section.block{border-top:1.5px solid var(--line)}
       <a href="https://www.youtube.com/@ogabrielmds" target="_blank" rel="noopener">YouTube</a>
       <a href="#links">Link na bio</a>
     </nav>
+    <a class="btn sand" data-wa href="#">Papo inicial gratuito</a>
+    <p class="talk"><span>Quer levar uma conversa leve sobre dinheiro pra sua empresa ou evento? Também faço palestras. <a data-wa="palestra" href="#">Bora conversar</a></span><span>© 2026 Gabriel Silva · @ogabrielmds</span></p>
   </div>
 </footer>
 
-<button class="money-fab" id="money-fab" type="button" aria-expanded="false" aria-controls="money-panel"><span class="coin" aria-hidden="true">R$</span><span class="ping" aria-hidden="true"></span><span class="lbl">Pergunte ao Money</span></button>
-<section class="money-panel" id="money-panel" role="dialog" aria-label="Money, assistente virtual do Gabriel" hidden>
-  <div class="mp-head"><span class="coin" aria-hidden="true">R$</span><div class="who"><b>Money</b><small id="mp-status">assistente virtual do Gabriel</small></div><button class="mp-close" id="mp-close" type="button" aria-label="Fechar o Money">×</button></div>
-  <div class="mp-log" id="mp-log" aria-live="polite"></div>
-  <div class="mp-chips" id="mp-chips">
-    <button type="button">Como começo a me organizar?</button>
-    <button type="button">Quanto guardar de reserva?</button>
-    <button type="button">Explica meu resultado da calculadora</button>
-    <button type="button">Como funciona a consultoria?</button>
-    <button type="button">Tem podcast?</button>
+<button class="ask-fab" id="ask-fab" type="button" aria-expanded="false" aria-controls="ask-panel" hidden><span class="av-gs" aria-hidden="true"><svg class="i" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg></span><span class="lbl">Tirar uma dúvida</span></button>
+<section class="ask-panel" id="ask-panel" role="dialog" aria-label="Assistente do Gabriel" hidden>
+  <div class="ap-head"><span class="av-gs" aria-hidden="true"><svg class="i" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg></span><div class="who"><b>assistente do Gabriel</b><small id="ap-status">te ajudo a achar o caminho no site</small></div><button class="ap-close" id="ap-close" type="button" aria-label="Fechar o assistente">×</button></div>
+  <div class="ap-log" id="ap-log" aria-live="polite"></div>
+  <div class="ap-chips" id="ap-chips">
+    <button type="button">Como funciona o trabalho do Gabriel?</button>
+    <button type="button">Me explica o resultado da calculadora</button>
+    <button type="button">Tem artigo sobre organizar gastos?</button>
+    <button type="button">Qual episódio do podcast ouvir?</button>
+    <button type="button">O que é o papo inicial?</button>
   </div>
-  <form class="mp-form" id="mp-form"><label for="mp-input" class="skip">Sua pergunta</label><input id="mp-input" autocomplete="off" placeholder="Pergunte sobre dinheiro..." maxlength="500"><button type="submit" id="mp-send">Enviar</button></form>
-  <p class="mp-foot">O Money dá orientações gerais, não recomendações de investimento.</p>
+  <form class="ap-form" id="ap-form"><label for="ap-input" class="skip">Sua pergunta</label><input id="ap-input" autocomplete="off" placeholder="Pergunte sobre o site ou o processo..." maxlength="400"><button type="submit" id="ap-send">Enviar</button></form>
+  <p class="ap-foot">Respostas gerais, sem orientação personalizada. Pra explicar um resultado, eu leio os números da calculadora na tela. Nada fica salvo.</p>
 </section>
 
 <script>
+{
+/* ================= CONFIGURAÇÃO (fácil de editar) ================= */
+/* WhatsApp: coloque o número com DDI e DDD, só dígitos (ex.: "5511999999999").
+   Com o número preenchido, cada botão abre o WhatsApp com uma mensagem pronta conforme a página.
+   Vazio, os botões usam os links wa.link atuais (sem mensagem personalizada). */
+const WHATSAPP_NUMERO="";
+const WA_FALLBACK="https://dm.wa.link/9rskc8";
+const WA_PALESTRA_FALLBACK="https://wa.link/tyljc7";
+const MSG={
+  inicio:"Oi, Gabriel! Vim pelo seu site e quero marcar o papo inicial gratuito.",
+  "quem-sou":"Oi, Gabriel! Li sobre você no site e quero marcar o papo inicial gratuito.",
+  "como-ajudo":"Oi, Gabriel! Vi como funciona o planejamento com acompanhamento e quero marcar o papo inicial gratuito.",
+  calculadora:"Oi, Gabriel! Fiz a conta na calculadora do custo de vida real e quero marcar o papo inicial gratuito.",
+  liberdade:"Oi, Gabriel! Simulei minha liberdade financeira no site e quero marcar o papo inicial gratuito.",
+  blog:"Oi, Gabriel! Estava lendo o seu blog e quero marcar o papo inicial gratuito.",
+  artigo:t=>`Oi, Gabriel! Li o artigo "${t}" no seu site e quero marcar o papo inicial gratuito.`,
+  podcast:"Oi, Gabriel! Ouço o Fica com o Troco e quero marcar o papo inicial gratuito.",
+  links:"Oi, Gabriel! Vim pelo link da bio e quero marcar o papo inicial gratuito.",
+  assistente:"Oi, Gabriel! Tirei umas dúvidas com o assistente do site e quero marcar o papo inicial gratuito.",
+  palestra:"Oi, Gabriel! Quero conversar sobre uma palestra pra minha empresa ou evento."
+};
+/* Assistente: mude para false para desligar e esconder o assistente do site. */
+const ASSISTENTE_LIGADO=true;
+/* Calculadora de liberdade: parâmetros provisórios, até o Gabriel mandar os dele. */
+const LIBERDADE={rendimentoRealAno:0.04,retiradaAno:0.04,idadeLimite:100};
+/* Depoimentos: troque pelos textos reais. Com exemplo:true, aparece a etiqueta "exemplo". */
+const DEPOIMENTOS=[
+  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Planejamento"],texto:"Espaço para o depoimento de um cliente do Gabriel. O texto real entra aqui assim que ele enviar.",exemplo:true},
+  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Acompanhamento"],texto:"Segundo depoimento. Um trecho curto, de duas ou três frases, contando como foi o acompanhamento.",exemplo:true},
+  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Investimentos"],texto:"Terceiro depoimento. Vale escolher histórias diferentes entre si: organização, dívidas, primeiros investimentos.",exemplo:true},
+  {nome:"Nome do cliente",sobre:"profissão, cidade",temas:["Organização"],texto:"Quarto depoimento. O carrossel aceita quantos você quiser, é só adicionar mais itens nesta lista.",exemplo:true}
+];
 const SPOTIFY="https://open.spotify.com/show/01Q4ocxX4eueNI4UZu3jeY";
+const EPISODIOS=["por que a IA não vai resolver sua vida financeira","você sabe quanto gasta, mas sabe quanto sua vida custa?","por que você sempre abandona a planilha de gastos","o algoritmo tá gastando por você?"];
 const POSTS=[
- {slug:"quanto-custa-sua-vida",topic:"Planejamento",min:4,
+ {slug:"quanto-custa-sua-vida",topic:"Planejamento",min:4,ep:1,
   title:"Quanto custa a sua vida de verdade?",
   ex:"O extrato do mês mostra o que aconteceu. E as despesas que aparecem só de vez em quando?",
   note:"o gasto que aparece uma vez por ano também é gasto do mês. só que parcelado em silêncio.",
   body:`<h2>Comece pelo mês comum</h2><p>Pense em um mês em que nada de muito diferente aconteceu. Liste as despesas que costumam aparecer nele, como moradia, alimentação, transporte e saúde. Inclua também os pequenos gastos que fazem parte da sua rotina.</p><h2>Olhe para o ano inteiro</h2><p>Tem gasto que fica invisível quando você olha só o último mês. Material escolar, manutenção, presentes e seguros são bons exemplos. Abra o extrato dos últimos meses para lembrar do que ficou fora.</p><h2>Compare com a vida que você quer levar</h2><p>Veja o que você faz questão de manter e o que toparia ajustar. Essa conversa dá contexto aos números e ajuda a escolher por onde começar.</p>`,
-  tool:true},
- {slug:"planilha-de-gastos",topic:"Organização",min:3,
+  tool:"calculadora"},
+ {slug:"planilha-de-gastos",topic:"Organização",min:3,ep:2,
   title:"Por que a planilha de gastos fica pelo caminho?",
   ex:"Se registrar cada compra virou mais uma obrigação, talvez seja hora de mexer no jeito de acompanhar.",
   note:"uma planilha boa é a que responde uma pergunta. não a que tem mais abas.",
   body:`<h2>Escolha a pergunta que você quer responder</h2><p>Você quer entender quanto compromete com despesas fixas? Quer descobrir o que está crescendo no cartão? Comece com uma pergunta que faça diferença no seu mês.</p><h2>Reduza o trabalho</h2><p>Use poucas categorias e escolha um horário realista para olhar os lançamentos. O extrato do banco pode ajudar a reconstituir a semana mesmo que você tenha esquecido de anotar alguma coisa.</p><h2>Use o registro para decidir</h2><p>Na próxima revisão, escolha um gasto ou hábito para observar. A planilha ganha uma função concreta quando você consegue tirar dela uma decisão para a semana seguinte.</p>`},
- {slug:"compras-por-impulso",topic:"Comportamento",min:3,
+ {slug:"compras-por-impulso",topic:"Comportamento",min:3,ep:3,
   title:"O algoritmo tá gastando por você?",
   ex:"Uma conversa sobre notificações, promoções e compras que surgem no meio do scroll.",
   note:"guarda o link e volta amanhã. se ainda fizer sentido, aí a gente conversa.",
@@ -721,152 +871,215 @@ const POSTS=[
   title:"Os primeiros R$100 mil não têm um caminho só",
   ex:"Tem quem chegue lá guardando pouco por muito tempo e quem acelere com renda extra. Os dois estão certos.",
   note:"o ritmo certo é o que você consegue manter. o resto é comparação.",
-  body:`<h2>Por que o começo parece tão lento</h2><p>Nos primeiros anos, quase todo o crescimento vem do que você guarda. Os rendimentos ainda são pequenos perto do esforço, e é aí que muita gente desanima.</p><h2>Caminhos diferentes, mesmo destino</h2><p>Guardando R$800 por mês com rendimento de 0,8% ao mês, você chega perto de R$100 mil em cerca de 7 anos. Com R$1.500 por mês, em pouco mais de 4 anos e meio. Não existe certo ou errado, existe o ritmo que cabe na sua vida.</p><h2>E o que vem depois</h2><p>Quando o patrimônio cresce, os rendimentos começam a trabalhar junto com você. Esse é o tema de uma das minhas rodas de conversa. Se quiser levar para a sua equipe ou grupo, me chama.</p>`}
+  body:`<h2>Por que o começo parece tão lento</h2><p>Nos primeiros anos, quase todo o crescimento vem do que você guarda. Os rendimentos ainda são pequenos perto do esforço, e é aí que muita gente desanima.</p><h2>Caminhos diferentes, mesmo destino</h2><p>Tem quem chegue lá guardando um pouco todo mês por muitos anos, e quem acelere com uma renda extra ou uma fase de gastos menores. Não existe certo ou errado, existe o ritmo que cabe na sua vida.</p><h2>E o que vem depois</h2><p>Quando o patrimônio cresce, os rendimentos começam a trabalhar junto com você. É aí que a pergunta muda de quanto guardar para o que você quer que esse dinheiro faça.</p>`,
+  tool:"liberdade"}
 ];
-const card=p=>`<a class="post" href="#${p.slug}" data-topic="${p.topic}"><span class="meta"><b>${p.topic}</b><span>${p.min} min</span></span><h3>${p.title}</h3><p>${p.ex}</p><span class="go">Ler artigo</span></a>`;
-document.querySelectorAll("[data-posts]").forEach(el=>{const n=el.dataset.posts;el.innerHTML=(n==="all"?POSTS:POSTS.slice(0,+n)).map(card).join("")});
 
-const filter=document.querySelector(".filter");
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- WhatsApp ---------- */
+let currentPage="inicio",currentPost=null;
+function waLink(origin){
+  if(origin==="palestra"&&!WHATSAPP_NUMERO)return WA_PALESTRA_FALLBACK;
+  if(!WHATSAPP_NUMERO)return WA_FALLBACK;
+  let m=MSG[origin]||MSG.inicio;if(typeof m==="function")m=m(currentPost?currentPost.title:"");
+  return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(m)}`;
+}
+function originNow(){return currentPost?"artigo":currentPage}
+function refreshWa(){$$("[data-wa]").forEach(a=>{a.href=waLink(a.dataset.wa||originNow());a.target="_blank";a.rel="noopener"})}
+
+/* ---------- conteúdo ---------- */
+const tick=EPISODIOS.map((e,i)=>`<span>${i===0?"<b>fica com o troco</b>":""}${esc(e)}</span>`).join("");
+$("[data-ticker]").innerHTML=tick+tick.replace(/<span>/g,'<span aria-hidden="true">');
+$("[data-eps]").innerHTML=EPISODIOS.map(e=>`<li>${esc(e)}</li>`).join("");
+
+const card=p=>`<a class="post" href="#${p.slug}" data-topic="${p.topic}"><span class="meta"><b>${p.topic}</b><span>${p.min} min</span></span><h3>${p.title}</h3><p>${p.ex}</p><span class="go">Ler artigo</span></a>`;
+$$("[data-posts]").forEach(el=>{const n=el.dataset.posts;el.innerHTML=(n==="all"?POSTS:POSTS.slice(0,+n)).map(card).join("")});
+const filter=$(".filter");
+filter.innerHTML=["Todos",...new Set(POSTS.map(p=>p.topic))].map((t,i)=>`<button type="button" aria-pressed="${i===0}">${t}</button>`).join("");
 filter.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   filter.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));
-  document.querySelectorAll('[data-posts="all"] .post').forEach(a=>a.hidden=b.textContent!=="Todos"&&a.dataset.topic!==b.textContent)});
+  $$('[data-posts="all"] .post').forEach(a=>a.hidden=b.textContent!=="Todos"&&a.dataset.topic!==b.textContent)});
 
-const artView=document.getElementById("artigo-view");
+/* depoimentos em carrossel */
+$$("[data-quotes]").forEach((box,bi)=>{
+  box.innerHTML=`<div class="q-track" tabindex="0" role="region" aria-roledescription="carrossel" aria-label="Depoimentos">${DEPOIMENTOS.map((d,i)=>`<figure class="q" role="group" aria-roledescription="depoimento" aria-label="${i+1} de ${DEPOIMENTOS.length}">${d.exemplo?'<span class="ex">exemplo</span>':""}<blockquote>${esc(d.texto)}</blockquote>${d.temas&&d.temas.length?`<div class="tags">${d.temas.map(t=>`<span>${esc(t)}</span>`).join("")}</div>`:""}<footer><span class="av" aria-hidden="true">${esc(d.nome.trim()[0]||"·")}</span><span><b>${esc(d.nome)}</b><small>${esc(d.sobre)}</small></span></footer></figure>`).join("")}</div>
+  <div class="q-ctrl"><button class="arw" type="button" aria-label="Depoimento anterior">←</button><button class="arw" type="button" aria-label="Próximo depoimento">→</button><div class="dots">${DEPOIMENTOS.map((_,i)=>`<button type="button" aria-label="Ir para o depoimento ${i+1}"></button>`).join("")}</div></div>`;
+  const tr=box.querySelector(".q-track"),items=[...tr.children],[prev,next]=box.querySelectorAll(".arw"),dots=[...box.querySelectorAll(".dots button")];
+  const idx=()=>{let b=0,d=1e9;items.forEach((it,i)=>{const x=Math.abs(it.offsetLeft-tr.offsetLeft-tr.scrollLeft);if(x<d){d=x;b=i}});return b};
+  const goTo=i=>{i=Math.max(0,Math.min(items.length-1,i));tr.scrollTo({left:items[i].offsetLeft-tr.offsetLeft,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})};
+  const sync=()=>{const i=idx(),end=tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4;dots.forEach((d,j)=>j===i?d.setAttribute("aria-current","true"):d.removeAttribute("aria-current"));prev.disabled=tr.scrollLeft<4;next.disabled=end};
+  prev.addEventListener("click",()=>goTo(idx()-1));next.addEventListener("click",()=>goTo(idx()+1));
+  dots.forEach((d,i)=>d.addEventListener("click",()=>goTo(i)));
+  tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();goTo(idx()+1)}if(e.key==="ArrowLeft"){e.preventDefault();goTo(idx()-1)}});
+  let raf;tr.addEventListener("scroll",()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(sync)},{passive:true});
+  const ro=new ResizeObserver(sync);ro.observe(tr);sync();
+});
+
+/* artigo */
+const artView=$("#artigo-view");
 function renderPost(p){
   const others=POSTS.filter(x=>x!==p).slice(0,2);
+  const tool=p.tool==="liberdade"?["Simule sua liberdade","Veja quanto juntar e em que ritmo pra ter liberdade financeira.","#liberdade","Abrir a calculadora"]:p.tool?["Faça a conta","Descubra quanto custa a sua vida, com os gastos invisíveis do ano.","#calculadora","Abrir a calculadora"]:null;
   artView.innerHTML=`<div class="wrap pagehead"><p class="eyebrow">${p.topic} · ${p.min} min de leitura</p><h1>${p.title}</h1><p class="lead">${p.ex}</p></div>
   <div class="wrap article"><article class="prose">${p.body}<p class="demo">Texto de demonstração inspirado em temas do podcast Fica com o Troco.</p>
-  <div class="actions" style="margin-top:28px"><a class="btn" href="https://dm.wa.link/9rskc8" target="_blank" rel="noopener">Conversar com o Gabriel</a><a class="btn alt" href="#blog">Voltar para o blog</a></div></article>
+  <div class="actions" style="margin-top:28px"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a><a class="btn alt" href="#blog">Voltar para o blog</a></div></article>
   <aside class="side"><p class="margin-note">${p.note}</p>
-  ${p.tool?`<div class="box"><p class="eyebrow">Faça a conta</p><p>Descubra quanto custa a sua vida, com os gastos invisíveis do ano.</p><a class="link" href="#calculadora">Abrir a calculadora</a></div>`:""}
-  <div class="box"><p class="eyebrow">No podcast</p><p>Esse tema também virou episódio do Fica com o Troco.</p><a class="link" href="${SPOTIFY}" target="_blank" rel="noopener">Ouvir no Spotify</a></div>
+  ${tool?`<div class="box"><p class="eyebrow">${tool[0]}</p><p>${tool[1]}</p><a class="link" href="${tool[2]}">${tool[3]}</a></div>`:""}
+  <div class="box"><p class="eyebrow">No podcast</p><p>${p.ep?`Esse tema também virou episódio: “${esc(EPISODIOS[p.ep])}”.`:"Mais conversas sobre dinheiro no Fica com o Troco."}</p><a class="link" href="${SPOTIFY}" target="_blank" rel="noopener">Ouvir no Spotify</a></div>
   <div class="box"><p class="eyebrow">Leia também</p>${others.map(o=>`<p style="margin:10px 0 0"><a class="link" href="#${o.slug}">${o.title}</a></p>`).join("")}</div></aside></div>`;
 }
 
-/* roteador: #inicio, #sobre, #consultoria, #blog, #podcast, #links, #<post>, #<seção da home> */
-const CRUMB={"quem-sou":["Quem sou","prazer, gabriel"],"consultoria":["Como ajudo","vamos conversar?"],"calculadora":["Calculadora","faça a sua conta"],"blog":["Blog","dinheiro dá assunto"],"podcast":["Podcast","fica com o troco"],"links":["Link na bio","tudo num lugar só"]};
-const views=[...document.querySelectorAll("[data-page]")];
-const navLinks=[...document.querySelectorAll(".navlinks a")];
-const progress=document.getElementById("progress");
+/* ---------- roteador ---------- */
+const ALIAS={sobre:"quem-sou",consultoria:"como-ajudo","calculadora-liberdade":"liberdade"};
+const CRUMB={"quem-sou":"Quem sou","como-ajudo":"Como ajudo","calculadora":"Calculadoras","liberdade":"Calculadoras","blog":"Blog","podcast":"Podcast","links":"Link na bio"};
+const NAVSECT={liberdade:"calculadora"};
+const views=$$("[data-page]"),navLinks=$$(".navlinks a"),progress=$("#progress");
 function show(){
-  let h=decodeURIComponent(location.hash.slice(1));if(h==="sobre")h="quem-sou";
+  let h=decodeURIComponent(location.hash.slice(1));h=ALIAS[h]||h;
   const post=POSTS.find(p=>p.slug===h);
-  let view=views.find(v=>v.dataset.page===h&&v.dataset.page!=="artigo");
-  let anchor=null;
+  let view=views.find(v=>v.dataset.page===h&&v.dataset.page!=="artigo"),anchor=null;
   if(post){renderPost(post);view=artView;view.dataset.title=post.title+" · Gabriel Silva"}
   else if(!view){view=views[0];anchor=h?document.getElementById(h):null}
   views.forEach(v=>v.hidden=v!==view);
   document.title=view.dataset.title;
-  const sect=post?"blog":view.dataset.page;
+  currentPage=view.dataset.page;currentPost=post||null;
+  const sect=post?"blog":(NAVSECT[currentPage]||currentPage);
   navLinks.forEach(a=>a.getAttribute("href")==="#"+sect?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   progress.hidden=!post;
-  const crumb=document.getElementById("crumb"),cp=document.getElementById("crumb-path"),ch=document.getElementById("crumb-here");
-  if(post){cp.innerHTML='<a href="#blog">Blog</a><span class="sep"> / </span><b></b>';cp.querySelector("b").textContent=post.title;ch.textContent="boa leitura :)";crumb.hidden=false}
-  else if(CRUMB[view.dataset.page]){const c=CRUMB[view.dataset.page];cp.innerHTML="<b></b>";cp.querySelector("b").textContent=c[0];ch.textContent=c[1];crumb.hidden=false}
+  const crumb=$("#crumb"),cp=$("#crumb-path");
+  if(post){cp.innerHTML='<a href="#blog">Blog</a><span class="sep"> / </span><b></b>';cp.querySelector("b").textContent=post.title;crumb.hidden=false}
+  else if(CRUMB[currentPage]){cp.innerHTML="<b></b>";cp.querySelector("b").textContent=CRUMB[currentPage];crumb.hidden=false}
   else crumb.hidden=true;
+  refreshWa();
   if(anchor)requestAnimationFrame(()=>anchor.scrollIntoView());else window.scrollTo(0,0);
 }
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 let first=true;
 function go(){
-  const run=()=>{show();if(!first&&!reduce){const v=views.find(x=>!x.hidden);v.classList.remove("page-in");void v.offsetWidth;v.classList.add("page-in");const c=document.getElementById("crumb");c.classList.remove("crumb-in");void c.offsetWidth;c.classList.add("crumb-in")}first=false};
-  if(!first&&!reduce&&document.startViewTransition){document.startViewTransition(run)}else run();
+  const run=()=>{show();if(!first&&!reduce){const v=views.find(x=>!x.hidden);v.classList.remove("page-in");void v.offsetWidth;v.classList.add("page-in")}first=false};
+  if(!first&&!reduce&&document.startViewTransition)document.startViewTransition(run);else run();
 }
 addEventListener("hashchange",go);
-addEventListener("scroll",()=>{if(progress.hidden)return;const d=document.documentElement;const max=d.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`},{passive:true});
-document.getElementById("skip").addEventListener("click",e=>{e.preventDefault();document.getElementById("conteudo").focus()});
+addEventListener("scroll",()=>{if(progress.hidden)return;const d=document.documentElement,max=d.scrollHeight-innerHeight;progress.style.transform=`scaleX(${max>0?Math.min(1,scrollY/max):0})`},{passive:true});
+$("#skip").addEventListener("click",e=>{e.preventDefault();$("#conteudo").focus()});
 go();
 
-/* calculadora */
+/* ---------- calculadora do custo de vida ---------- */
 const fmt=n=>"R$ "+Math.round(n).toLocaleString("pt-BR");
 const num=v=>+(String(v).replace(/\D/g,""))||0;
-const inputs=[...document.querySelectorAll(".calc input")];
-const rTotal=document.getElementById("r-total");
-let last=0;
+const cIns=$$('[data-calc="custo"] input'),rTotal=$("#r-total");
+let lastC=0;
+function custo(){let mes=0,ano=0,rows=[];cIns.forEach(i=>{const v=num(i.value);if(i.dataset.k==="mes")mes=v;else{ano+=v;rows.push([i.dataset.label,v/12])}});return {mes,inv:ano/12,total:mes+ano/12,rows}}
 function calc(){
-  let mes=0,anoTot=0,rows="";
-  inputs.forEach(i=>{const v=num(i.value);if(i.dataset.k==="mes")mes=v;else{anoTot+=v;rows+=`<div class="r-row dim"><span>${i.dataset.label}</span><span>${fmt(v/12)}</span></div>`}});
-  const inv=anoTot/12,total=mes+inv;
-  document.getElementById("r-mes").textContent=fmt(mes);
-  document.getElementById("r-items").innerHTML=rows;
-  document.getElementById("r-inv").textContent=fmt(inv);
-  rTotal.textContent=fmt(total);
-  const pct=mes?Math.round(inv/mes*100):0;
-  document.getElementById("r-note").textContent=inv>0?`sua vida custa ${pct}% a mais do que o extrato do mês mostra`:"sem gastos invisíveis? me conta seu segredo :)";
-  if(Math.round(total)!==last){rTotal.classList.remove("bump");void rTotal.offsetWidth;rTotal.classList.add("bump");last=Math.round(total)}
+  const c=custo();
+  $("#r-mes").textContent=fmt(c.mes);
+  $("#r-items").innerHTML=c.rows.map(([l,v])=>`<div class="r-row dim"><span>${esc(l)}</span><span>${fmt(v)}</span></div>`).join("");
+  $("#r-inv").textContent=fmt(c.inv);rTotal.textContent=fmt(c.total);
+  const pct=c.mes?Math.round(c.inv/c.mes*100):0;
+  $("#r-note").textContent=c.inv>0?(c.mes?`sua vida custa ${pct}% a mais do que o extrato do mês mostra`:"e o mês comum, quanto dá?"):"sem gastos do ano? confere se não ficou nada de fora :)";
+  if(Math.round(c.total)!==lastC){rTotal.classList.remove("bump");void rTotal.offsetWidth;rTotal.classList.add("bump");lastC=Math.round(c.total)}
 }
-inputs.forEach(i=>i.addEventListener("input",()=>{const n=num(i.value);i.value=n?n.toLocaleString("pt-BR"):"";calc()}));
+const fmtIn=i=>{const n=num(i.value);i.value=n?n.toLocaleString("pt-BR"):""};
+cIns.forEach(i=>i.addEventListener("input",()=>{fmtIn(i);calc()}));
 calc();
 
-/* ===== Money ===== */
-(function(){
-const fab=document.getElementById("money-fab"),panel=document.getElementById("money-panel"),log=document.getElementById("mp-log"),
-  form=document.getElementById("mp-form"),input=document.getElementById("mp-input"),send=document.getElementById("mp-send"),status=document.getElementById("mp-status");
-const WA="https://dm.wa.link/9rskc8";
-const LINKS={calculadora:["Abrir a calculadora","#calculadora"],consultoria:["Como o Gabriel ajuda","#consultoria"],quemsou:["Quem é o Gabriel","#quem-sou"],
-  blog:["Ler o blog","#blog"],podcast:["Ouvir o podcast","#podcast"],whatsapp:["Papo gratuito no WhatsApp",WA],palestras:["Palestras e rodas","https://wa.link/tyljc7"]};
+/* ---------- calculadora de liberdade financeira ---------- */
+const lIns=$$('[data-calc="liberdade"] input');
+const pct=x=>(x*100).toLocaleString("pt-BR",{maximumFractionDigits:1})+"%";
+$("#l-premissas").textContent=`Premissas provisórias: rendimento de ${pct(LIBERDADE.rendimentoRealAno)} ao ano acima da inflação e retirada de ${pct(LIBERDADE.retiradaAno)} ao ano do patrimônio. É uma simulação educativa, com valores em dinheiro de hoje, e não uma recomendação.`;
+function liberdade(){
+  const v={};lIns.forEach(i=>v[i.dataset.l]=num(i.value));
+  const r=Math.pow(1+LIBERDADE.rendimentoRealAno,1/12)-1;
+  const anos=Math.max(0,v.alvo-v.idade),n=anos*12,g=Math.pow(1+r,n);
+  const meta=v.renda*12/LIBERDADE.retiradaAno;
+  const proj=v.pat*g+(r?v.aporte*(g-1)/r:v.aporte*n);
+  const falta=meta-proj;
+  const ap=n>0?Math.max(0,(meta-v.pat*g)*(r?r/(g-1):1/n)):Math.max(0,meta-v.pat);
+  let idadeChega=null;
+  if(meta<=v.pat)idadeChega=v.idade;else{let p=v.pat;for(let m=1;m<=(LIBERDADE.idadeLimite-v.idade)*12;m++){p=p*(1+r)+v.aporte;if(p>=meta){idadeChega=v.idade+Math.ceil(m/12);break}}}
+  return {...v,anos,meta,proj,falta,ap,idadeChega};
+}
+function calcL(){
+  const l=liberdade();
+  $("#l-r-renda").textContent=fmt(l.renda)+"/mês";
+  $("#l-r-prazo").textContent=l.anos+(l.anos===1?" ano":" anos");
+  $("#l-r-meta").textContent=fmt(l.meta);
+  $("#l-r-proj").textContent=fmt(l.proj);
+  $("#l-r-gap-l").textContent=l.falta>0?"FALTAM":"SOBRAM";
+  $("#l-r-gap").textContent=fmt(Math.abs(l.falta));
+  $("#l-r-ap").textContent=fmt(l.ap)+"/mês";
+  $("#l-r-note").textContent=!l.renda?"quanto você quer receber por mês?":l.idadeChega===null?"nesse ritmo, a meta fica longe. dá pra mudar o ritmo, o prazo ou a meta":l.idadeChega<=l.alvo?`nesse ritmo, você chega lá aos ${l.idadeChega} anos`:`nesse ritmo, você chega lá aos ${l.idadeChega} anos, não aos ${l.alvo}`;
+}
+lIns.forEach(i=>i.addEventListener("input",()=>{fmtIn(i);calcL()}));
+calcL();
+
+/* ---------- assistente do Gabriel ---------- */
+if(ASSISTENTE_LIGADO){
+const fab=$("#ask-fab"),panel=$("#ask-panel"),log=$("#ap-log"),form=$("#ap-form"),input=$("#ap-input"),send=$("#ap-send"),status=$("#ap-status");
+fab.hidden=false;
+const LINKS={calculadora:["Calculadora do custo de vida","#calculadora"],liberdade:["Calculadora de liberdade","#liberdade"],comoajudo:["Como o Gabriel ajuda","#como-ajudo"],quemsou:["Quem é o Gabriel","#quem-sou"],blog:["Ler o blog","#blog"],podcast:["Ouvir o podcast","#podcast"]};
 POSTS.forEach(p=>LINKS["post-"+p.slug]=["Ler: "+p.title,"#"+p.slug]);
 let sample=null,turns=[],busy=false,ctl=null,opened=false;
 window.claude?.use?.("sample")?.then(s=>{sample=s}).catch(()=>{});
-
-function calcState(){
-  const ins=[...document.querySelectorAll(".calc input")];let mes=0,ano=0;
-  ins.forEach(i=>{const v=+(i.value.replace(/\D/g,""))||0;i.dataset.k==="mes"?mes=v:ano+=v});
-  return {mes,inv:Math.round(ano/12),total:Math.round(mes+ano/12)};
+const brl=n=>"R$ "+Math.round(n).toLocaleString("pt-BR");
+const wantsCalc=q=>/calcul|resultado|cupom|simula|liberdade|aposent|meu n[uú]mero/i.test(q);
+function calcContext(){
+  const c=custo(),l=liberdade();
+  return `Números que o visitante digitou nas calculadoras (podem ser os valores de exemplo):
+Custo de vida real: mês comum ${brl(c.mes)}; gastos do ano divididos por 12 = ${brl(c.inv)}/mês (${c.rows.map(([a,b])=>a+" "+brl(b)).join(", ")}); custo real ${brl(c.total)}/mês.
+Liberdade financeira: idade ${l.idade}, meta aos ${l.alvo} (${l.anos} anos), renda desejada ${brl(l.renda)}/mês, já investido ${brl(l.pat)}, investe ${brl(l.aporte)}/mês. Premissas do site: rendimento real ${pct(LIBERDADE.rendimentoRealAno)} ao ano e retirada de ${pct(LIBERDADE.retiradaAno)} ao ano. Resultado: patrimônio meta ${brl(l.meta)} (renda x 12 dividido pela taxa de retirada), projeção no ritmo atual ${brl(l.proj)}, aporte que fecharia a conta ${brl(l.ap)}/mês${l.idadeChega?`, no ritmo atual chega aos ${l.idadeChega} anos`:""}.`;
 }
-const brl=n=>"R$ "+n.toLocaleString("pt-BR");
-function rules(){
-  const c=calcState();
-  return `Você é o Money, assistente virtual do site de Gabriel Silva (@ogabrielmds), planejador e consultor financeiro brasileiro. Lema: "finanças com os pés no chão".
-Tom: português do Brasil, leve, acolhedor, direto, sem jargão e sem julgamento, como um amigo que entende de dinheiro. Respostas curtas: no máximo 4 frases ou 4 itens curtos. Sem markdown, sem asteriscos, sem títulos.
-Limites: dê só educação financeira geral. Não recomende produtos, ativos, corretoras ou bancos específicos, não prometa rentabilidade, não peça dados pessoais. Para casos individuais (dívidas, decisões grandes), sugira o papo gratuito com o Gabriel. Fora de finanças pessoais, diga com gentileza que só fala de dinheiro.
-O site tem: calculadora do custo de vida real (soma os gastos do mês com os gastos anuais divididos por 12), consultoria de planejamento financeiro com primeiro papo gratuito pelo WhatsApp, palestras e rodas de conversa (tema: os diferentes caminhos para os primeiros R$100 mil), blog e o podcast Fica com o Troco no Spotify.
-Posts do blog: ${POSTS.map(p=>`[[post-${p.slug}]] "${p.title}"`).join("; ")}.
-Resultado atual da calculadora do visitante: mês comum ${brl(c.mes)}, gastos invisíveis ${brl(c.inv)}/mês, custo real ${brl(c.total)}/mês (podem ser os valores de exemplo, se ele não mexeu).
-Ao final da resposta, quando fizer sentido, coloque de 1 a 2 marcadores de link, exatamente neste formato, escolhendo entre: [[calculadora]] [[consultoria]] [[quemsou]] [[blog]] [[podcast]] [[whatsapp]] [[palestras]] ou um [[post-...]] da lista acima. Não escreva URLs.`;
+function rules(q){
+  return `Você é o assistente do Gabriel, no site de Gabriel Silva (@ogabrielmds), planejador financeiro brasileiro. Lema: "finanças com os pés no chão". Fale como o Gabriel fala: português do Brasil, leve, acolhedor, direto, sem jargão e sem julgamento. Refira-se a ele como "o Gabriel". Não invente um nome para você.
+Respostas curtas: no máximo 3 frases. Sem markdown, sem asteriscos, sem listas, sem títulos.
+O que você faz: explica o que tem no site e onde achar; explica o processo do Gabriel; explica como as calculadoras chegam no resultado mostrado; indica artigos do blog e episódios do podcast.
+O que você NUNCA faz: dar orientação financeira personalizada; sugerir valores, percentuais, prazos ou metas para a pessoa (nada de "guarde X", "3 a 6 meses", "invista Y"); recomendar produtos, ativos, bancos ou corretoras; prometer rentabilidade; falar de preço do serviço; pedir dados pessoais. Ao explicar uma calculadora, só descreva o que os números na tela significam e como a conta é feita, sem dizer se estão bons ou ruins e sem sugerir o que fazer. Se pedirem conselho para o caso delas, diga com gentileza que isso o Gabriel faz no papo inicial gratuito. Fora de dinheiro e do site, diga que só ajuda com o site e o trabalho do Gabriel.
+O processo do Gabriel: um serviço só, planejamento financeiro e consultoria de investimentos com acompanhamento de 6 ou 12 meses. Caminho: 1) papo inicial gratuito, uns 30 minutos pelo WhatsApp; 2) proposta personalizada; 3) acompanhamento. Encontros e valor são definidos caso a caso, depois do papo inicial. Ele também faz palestras para empresas e eventos.
+O site tem: Quem sou, Como ajudo, Calculadora do custo de vida real (soma o mês comum com os gastos anuais divididos por 12), Calculadora de liberdade financeira (meta = renda desejada x 12 dividido pela taxa de retirada; projeta o que já tem mais o aporte mensal com rendimento real), Blog e o podcast Fica com o Troco no Spotify.
+Artigos: ${POSTS.map(p=>`[[post-${p.slug}]] "${p.title}" (${p.topic})`).join("; ")}.
+Episódios do podcast: ${EPISODIOS.map(e=>`"${e}"`).join("; ")}. Para episódios, use [[podcast]].
+${wantsCalc(q)?calcContext():""}
+No fim, se fizer sentido, coloque até 2 marcadores de link, exatamente assim, escolhendo entre: [[calculadora]] [[liberdade]] [[comoajudo]] [[quemsou]] [[blog]] [[podcast]] ou um [[post-...]] da lista. Não escreva URLs e não mencione WhatsApp: o site já coloca o convite pro papo inicial no fim de toda resposta.`;
 }
-
 const OFF=[
- [/melhor investimento|onde investir|investir em|a[çc][õo]es|cripto|bitcoin|tesouro|cdb|fundo/i,"Eu não indico investimento específico, porque o melhor depende do seu objetivo, do prazo e da sua reserva. Antes de investir, vale ter a reserva de emergência montada e saber quanto custa sua vida. Pra montar um plano do seu jeito, o Gabriel conversa com você no papo gratuito.",["whatsapp","calculadora"]],
- [/reserva|emerg/i,"Uma boa referência é guardar de 3 a 6 meses do seu custo de vida, e não do salário. Começa pequeno, nem que seja R$50 por mês, num lugar que você consiga resgatar no mesmo dia. Quer descobrir quanto custa sua vida de verdade?",["calculadora","post-quanto-custa-sua-vida"]],
- [/calcul|resultado|custo|cupom/i,()=>{const c=calcState();return `Pelo que está na calculadora agora, seu mês comum custa ${brl(c.mes)}, mas com os gastos que aparecem só uma vez por ano, o custo real fica em ${brl(c.total)}. Ou seja, vale separar uns ${brl(c.inv)} todo mês pra esses gastos não te pegarem de surpresa.`},["calculadora","whatsapp"]],
- [/organiz|come[çc]|planilha|or[çc]amento|controle/i,"Começa pelo simples: olha o extrato de um mês comum e separa em gasto fixo, variável e futuro. Depois escolhe uma pergunta só pra responder, tipo pra onde está indo o cartão. Planilha boa é a que você consegue manter.",["post-planilha-de-gastos","calculadora"]],
- [/consult|ajuda|contrat|papo|pre[çc]o|valor|quanto custa a consult/i,"O primeiro papo com o Gabriel é gratuito e sem compromisso. Você conta o que está acontecendo com seu dinheiro e vocês veem juntos se a consultoria faz sentido pra você.",["whatsapp","consultoria"]],
- [/podcast|epis|spotify|troco/i,"Tem sim! O Fica com o Troco traz histórias, reflexões e papo sobre dinheiro que cabe no meio do seu dia. Está no Spotify.",["podcast"]],
- [/palestra|roda|empresa|evento|equipe/i,"O Gabriel faz palestras e rodas de conversa sobre dinheiro e comportamento para equipes, grupos e eventos. Um dos temas mais pedidos é sobre os caminhos para os primeiros R$100 mil.",["palestras"]],
- [/100 ?mil|investi|meta/i,"Não existe um caminho só para os primeiros R$100 mil: tem quem guarde pouco por muito tempo e quem acelere com renda extra. O ritmo certo é o que você consegue manter.",["post-primeiros-100-mil","whatsapp"]],
- [/impulso|compra|cart[aã]o|gast/i,"Uma dica que funciona: quando bater a vontade de comprar, guarda o link e volta no dia seguinte. E vale desligar as notificações que sempre puxam a mesma vontade.",["post-compras-por-impulso"]],
- [/d[ií]vida|nome sujo|negativ/i,"Dívida pede um olhar com calma e sem culpa: listar todas, ver juros e prazos, e priorizar as mais caras. Como cada caso é um caso, o melhor é conversar com o Gabriel no papo gratuito.",["whatsapp"]],
- [/gabriel|quem/i,"O Gabriel é planejador e consultor financeiro. Ele fala de dinheiro no Instagram, no YouTube e no podcast Fica com o Troco, sempre com os pés no chão e sem julgamento.",["quemsou"]]
+ [/investi|a[çc][õo]es|cripto|bitcoin|tesouro|cdb|fundo|reserva|emerg|quanto guardar|quanto investir|d[ií]vida|devo|vale a pena|o que fa[çc]o/i,()=>"Essa é uma pergunta que depende muito da sua vida, então eu não arrisco uma resposta genérica. É exatamente o tipo de conversa que o Gabriel tem no papo inicial, que é gratuito.",["comoajudo"]],
+ [/liberdade|aposent|simula/i,()=>{const l=liberdade();return `A simulação pega a renda que você quer, ${brl(l.renda)} por mês, multiplica por 12 e divide pela taxa de retirada de ${pct(LIBERDADE.retiradaAno)}: dá a meta de ${brl(l.meta)}. Depois projeta o que você já tem mais o aporte mensal com rendimento de ${pct(LIBERDADE.rendimentoRealAno)} ao ano acima da inflação, o que dá ${brl(l.proj)} aos ${l.alvo} anos.`},["liberdade"]],
+ [/calcul|resultado|custo|cupom/i,()=>{const c=custo();return `O cupom soma o seu mês comum, ${brl(c.mes)}, com os gastos que aparecem uma vez por ano divididos por 12, que dão ${brl(c.inv)} por mês. Por isso o custo real aparece como ${brl(c.total)}: é o quanto sua vida custa por mês contando os gastos invisíveis.`},["calculadora","post-quanto-custa-sua-vida"]],
+ [/organiz|planilha|or[çc]amento|controle|gasto/i,()=>"Tem um artigo que fala justamente disso, sobre por que a planilha de gastos costuma ficar pelo caminho e como deixar o acompanhamento mais leve. E o episódio 3 do podcast conversa sobre o mesmo tema.",["post-planilha-de-gastos","podcast"]],
+ [/impulso|compra|cart[aã]o|algoritmo|scroll/i,()=>"O artigo \"O algoritmo tá gastando por você?\" fala sobre notificações, promoções e compras que surgem no meio do scroll. Também virou episódio do podcast.",["post-compras-por-impulso","podcast"]],
+ [/papo|inicial|gr[aá]tis|gratuito|primeir/i,()=>"O papo inicial é uma conversa gratuita de uns 30 minutos pelo WhatsApp. Você conta o que está acontecendo com o seu dinheiro e, se fizer sentido, o Gabriel te manda uma proposta personalizada.",["comoajudo"]],
+ [/como funciona|processo|trabalho|consult|acompanha|servi|pre[çc]o|valor|custa o/i,()=>"O Gabriel faz um serviço só: planejamento financeiro e consultoria de investimentos, com acompanhamento de 6 ou 12 meses. O caminho é papo inicial gratuito, proposta personalizada e acompanhamento, com encontros e valor definidos caso a caso.",["comoajudo"]],
+ [/podcast|epis|spotify|troco|ouvir/i,()=>"O Fica com o Troco tem histórias, reflexões e papo sobre dinheiro que cabe no meio do dia. Pra começar, \"você sabe quanto gasta, mas sabe quanto sua vida custa?\" combina com a calculadora do site.",["podcast","calculadora"]],
+ [/palestra|empresa|evento|equipe/i,()=>"O Gabriel também faz palestras sobre dinheiro para empresas, equipes e eventos. Dá pra combinar direto com ele pelo WhatsApp.",["comoajudo"]],
+ [/blog|artigo|ler|texto/i,()=>"No blog tem textos sobre planejamento, organização, comportamento e metas. Um bom começo é \"Quanto custa a sua vida de verdade?\".",["blog","post-quanto-custa-sua-vida"]],
+ [/gabriel|quem/i,()=>"O Gabriel é planejador financeiro. Ele fala de dinheiro no Instagram, no YouTube e no podcast Fica com o Troco, sempre com os pés no chão e sem julgamento.",["quemsou"]]
 ];
-function offline(q){
-  for(const [re,t,l] of OFF) if(re.test(q)) return {text:typeof t==="function"?t():t,links:l};
-  return {text:"Boa pergunta! Ainda estou aprendendo a responder tudo. Posso te ajudar com reserva de emergência, organização, a calculadora, consultoria ou o podcast. Pra algo mais específico, o Gabriel responde no papo gratuito.",links:["whatsapp","calculadora"]};
-}
-
+function offline(q){for(const [re,t,l] of OFF)if(re.test(q))return {text:t(),links:l};
+  return {text:"Posso te ajudar a achar coisas no site, explicar como o Gabriel trabalha, explicar o resultado das calculadoras ou indicar artigos e episódios do podcast.",links:["comoajudo","blog"]}}
 function bubble(cls){const d=document.createElement("div");d.className="msg "+cls;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
-function clean(t){return t.replace(/\[\[[^\]]*\]\]/g,"").replace(/\[\[[^\]]*$/,"").replace(/\*\*?|__|#+ /g,"").replace(/[ \t]+\n/g,"\n").trim()}
-function tokens(t){return [...new Set([...t.matchAll(/\[\[([\w-]+)\]\]/g)].map(m=>m[1]))].filter(k=>LINKS[k]).slice(0,3)}
-function paint(el,text,links){
+function clean(t){return t.replace(/\[\[[^\]]*\]\]/g,"").replace(/\[\[[^\]]*$/,"").replace(/\*\*?|__|#+ /g,"").replace(/https?:\/\/\S+/g,"").replace(/[ \t]+\n/g,"\n").trim()}
+function tokens(t){return [...new Set([...t.matchAll(/\[\[([\w-]+)\]\]/g)].map(m=>m[1]))].filter(k=>LINKS[k]).slice(0,2)}
+function paint(el,text,links,invite=true){
   el.textContent=clean(text);
-  if(links&&links.length){const a=document.createElement("div");a.className="acts";
-    links.forEach(k=>{const [lab,href]=LINKS[k];const l=document.createElement("a");l.textContent=lab;l.href=href;
-      if(href.startsWith("http")){l.target="_blank";l.rel="noopener"}else l.addEventListener("click",()=>{if(innerWidth<=520)close()});a.appendChild(l)});
-    el.appendChild(a)}
+  const a=document.createElement("div");a.className="acts";
+  (links||[]).forEach(k=>{const [lab,href]=LINKS[k];const l=document.createElement("a");l.textContent=lab;l.href=href;l.addEventListener("click",()=>{if(innerWidth<=520)close()});a.appendChild(l)});
+  if(invite){const w=document.createElement("a");w.className="wa-l";w.textContent="Papo inicial gratuito no WhatsApp";w.href=waLink("assistente");w.target="_blank";w.rel="noopener";a.appendChild(w)}
+  if(a.children.length)el.appendChild(a);
   log.scrollTop=log.scrollHeight;
 }
-function setBusy(b){busy=b;send.disabled=b;status.textContent=b?"digitando...":"assistente virtual do Gabriel"}
-
+function setBusy(b){busy=b;send.disabled=b;status.textContent=b?"digitando...":"te ajudo a achar o caminho no site"}
 async function ask(q){
   q=q.trim();if(!q||busy)return;
   bubble("me").textContent=q;input.value="";
-  const el=bubble("bot");el.innerHTML='<span class="typing" aria-label="Money está digitando"><i></i><i></i><i></i></span>';
+  const el=bubble("bot");el.innerHTML='<span class="typing" aria-label="digitando"><i></i><i></i><i></i></span>';
   setBusy(true);
   if(sample){
-    turns.push({role:"user",content:q});turns=turns.slice(-12);
+    turns.push({role:"user",content:q});turns=turns.slice(-10);
     ctl=new AbortController();
     try{
-      const {text}=await sample([{role:"user",content:rules()},...turns],{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>{el.textContent=clean(text);log.scrollTop=log.scrollHeight}});
+      const {text}=await sample([{role:"user",content:rules(q)},{role:"assistant",content:"Combinado."},...turns],{modelTier:"quick",cache:false,signal:ctl.signal,onText:({text})=>{el.textContent=clean(text);log.scrollTop=log.scrollHeight}});
       turns.push({role:"assistant",content:text});paint(el,text,tokens(text));setBusy(false);return;
     }catch(e){
       turns.pop();
@@ -875,24 +1088,23 @@ async function ask(q){
     }
   }
   const r=offline(q);
-  await new Promise(r=>setTimeout(r,matchMedia("(prefers-reduced-motion: reduce)").matches?0:650));
+  await new Promise(res=>setTimeout(res,reduce?0:600));
   paint(el,r.text,r.links);setBusy(false);
 }
-
 function open(){
   panel.hidden=false;fab.setAttribute("aria-expanded","true");
-  if(!opened){opened=true;const el=bubble("bot");paint(el,"Oi! Eu sou o Money, o assistente virtual do Gabriel. Me pergunta qualquer coisa sobre organizar seu dinheiro, que eu te ajudo com os pés no chão :)",[])}
+  if(!opened){opened=true;paint(bubble("bot"),"Oi! Eu sou o assistente do Gabriel. Posso explicar o site, como ele trabalha e o resultado das calculadoras, ou te indicar um artigo ou episódio do podcast.",[],false)}
   setTimeout(()=>input.focus(),50);
 }
 function close(){ctl?.abort();panel.hidden=true;fab.setAttribute("aria-expanded","false");fab.focus()}
 fab.addEventListener("click",open);
-document.getElementById("mp-close").addEventListener("click",close);
+$("#ap-close").addEventListener("click",close);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!panel.hidden)close()});
 form.addEventListener("submit",e=>{e.preventDefault();ask(input.value)});
-document.getElementById("mp-chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
-document.querySelectorAll("[data-money]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();open();if(b.dataset.money)ask(b.dataset.money)}));
-})();
+$("#ap-chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b)ask(b.textContent)});
+$$("[data-ask]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();open();ask(b.dataset.ask)}));
+}else{$$("[data-ask]").forEach(b=>b.hidden=true)}
+}
 </script>
-
 </body>
 </html>
