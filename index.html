@@ -387,6 +387,12 @@ section.block{padding-block:88px}
 .r-total b{font-size:1.5rem;font-weight:500;color:#242E26;white-space:nowrap}
 .r-foot{margin-top:16px;text-align:center;font-size:.76rem;color:#6b6c5f;letter-spacing:.06em}
 .r-note{font:700 1.4rem/1.15 var(--f-hand);color:#4d5a43;margin-top:16px;text-align:center}
+.r-ask-w{text-align:center;margin:12px 0 0}
+.r-ask{display:inline-flex;align-items:center;gap:8px;padding:8px 16px 8px 10px;border-radius:999px;border:1.5px solid #242E26;background:#242E26;color:#FFF9EF;font:600 .78rem/1 var(--f-label);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:background-color .2s,color .2s}
+.r-ask svg{width:20px;height:19px;color:#D6BD97}
+.r-ask:hover{background:#FFF9EF;color:#242E26}
+.r-ask:hover svg{color:#242E26}
+.r-ask[hidden]{display:none}
 .bump{animation:bump .35s ease}
 @keyframes bump{40%{transform:scale(1.06)}}
 
@@ -830,13 +836,14 @@ section.block{padding-block:88px}
           <div class="r-sep"></div>
           <div class="r-total"><span>CUSTO REAL / MÊS</span><b id="r-total">R$ 0</b></div>
           <p class="r-note" id="r-note"></p>
+          <p class="r-ask-w"><button type="button" class="r-ask" data-ask="Me explica o resultado da calculadora"><svg class="i" viewBox="0 0 289.1 274.3" aria-hidden="true"><use href="#gs"/></svg>Entender o resultado</button></p>
           <p class="r-foot">*** obrigado pela preferência ***<br>@ogabrielmds</p>
         </div>
         <div class="after">
           <p class="eyebrow">E agora?</p>
           <h3>bora transformar essa conta num plano?</h3>
           <p>No papo inicial, que é gratuito, a gente olha esse número junto e vê por onde começar.</p>
-          <div class="actions"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a><button type="button" class="link" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit" data-ask="Me explica o resultado da calculadora">Entender o resultado</button></div>
+          <div class="actions"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a></div>
         </div>
       </div>
     </div>
@@ -873,13 +880,14 @@ section.block{padding-block:88px}
           <div class="r-row dim"><span id="l-r-gap-l">FALTAM</span><span id="l-r-gap">R$ 0</span></div>
           <div class="r-row"><span>APORTE P/ CHEGAR</span><span id="l-r-ap">R$ 0</span></div>
           <p class="r-note" id="l-r-note"></p>
+          <p class="r-ask-w"><button type="button" class="r-ask" data-ask="Me explica a simulação de liberdade financeira"><svg class="i" viewBox="0 0 289.1 274.3" aria-hidden="true"><use href="#gs"/></svg>Entender a simulação</button></p>
           <p class="r-foot">simulação educativa · valores de hoje<br>@ogabrielmds</p>
         </div>
         <div class="after">
           <p class="eyebrow">E agora?</p>
           <h3>esse número tem caminho.</h3>
           <p>No papo inicial, que é gratuito, a gente conversa sobre o que faz sentido pra você chegar lá.</p>
-          <div class="actions"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a><button type="button" class="link" style="background:none;border:0;padding:0;font:inherit;cursor:pointer;color:inherit" data-ask="Me explica a simulação de liberdade financeira">Entender a simulação</button></div>
+          <div class="actions"><a class="btn" data-wa href="#"><svg class="wa"><use href="#wa"/></svg>Papo inicial gratuito</a></div>
         </div>
       </div>
     </div>
