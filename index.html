@@ -468,9 +468,9 @@ section.block{padding-block:88px}
 .typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:dot 1s infinite}
 .typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{opacity:.25;transform:translateY(-3px)}}
-.ap-chips{display:flex;gap:6px;overflow-x:auto;padding:0 16px 10px;scrollbar-width:none}
+.ap-chips{display:flex;flex-wrap:wrap;gap:6px;padding:4px 16px 10px}
 .ap-chips::-webkit-scrollbar{display:none}
-.ap-chips button{flex:0 0 auto;font:500 .84rem var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
+.ap-chips button{flex:0 1 auto;min-height:36px;font:500 .84rem var(--f-body);color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:8px 13px;cursor:pointer}
 .ap-chips button:hover{border-color:var(--sage)}
 .ap-form{display:flex;gap:8px;padding:10px 12px 12px;border-top:1.5px solid var(--line);background:var(--card)}
 .ap-form input{flex:1;border:1.5px solid var(--line);border-radius:999px;padding:11px 16px;font:400 1rem var(--f-body);background:var(--bg);color:var(--ink);outline:none}
@@ -896,10 +896,8 @@ section.block{padding-block:88px}
   <div class="ap-head"><span class="av-gs" aria-hidden="true"><svg class="i" viewBox="0 0 289.1 274.3"><use href="#gs"/></svg></span><div class="who"><b>assistente do Gabriel</b><small id="ap-status">te ajudo a achar o caminho no site</small></div><button class="ap-close" id="ap-close" type="button" aria-label="Fechar o assistente">×</button></div>
   <div class="ap-log" id="ap-log" aria-live="polite"></div>
   <div class="ap-chips" id="ap-chips">
-    <button type="button">Como funciona o trabalho do Gabriel?</button>
-    <button type="button">Me explica o resultado da calculadora</button>
-    <button type="button">Tem artigo sobre organizar gastos?</button>
-    <button type="button">Qual episódio do podcast ouvir?</button>
+    <button type="button">Como o Gabriel trabalha?</button>
+    <button type="button">Explica meu resultado</button>
     <button type="button">O que é o papo inicial?</button>
   </div>
   <form class="ap-form" id="ap-form"><label for="ap-input" class="skip">Sua pergunta</label><input id="ap-input" autocomplete="off" placeholder="Pergunte sobre o site ou o processo..." maxlength="400"><button type="submit" id="ap-send">Enviar</button></form>
@@ -1161,16 +1159,16 @@ O site tem: Quem sou, Como ajudo, Calculadora do custo de vida real (soma o mês
 Artigos: ${POSTS.map(p=>`[[post-${p.slug}]] "${p.title}" (${p.topic})`).join("; ")}.
 Episódios do podcast: ${EPISODIOS.map(e=>`"${e}"`).join("; ")}. Para episódios, use [[podcast]].
 ${wantsCalc(q)?calcContext():""}
-No fim, se fizer sentido, coloque até 2 marcadores de link, exatamente assim, escolhendo entre: [[calculadora]] [[liberdade]] [[comoajudo]] [[quemsou]] [[blog]] [[podcast]] ou um [[post-...]] da lista. Não escreva URLs e não mencione WhatsApp: o site já coloca o convite pro papo inicial no fim de toda resposta.`;
+No fim, se fizer sentido, coloque no máximo 1 marcador de link, exatamente assim, escolhendo entre: [[calculadora]] [[liberdade]] [[comoajudo]] [[quemsou]] [[blog]] [[podcast]] ou um [[post-...]] da lista. Não escreva URLs e não mencione WhatsApp: o site já coloca o convite pro papo inicial no fim de toda resposta.`;
 }
 const OFF=[
  [/investi|a[çc][õo]es|cripto|bitcoin|tesouro|cdb|fundo|reserva|emerg|quanto guardar|quanto investir|d[ií]vida|devo|vale a pena|o que fa[çc]o/i,()=>"Essa é uma pergunta que depende muito da sua vida, então eu não arrisco uma resposta genérica. É exatamente o tipo de conversa que o Gabriel tem no papo inicial, que é gratuito.",["comoajudo"]],
  [/liberdade|aposent|simula/i,()=>{const l=liberdade();return `A simulação pega a renda que você quer, ${brl(l.renda)} por mês, multiplica por 12 e divide pela taxa de retirada de ${pct(LIBERDADE.retiradaAno)}: dá a meta de ${brl(l.meta)}. Depois projeta o que você já tem mais o aporte mensal com rendimento de ${pct(LIBERDADE.rendimentoRealAno)} ao ano acima da inflação, o que dá ${brl(l.proj)} aos ${l.alvo} anos.`},["liberdade"]],
- [/calcul|resultado|custo|cupom/i,()=>{const c=custo();return `O cupom soma o seu mês comum, ${brl(c.mes)}, com os gastos que aparecem uma vez por ano divididos por 12, que dão ${brl(c.inv)} por mês. Por isso o custo real aparece como ${brl(c.total)}: é o quanto sua vida custa por mês contando os gastos invisíveis.`},["calculadora","post-quanto-custa-sua-vida"]],
+ [/calcul|resultado|custo|cupom/i,()=>{const c=custo();return `O cupom soma o seu mês comum, ${brl(c.mes)}, com os gastos que aparecem uma vez por ano divididos por 12, que dão ${brl(c.inv)} por mês. Por isso o custo real aparece como ${brl(c.total)}: é o quanto sua vida custa por mês contando os gastos invisíveis.`},["calculadora"]],
  [/organiz|planilha|or[çc]amento|controle|gasto/i,()=>"Tem um artigo que fala justamente disso, sobre por que a planilha de gastos costuma ficar pelo caminho e como deixar o acompanhamento mais leve. E o episódio 3 do podcast conversa sobre o mesmo tema.",["post-planilha-de-gastos","podcast"]],
  [/impulso|compra|cart[aã]o|algoritmo|scroll/i,()=>"O artigo \"O algoritmo tá gastando por você?\" fala sobre notificações, promoções e compras que surgem no meio do scroll. Também virou episódio do podcast.",["post-compras-por-impulso","podcast"]],
  [/papo|inicial|gr[aá]tis|gratuito|primeir/i,()=>"O papo inicial é uma conversa gratuita de uns 30 minutos pelo WhatsApp. Você conta o que está acontecendo com o seu dinheiro e, se fizer sentido, o Gabriel te manda uma proposta personalizada.",["comoajudo"]],
- [/como funciona|processo|trabalho|consult|acompanha|servi|pre[çc]o|valor|custa o/i,()=>"O Gabriel faz um serviço só: planejamento financeiro e consultoria de investimentos, com acompanhamento de 6 ou 12 meses. O caminho é papo inicial gratuito, proposta personalizada e acompanhamento, com encontros e valor definidos caso a caso.",["comoajudo"]],
+ [/como funciona|processo|trabalh|consult|acompanha|servi|pre[çc]o|valor|custa o/i,()=>"O Gabriel faz um serviço só: planejamento financeiro e consultoria de investimentos, com acompanhamento de 6 ou 12 meses. O caminho é papo inicial gratuito, proposta personalizada e acompanhamento, com encontros e valor definidos caso a caso.",["comoajudo"]],
  [/podcast|epis|spotify|troco|ouvir/i,()=>"O Fica com o Troco tem histórias, reflexões e papo sobre dinheiro que cabe no meio do dia. Pra começar, \"você sabe quanto gasta, mas sabe quanto sua vida custa?\" combina com a calculadora do site.",["podcast","calculadora"]],
  [/palestra|empresa|evento|equipe/i,()=>"O Gabriel também faz palestras sobre dinheiro para empresas, equipes e eventos. Dá pra combinar direto com ele pelo WhatsApp.",["comoajudo"]],
  [/blog|artigo|ler|texto/i,()=>"No blog tem textos sobre planejamento, organização, comportamento e metas. Um bom começo é \"Quanto custa a sua vida de verdade?\".",["blog","post-quanto-custa-sua-vida"]],
@@ -1180,7 +1178,7 @@ function offline(q){for(const [re,t,l] of OFF)if(re.test(q))return {text:t(),lin
   return {text:"Posso te ajudar a achar coisas no site, explicar como o Gabriel trabalha, explicar o resultado das calculadoras ou indicar artigos e episódios do podcast.",links:["comoajudo","blog"]}}
 function bubble(cls){const d=document.createElement("div");d.className="msg "+cls;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
 function clean(t){return t.replace(/\[\[[^\]]*\]\]/g,"").replace(/\[\[[^\]]*$/,"").replace(/\*\*?|__|#+ /g,"").replace(/https?:\/\/\S+/g,"").replace(/[ \t]+\n/g,"\n").trim()}
-function tokens(t){return [...new Set([...t.matchAll(/\[\[([\w-]+)\]\]/g)].map(m=>m[1]))].filter(k=>LINKS[k]).slice(0,2)}
+function tokens(t){return [...new Set([...t.matchAll(/\[\[([\w-]+)\]\]/g)].map(m=>m[1]))].filter(k=>LINKS[k]).slice(0,1)}
 function typer(el){
   let shown=0,target="",timer=null,span=null,waiters=[];
   const tickT=()=>{
@@ -1199,7 +1197,7 @@ async function typeOut(el,text,links,invite=true){const t=typer(el);t.set(clean(
 function paint(el,text,links,invite=true){
   el.textContent=clean(text);
   const a=document.createElement("div");a.className="acts";
-  (links||[]).forEach(k=>{const [lab,href]=LINKS[k];const l=document.createElement("a");l.textContent=lab;l.href=href;l.addEventListener("click",()=>{if(innerWidth<=520)close()});a.appendChild(l)});
+  (links||[]).slice(0,1).forEach(k=>{const [lab,href]=LINKS[k];const l=document.createElement("a");l.textContent=lab;l.href=href;l.addEventListener("click",()=>{if(innerWidth<=520)close()});a.appendChild(l)});
   if(invite){const w=document.createElement("a");w.className="wa-l";w.textContent="Papo inicial gratuito no WhatsApp";w.href=waLink("assistente");w.target="_blank";w.rel="noopener";a.appendChild(w)}
   if(a.children.length)el.appendChild(a);
   log.scrollTop=log.scrollHeight;
